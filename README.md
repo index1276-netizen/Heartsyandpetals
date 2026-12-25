@@ -1,4 +1,4 @@
-# DilSeCraft local studio
+# Heartsyandpetals local studio
 
 Double-click **Start.cmd** on this PC. Open [Home](http://127.0.0.1:5163/), [Gift shop](http://127.0.0.1:5163/gifts) or [My gifts](http://127.0.0.1:5163/studio). If the server is already running the launcher opens it directly.
 
@@ -12,7 +12,7 @@ Double-click **Start.cmd** on this PC. Open [Home](http://127.0.0.1:5163/), [Gif
 
 ## Scope
 
-This is a local adaptation of the public DilSeCraft HTML, styles, scripts and visual assets with a separately written Flask and SQLite backend. It includes 195 mapped pages and previews, including 69 catalog designs. Some related listings and links lead to features that are outside the local build. Sample badges and some original promotional, price and checkout text remain visible. Counters and reviews are snapshots.
+This is a local adaptation of the public Heartsyandpetals HTML, styles, scripts and visual assets with a separately written Flask and SQLite backend. It includes 195 mapped pages and previews, including 69 catalog designs. Some related listings and links lead to features that are outside the local build. Sample badges and some original promotional, price and checkout text remain visible. Counters and reviews are snapshots.
 
 The first ten were selected in homepage link order. They are Love Story Book, Christmas Wonderland 3D, Christmas Magic, North Pole Express, New Year Classic, New Year Jar, New Year Book, Birthday Surprise, Birthday Handmade and Cute Apology. The book lays out your own writing and memories. It does not generate a novel.
 

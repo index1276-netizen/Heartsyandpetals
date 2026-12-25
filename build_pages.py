@@ -1,10 +1,11 @@
 """Build the independent browser-only GitHub Pages edition."""
 from pathlib import Path
 import os,json,re,shutil
+from branding import brand,mobile
 root=Path(__file__).resolve().parent
 out=Path(os.environ.get('SITE_DIR',root/'_site'))
 out.mkdir(parents=True,exist_ok=True)
-prefix='/dilsecraft-studio'
+prefix='/Heartsyandpetals'
 routes=json.loads((root/'routes.json').read_text('utf8'))
 cat={u.replace('/demo/','/').replace('?variety=','/'):p for u,p in routes.items() if '/demo/' in u}
 stories=json.loads((root/'stories.json').read_text('utf8'))
@@ -39,16 +40,16 @@ shield="""<meta name="robots" content="noindex,nofollow"><meta name="referrer" c
 """
 demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;font:11px system-ui;background:#fff9ee;color:#81223b;padding:3px 8px;border-radius:10px;box-shadow:0 1px 5px #3012;text-decoration:none}
 .gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
-<a id="demoTag" href="/dilsecraft-studio/studio/">Independent demo · My gifts</a>"""
+<a id="demoTag" href="/Heartsyandpetals/studio/">Heartsyandpetals · My gifts</a>"""
 def shell(page='',body=''):
- return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>DilSeCraft · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=5"></script><script src="'+prefix+'/story-cards.js?v=5"></script><script src="'+prefix+'/pages-runtime.js?v=5"></script></body></html>'
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=6"></script><script src="'+prefix+'/story-cards.js?v=6"></script><script src="'+prefix+'/pages-runtime.js?v=6"></script></body></html>'
 for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
  s=p.read_text('utf8',errors='ignore')
- t=rebase(s)
+ t=brand(rebase(s))
  if p.name=='gift-studio.js':t=t.replace('Saved to account','Browser storage').replace('Create this gift','Save gift')
  if t!=s:p.write_text(t,'utf8')
 for u,p in routes.items():
- s=links(rebase((root/p).read_text('utf8')))
+ s=brand(links(rebase((root/p).read_text('utf8')))).replace("</head>",mobile+"</head>",1)
  s=re.sub('<head[^>]*>',lambda m:m[0]+shield,s,count=1,flags=re.I)
  demoPage='/demo/' in u or '/preview/' in u or u.endswith(('/sample','/studio'))
  if u.startswith('/invites/') and not demoPage:
@@ -83,7 +84,7 @@ js=js.replace("if(!document.getElementById('giftDetails'))","if(!document.getEle
 save('local.js',js)
 save('pages-runtime.js','const CATALOG='+json.dumps(cat)+',INVITES='+json.dumps(invites)+',STORIES='+json.dumps(stories)+';\n'+(root/'pages-runtime.js').read_text('utf8'))
 s=(root/'public/compare.html').read_text('utf8')
-s=s.replace('href="/"','href="./"').replace('href="/studio"','href="studio/"').replace('href="/editor/new?', 'href="editor/new/?').replace("href=\"'+demo+","href=\"/dilsecraft-studio'+demo+").replace('stay on this PC','stay in this browser')
+s=s.replace('href="/"','href="./"').replace('href="/studio"','href="studio/"').replace('href="/editor/new?', 'href="editor/new/?').replace("href=\"'+demo+","href=\"/Heartsyandpetals'+demo+").replace('stay on this PC','stay in this browser')
 save('compare.html',s)
 save('.nojekyll','')
 print('Generated',len(routes),'pages including',len(cat),'templates')

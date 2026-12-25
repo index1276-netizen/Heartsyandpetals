@@ -1,6 +1,6 @@
 // Independent, silent photo-story player for the catalog's poster designs.
 (() => {
- const root='/dilsecraft-studio/'
+ const root='/Heartsyandpetals/'
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
  const cover=path=>root+'posters/'+path.split('/').pop()+'.jpg'
  function player(path,cfg){

@@ -50,7 +50,7 @@
   function notice(text,url) {
     const dialog=document.createElement('dialog')
     dialog.style.cssText='border:1px solid #e6c8bd;background:#fffaf1;color:#352226;border-radius:24px;padding:28px;width:min(400px,90vw);margin:auto;font:16px/1.55 system-ui;box-shadow:0 20px 100px #3212'
-    dialog.innerHTML='<form method="dialog"><button style="float:right;border:none;background:none;cursor:pointer">✕</button></form><strong style="font:600 28px Georgia">DilSeCraft</strong><p></p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/studio">My gifts</a></div>'
+    dialog.innerHTML='<form method="dialog"><button style="float:right;border:none;background:none;cursor:pointer">✕</button></form><strong style="font:600 28px Georgia">Heartsyandpetals</strong><p></p><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/studio">My gifts</a></div>'
     dialog.querySelector('p').textContent=text
     if(url){
       const link=document.createElement('a'), copy=document.createElement('button')

@@ -1,6 +1,6 @@
 // The GitHub Pages edition keeps drafts local and only uploads encrypted copies on request.
 (() => {
- const root='/dilsecraft-studio/', originalFetch=window.fetch.bind(window)
+ const root='/Heartsyandpetals/', originalFetch=window.fetch.bind(window)
  const route=location.pathname.slice(root.length-1).replace(/\/$/,'')||'/'
  const args=new URLSearchParams(location.search)
  const key=crypto.randomUUID()
@@ -21,7 +21,7 @@
  const load=k=>store('get',k)
  const put=(k,v)=>store('put',v,k)
  const respond=obj=>new Response(JSON.stringify(obj),{headers:{'Content-Type':'application/json'}})
- const relative=v=>new URL(v,location.href).pathname.replace(/^\/dilsecraft-studio\//,'/').replace(/\/$/,'')
+ const relative=v=>new URL(v,location.href).pathname.replace(/^\/Heartsyandpetals\//,'/').replace(/\/$/,'')
  const url=v=>root+v.replace(/^\//,'')
  function display(page,portable){
    if(!portable){inject(page);return}

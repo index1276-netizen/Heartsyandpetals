@@ -1,4 +1,4 @@
-"""Loopback-only DilSeCraft studio. No production services or credentials."""
+"""Loopback-only Heartsyandpetals studio. No production services or credentials."""
 import json, re, secrets, sqlite3, webbrowser, sys, mimetypes
 from book import book
 for suffix,kind in {'.webp':'image/webp','.woff2':'font/woff2','.glb':'model/gltf-binary','.js':'application/javascript'}.items():
@@ -43,7 +43,11 @@ def headers(r):
     r.headers['Content-Security-Policy']="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://code.jquery.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' blob: data:; form-action 'self'; base-uri 'self'; frame-ancestors 'self'"
     r.headers['X-Content-Type-Options']='nosniff'
     r.headers['Referrer-Policy']='same-origin'
-    if r.mimetype=='text/html':r.headers['Cache-Control']='no-store'
+    if r.mimetype=='text/html':
+        from branding import brand,mobile
+        r.headers['Cache-Control']='no-store'
+        if not r.direct_passthrough:
+            r.set_data(brand(r.get_data(as_text=True)).replace('</head>',mobile+'</head>',1))
     return r
 
 def load(key):
@@ -177,7 +181,7 @@ def library():
         if draft and not(cfg.get('to') or cfg.get('from')):continue
         target='/gifts/preview?studio='+key.split(':')[-1] if draft else '/gift/'+key
         items+=f'<article><b>{escape(cfg.get("to") or "Gift")}</b> · {escape(path[7:])} <a href="{target}">{"View draft" if draft else "Open gift"} →</a> <a href="{path}?studio=1&edit={key}">Edit</a></article>'
-    return """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>My gifts · DilSeCraft</title><style>body{margin:8vh auto;max-width:760px;background:#fbf6ec;color:#362625;padding:20px;font:16px/1.8 system-ui}h1{font:52px Georgia}article{background:white;border-radius:18px;padding:20px;margin:10px 0}a{color:#aa263d;margin-right:15px}</style><a href="/">♡ DilSeCraft</a><a href="/gifts">Create a gift</a><h1>My gifts</h1>Saved on this PC. Anyone using this local studio can open saved gifts."""+(items or '<p>Your gifts will appear here.</p>')
+    return """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>My gifts · Heartsyandpetals</title><style>body{margin:8vh auto;max-width:760px;background:#fbf6ec;color:#362625;padding:20px;font:16px/1.8 system-ui}h1{font:52px Georgia}article{background:white;border-radius:18px;padding:20px;margin:10px 0}a{color:#aa263d;margin-right:15px}</style><a href="/">♡ Heartsyandpetals</a><a href="/gifts">Create a gift</a><h1>My gifts</h1>Saved on this PC. Anyone using this local studio can open saved gifts."""+(items or '<p>Your gifts will appear here.</p>')
 
 @app.get('/local-edit')
 def edit():

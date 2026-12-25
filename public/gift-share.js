@@ -2,7 +2,7 @@
 (() => {
  const service='https://dilsecraft-gifts.index1276-netizen.workers.dev'
  const network=window.fetch.bind(window)
- const base='https://index1276-netizen.github.io/dilsecraft-studio/view.html?v=5'
+ const base='https://index1276-netizen.github.io/Heartsyandpetals/view.html?v=6'
  const encode=buf=>{
    let text=''
    for(let i=0;i<buf.length;i+=8192)text+=String.fromCharCode(...buf.subarray(i,i+8192))
@@ -47,7 +47,7 @@
  async function snapshot(item){
    const media=[],map=new Map()
    const json=JSON.stringify({path:item.path,cfg:keep(item.path,item.cfg)},(k,v)=>{
-     if(typeof v==='string'&&/^(data:image\/|\/local-media\/|\/dilsecraft-studio\/samples\/)/.test(v)){
+     if(typeof v==='string'&&/^(data:image\/|\/local-media\/|\/Heartsyandpetals\/samples\/)/.test(v)){
        if(!map.has(v)){map.set(v,media.length);media.push(v)}
        return {__photoRef:map.get(v)}
      }
