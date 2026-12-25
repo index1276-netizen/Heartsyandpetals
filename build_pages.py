@@ -42,7 +42,7 @@ demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;f
 .gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
 <a id="demoTag" href="/Heartsyandpetals/studio/">Heartsyandpetals · My gifts</a>"""
 def shell(page='',body=''):
- return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=6"></script><script src="'+prefix+'/story-cards.js?v=6"></script><script src="'+prefix+'/pages-runtime.js?v=6"></script></body></html>'
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=7"></script><script src="'+prefix+'/story-cards.js?v=7"></script><script src="'+prefix+'/pages-runtime.js?v=7"></script></body></html>'
 for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
  s=p.read_text('utf8',errors='ignore')
  t=brand(rebase(s))

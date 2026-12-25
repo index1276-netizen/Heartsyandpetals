@@ -11,15 +11,17 @@
    const accent=foil?'#ffe294':modern?'#79fdee':'#fff0dd'
    const captions=[cfg.to||'For you',cfg.from?'With love, '+cfg.from:'Made for you']
    const photos=[cover(path),...pics]
-   const sequence=photos.map((p,i)=>'<section class="slide" style="--i:'+i+';--tilt:'+(modern?0:(i%2?-4:4))+'deg"><img alt="" src="'+esc(p)+'"><h2>'+esc(i?i===photos.length-1?captions[1]:cfg.note||cfg.to:captions[0])+'</h2></section>').join('')
+   if(!pics.length&&(cfg.note||cfg.from))photos.push(cover(path))
+   const finalText=[cfg.note,cfg.from?captions[1]:''].filter(Boolean).join('\n')||captions[1]
+   const sequence=photos.map((p,i)=>'<section class="slide" style="--i:'+i+';--tilt:'+(modern?0:(i%2?-4:4))+'deg"><img alt="" src="'+esc(p)+'"><h2>'+esc(i?i===photos.length-1?finalText:cfg.to:captions[0])+'</h2></section>').join('')
    return `<style>
    .motion{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:9/16;height:min(100dvh,177.77vw);margin:auto;color:${accent};font-size:min(4.6vw,2.55vh);background:#201820;--period:${duration}s;--piece:${duration/photos.length}s}
    .motion:before{content:"";position:absolute;inset:-15%;background:url("${cover(path)}") center/cover;filter:blur(22px) brightness(.53)}
    .slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:slidein var(--period) linear infinite;animation-delay:calc(var(--i)*var(--piece))}
    .slide img{width:82%;height:66%;object-fit:cover;border:solid .35em ${accent};transform:rotate(var(--tilt));box-shadow:0 8px 40px #0006;border-radius:${modern?'0':foil?'50% 50% 2% 2%':'4px'}}
    .slide:first-child img{width:100%;height:100%;border:0;transform:none;border-radius:0}
-   .slide h2{font:${font};text-shadow:0 2px 9px #100611;position:absolute;text-align:center;bottom:6%;width:90%;overflow-wrap:anywhere;margin:0}
-   .slide:first-child h2{bottom:12%;padding:14px 0;background:linear-gradient(90deg,transparent,#240c1ec4,transparent)}
+   .slide h2{white-space:pre-line;line-height:1.15;font:${font};text-shadow:0 2px 9px #100611;position:absolute;text-align:center;bottom:6%;width:90%;overflow-wrap:anywhere;margin:0}
+   .slide:last-of-type h2{font-size:1.55em;background:#190917ac;padding:.65em;border-radius:12px}.slide:first-child h2{bottom:12%;padding:14px 0;background:linear-gradient(90deg,transparent,#240c1ec4,transparent)}
    .bar{position:absolute;left:0;bottom:0;height:4px;background:currentColor;animation:progress var(--period) linear infinite;z-index:4}
    .motion button{position:absolute;right:12px;top:12px;background:#180e19a8;color:white;border:1px solid #fff6;border-radius:44px;padding:10px 15px;cursor:pointer;z-index:3}
    .motion.paused *{animation-play-state:paused}
@@ -55,7 +57,9 @@
    el('files').onchange=async e=>{
      el('storySave').disabled=true
      try{
-       for(const f of Array.from(e.target.files).slice(0,info.count-photos.length)){
+       const remaining=Math.max(0,info.count-photos.length)
+       el('feedback').textContent=e.target.files.length>remaining?'This design fits '+info.count+' photos. Remove a photo to replace it.':'Tap a thumbnail to remove it.'
+       for(const f of Array.from(e.target.files).slice(0,remaining)){
          const img=await createImageBitmap(f),c=document.createElement('canvas'),s=Math.min(1,1440/Math.max(img.width,img.height))
          c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
          photos.push(c.toDataURL('image/webp',.86))

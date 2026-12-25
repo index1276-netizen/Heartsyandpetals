@@ -24,11 +24,12 @@
  const relative=v=>new URL(v,location.href).pathname.replace(/^\/Heartsyandpetals\//,'/').replace(/\/$/,'')
  const url=v=>root+v.replace(/^\//,'')
  function display(page,portable){
+   page=page.replace(/<div id="dscPreviewMark"[^>]*>[\s\S]*?<\/div>/gi,'')
    if(!portable){inject(page);return}
    // A received gift must never run with access to the recipient's drafts.
    const frame=document.createElement('iframe')
    frame.title='Your gift'
-   frame.setAttribute('sandbox','allow-scripts allow-modals allow-downloads')
+   frame.setAttribute('sandbox','allow-scripts allow-modals allow-downloads allow-popups')
    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff8ee'
    frame.allow='autoplay; fullscreen'
    frame.srcdoc=page.replace(/<head[^>]*>/i,m=>m+'<meta name="referrer" content="no-referrer">')
