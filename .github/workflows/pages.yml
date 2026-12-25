@@ -29,6 +29,8 @@ jobs:
           node --check _site/local.js
           test -s _site/index.html
           test -s _site/gifts/demo/christmas/index.html
+          test -s _site/assets/gifts/keepsake/boyfriend-exam/editor.html
+          test -s _site/assets/gifts/keepsake/girlfriend-exam/editor.html
           test ! -d _site/data
       - uses: actions/upload-pages-artifact@v3
         with:
