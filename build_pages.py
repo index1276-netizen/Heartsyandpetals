@@ -1,0 +1,71 @@
+"""Build the independent browser-only GitHub Pages edition."""
+from pathlib import Path
+import os,json,re,shutil
+root=Path(__file__).resolve().parent
+out=Path(os.environ.get('SITE_DIR',root/'_site'))
+out.mkdir(parents=True,exist_ok=True)
+prefix='/dilsecraft-studio'
+routes=json.loads((root/'routes.json').read_text('utf8'))
+cat={u.replace('/demo/','/').replace('?variety=','/'):p for u,p in routes.items() if '/demo/' in u}
+shutil.copytree(root/'public',out,dirs_exist_ok=True)
+def save(path,content):
+ p=out/path
+ p.parent.mkdir(parents=True,exist_ok=True)
+ p.write_text(content,'utf8')
+def rebase(s):
+ s=s.replace(r'https:\/\/dilsecraft.com','').replace('https://dilsecraft.com/','/')
+ s=re.sub(r'/m/\d+/[0-9a-f]{64}/([\w-]+)',r'/samples/\1.webp',s)
+ s=re.sub(r'''(?<=[("'=\s])/(assets/|uploads/|vendor/|local-fonts/|samples/|keepsake\.mp3|local\.js|images/|fonts/)''',prefix+r'/\1',s)
+ s=s.replace(r'\/assets\/',prefix+r'\/assets\/')
+ return s
+def links(s):
+ def adjust(m):
+  u=m[2]
+  if u.startswith(prefix+'/') or u.startswith('//'):return m[0]
+  if u.startswith(('/account','/login')):u='/studio/'
+  return m[1]+prefix+u
+ return re.sub(r'''((?:href|data-demo|data-editor|src)=["'])(/[^"']*)''',adjust,s)
+shield="""<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:; form-action 'none'; base-uri 'self'">
+"""
+demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;font:11px system-ui;background:#fff9ee;color:#81223b;padding:3px 8px;border-radius:10px;box-shadow:0 1px 5px #3012;text-decoration:none}
+.gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
+<a id="demoTag" href="/dilsecraft-studio/studio/">Independent demo · My gifts</a>"""
+def shell(page='',body=''):
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>DilSeCraft · Independent demo</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/pages-runtime.js"></script></body></html>'
+for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
+ s=p.read_text('utf8',errors='ignore')
+ t=rebase(s)
+ if p.name=='gift-studio.js':t=t.replace('Saved to account','Browser storage').replace('Create this gift','Save gift')
+ if t!=s:p.write_text(t,'utf8')
+for u,p in routes.items():
+ s=links(rebase((root/p).read_text('utf8')))
+ s=re.sub('<head[^>]*>',lambda m:m[0]+shield,s,count=1,flags=re.I)
+ demoPage='/demo/' in u
+ if not demoPage:
+  s=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+demo,s,count=1)
+  s=re.sub(r'<input\b[^>]*\bid="buyer(?:Name|Phone|Email)"[^>]*>',lambda m:m[0].replace('<input','<input disabled hidden autocomplete="off"'),s)
+  s=s.replace('>Sign in<','>My gifts<')
+  s=s.replace('>Pay now<','>Save in browser<')
+  s=s.replace('>Pay when you are ready.<','>Saved in your browser.<')
+ save(p,s)
+ dest=u.split('?')[0].strip('/')
+ save((dest+'/' if dest else '')+'index.html',shell('' if demoPage else p))
+save('editor/new/index.html',shell())
+save('view.html',shell())
+save('studio/index.html',shell(body="""<style>body{max-width:800px;margin:6vh auto;padding:24px;font:16px/1.6 system-ui;color:#44232d}a{color:#9f2842;margin-right:14px}h1{font:48px Georgia}article{margin:14px 0;padding:20px;background:#fff;border-radius:16px}b{display:block}</style><main><a href="../">♡ Home</a><a href="../gifts/">Gift shop</a><a href="../compare.html">Compare</a><h1>My gifts</h1><p>Independent demo. Gifts stay in this browser on this device. Clearing browser storage removes them. No payments or account needed.</p></main>"""))
+js=(root/'public/local.js').read_text('utf8')
+js=js.replace("const tab = crypto.randomUUID()","const tab = window.pageTab || crypto.randomUUID()").replace("if(btn.id==='buyBtn'","if(btn.matches('.gs-go,.gs-dock-go,#lbDone')||btn.id==='buyBtn'")
+js=js.replace("api('/local-save?page=","api('/local-save?page=").replace('href="/studio"','href="'+prefix+'/studio/"')
+js=js.replace("Saved on this PC. Your gift link works here while the local server is running.","Saved in this browser on this device. This link works here only.").replace("Save gift on this PC","Save in this browser").replace("Copy link","Copy browser-only link")
+js=js.replace("if(!buy||!window.localConfig)return","if(!buy||!window.localConfig)return")
+js=js.replace("buy.after(extra)","if(!document.getElementById('giftDetails')){extra.style.cssText='position:fixed;bottom:24px;left:15%;width:70%;z-index:10000';document.body.append(extra)}")
+js=js.replace("const restored=window.localEdit","const restored=window.localEdit")
+save('local.js',js)
+save('pages-runtime.js','const CATALOG='+json.dumps(cat)+';\n'+(root/'pages-runtime.js').read_text('utf8'))
+s=(root/'public/compare.html').read_text('utf8')
+s=s.replace('href="/"','href="./"').replace('href="/studio"','href="studio/"').replace('href="/editor/new?', 'href="editor/new/?').replace("href=\"'+demo+","href=\"/dilsecraft-studio'+demo+").replace('stay on this PC','stay in this browser')
+save('compare.html',s)
+save('.nojekyll','')
+print('Generated',len(routes),'pages including',len(cat),'templates')
+
