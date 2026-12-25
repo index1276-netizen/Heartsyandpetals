@@ -184,7 +184,7 @@
      const row=document.createElement('article'), title=document.createElement('b')
      title.textContent=(item.cfg.to||'Gift')+' · '+item.path.slice(7)
      row.append(title)
-     for(const [text,link] of [['Open','view.html?gift='+id],['Edit',item.path+'/?studio=1&edit='+id]]){
+     for(const [text,link] of [['Open','view.html?gift='+id],['Edit',(item.path.includes('?')?item.path.replace('?','/?')+'&':item.path+'/?')+'studio=1&edit='+id]]){
        const a=document.createElement('a');a.href=url(link);a.textContent=text;row.append(a)
      }
      row.append(GiftShare.button(()=>item))
@@ -193,9 +193,16 @@
  }
  async function boot(){
    window.shareSavedGift=href=>GiftShare.showFromURL(href,load)
-   if(route==='/view.html')return view()
+   if(route==='/view.html'){
+     window.addEventListener('hashchange',()=>location.reload())
+     return view()
+   }
    if(route==='/studio')return library()
    if(route.startsWith('/invites/')&&INVITES[route]){
+     if(args.has('edit')){
+       const item=await load('gift:'+args.get('edit'))
+       if(item?.path===route+'?design='+args.get('design'))window.localEdit=item.cfg
+     }
      const variants=INVITES[route]
      const selected=args.get('design')
      const file=Object.hasOwn(variants,selected)?variants[selected]:Object.values(variants)[0]

@@ -2,7 +2,7 @@
 (() => {
  const service='https://dilsecraft-gifts.index1276-netizen.workers.dev'
  const network=window.fetch.bind(window)
- const base='https://index1276-netizen.github.io/dilsecraft-studio/view.html'
+ const base='https://index1276-netizen.github.io/dilsecraft-studio/view.html?v=5'
  const encode=buf=>{
    let text=''
    for(let i=0;i<buf.length;i+=8192)text+=String.fromCharCode(...buf.subarray(i,i+8192))
@@ -147,7 +147,7 @@
      whatsapp.style.background='#117c50'
      const copyBtn=btn('Copy link',async()=>{if(await copy())copyBtn.textContent='Copied ✓';else manual()})
      actions.append(whatsapp,copyBtn,btn('Preview',()=>window.open(link,'_blank','noopener,noreferrer')))
-    }catch(err){status.textContent=err.message;choices()}
+    }catch(err){status.textContent=err.name==='TypeError'?'Could not connect. Try again or use a long link.':err.message;choices()}
    }
    function choices(){
      if(service)actions.append(btn('Create short link',()=>create(true)))

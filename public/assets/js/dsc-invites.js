@@ -289,6 +289,7 @@
     function loadDraft() {
       var raw;
       try { raw = JSON.parse(w.localStorage.getItem(draftKey) || 'null'); } catch (e) { raw = null; }
+      if (w.localEdit) raw={details:w.localEdit.details,guest:w.localEdit.to,photos:(w.localEdit.photos||[]).map(function(p){return p?{path:p,url:p}:null})};
       if (!raw) return;
       [].forEach.call(form.querySelectorAll('[data-detail]'), function (el) {
         var v = raw.details && raw.details[el.getAttribute('data-detail')];
