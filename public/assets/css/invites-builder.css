@@ -1,0 +1,114 @@
+/* Invite builder skin (views/public/invites/builder.php) — 2026-11-30.
+   The same shaadi-card stationery as the /invites hub (invites-hub.css): paper, gold rules,
+   marigold step medallions, the live preview inside a mehrab arch. Only looks: every id,
+   class hook and the form itself are dsc-invites.css / dsc-invites.js as before.
+   Scoped to .inv-build so the manage page and other .inv-* screens are untouched. */
+.inv-build {
+  --paper: #fbf4e8; --paper2: #f5e9d6; --gold: #c39446; --marigold: #f29a0c; --marigold2: #ffbe2e; --leaf: #3d7a39;
+  --ink2: #2a1712; --mute2: #74645a; --ac: var(--accent, #5a0d18);
+  position: relative; overflow: hidden; padding-top: 118px !important;
+  background: radial-gradient(circle at 1px 1px, rgba(195, 148, 70, .2) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--paper);
+}
+
+/* marigold toran across the top */
+.inv-toran { position: absolute; top: 0; left: 0; right: 0; height: 100px; display: flex; justify-content: space-between; padding: 0 1%; pointer-events: none; z-index: 1; }
+.inv-toran::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12px;
+  background: repeating-linear-gradient(90deg, var(--leaf) 0 16px, #2f6630 16px 18px, var(--marigold) 18px 30px, #d97a06 30px 32px); box-shadow: 0 2px 0 rgba(42, 23, 18, .12); }
+.inv-toran span { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 10px; transform-origin: 50% 0; animation: invSway 4.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.37s); }
+.inv-toran span::before { content: ''; position: absolute; top: 8px; bottom: 14px; left: 50%; width: 1.5px; margin-left: -.75px; background: rgba(90, 60, 20, .45); }
+.inv-toran b { width: 20px; height: 20px; margin-bottom: 2px; border-radius: 50%;
+  background: radial-gradient(circle, #b4520a 0 16%, transparent 17%), repeating-conic-gradient(var(--marigold2) 0 14deg, var(--marigold) 14deg 28deg); box-shadow: 0 2px 3px rgba(42, 23, 18, .2); }
+.inv-toran span:nth-child(even) b { background: radial-gradient(circle, #8a3a06 0 16%, transparent 17%), repeating-conic-gradient(#ffd75e 0 14deg, #f5b417 14deg 28deg); }
+.inv-toran span:nth-child(3n) b:last-of-type { background: radial-gradient(circle, #6d0f22 0 16%, transparent 17%), repeating-conic-gradient(#e0466e 0 14deg, #b4236b 14deg 28deg); }
+.inv-toran span:nth-child(odd) b:nth-of-type(3) { display: none; }
+.inv-toran em { width: 9px; height: 16px; margin-top: 1px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: var(--leaf); }
+@keyframes invSway { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+/* heading */
+.inv-build .inv-build__form > .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--ac); font-weight: 700; letter-spacing: .2em; }
+.inv-build .inv-build__form > .eyebrow::before, .inv-build .inv-build__form > .eyebrow::after { content: ''; width: 24px; height: 1.5px; background: var(--gold); }
+.inv-build .inv-build__form > .eyebrow::before { display: none; }
+.inv-build .inv-h1 { color: var(--ac); font-weight: 600; letter-spacing: -.01em; }
+.inv-build .inv-lead { color: #5a4a40; }
+
+/* each section = an invitation card */
+.inv-build .inv-box { position: relative; padding: 26px 24px 22px; border: 0; border-radius: 18px; background: #fffaf0;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 70%, transparent), inset 0 0 0 6px #fffaf0, inset 0 0 0 7px rgba(195, 148, 70, .35), 0 18px 40px -26px rgba(58, 8, 18, .35); }
+.inv-build .inv-box legend { font-size: 1.6rem; color: var(--ac); gap: 12px; }
+.inv-build .inv-box legend span { position: relative; width: 38px; height: 38px; font-family: var(--serif, serif); font-size: 17px; color: var(--ac); background: none; isolation: isolate; }
+.inv-build .inv-box legend span::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: 50%; background: repeating-conic-gradient(var(--marigold2) 0 15deg, var(--marigold) 15deg 30deg); }
+.inv-build .inv-box legend span::after { content: ''; position: absolute; inset: 6px; z-index: -1; border-radius: 50%; background: #fff6e0; }
+.inv-build .inv-js-rv { animation: invIn .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes invIn { from { opacity: 0; transform: translateY(14px); } }
+
+/* fields */
+.inv-build .inv-field > span { color: var(--ink2); }
+.inv-build .inv-field input, .inv-build .inv-field textarea, .inv-build .inv-field select, .inv-build .inv-coupon__row input {
+  background: #fffdf8; border: 1.5px solid rgba(195, 148, 70, .45); border-radius: 12px; }
+.inv-build .inv-field input:hover, .inv-build .inv-field textarea:hover, .inv-build .inv-field select:hover { border-color: rgba(195, 148, 70, .8); }
+.inv-build .inv-field input:focus, .inv-build .inv-field textarea:focus, .inv-build .inv-field select:focus, .inv-build .inv-coupon__row input:focus {
+  border-color: var(--ac); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac) 14%, transparent); }
+
+/* accordions */
+.inv-build .inv-acc { border: 1.5px solid rgba(195, 148, 70, .35); border-radius: 14px; background: #fffdf8; transition: border-color .2s ease, box-shadow .2s ease; }
+.inv-build .inv-acc:hover { border-color: rgba(195, 148, 70, .7); }
+.inv-build .inv-acc[open] { background: #fff; border-color: color-mix(in srgb, var(--ac) 45%, transparent); box-shadow: 0 10px 24px -16px rgba(58, 8, 18, .35); }
+.inv-build .inv-acc__sum b { font-family: var(--serif, serif); font-size: 1.2rem; font-weight: 600; color: var(--ac); }
+.inv-build .inv-acc__sum::before { content: ''; position: absolute; right: 9px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: color-mix(in srgb, var(--ac) 9%, transparent); transition: background .2s ease; }
+.inv-build .inv-acc[open] > .inv-acc__sum::before { background: color-mix(in srgb, var(--ac) 16%, transparent); }
+.inv-build .inv-acc__sum::after { border-color: var(--ac) !important; z-index: 1; }
+.inv-build .inv-acc[open] > .inv-acc__body { animation: invIn .35s ease both; }
+
+/* look and plan options: little cards with a gold seal when picked */
+.inv-build .inv-opt__in { position: relative; border: 1.5px solid rgba(195, 148, 70, .4); border-radius: 16px; background: #fffdf8; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.inv-build .inv-opt:hover .inv-opt__in { transform: translateY(-2px); border-color: rgba(195, 148, 70, .8); }
+.inv-build .inv-opt input:checked + .inv-opt__in { border-color: var(--ac); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 14%, transparent), 0 14px 26px -18px rgba(58, 8, 18, .5); }
+.inv-build .inv-opt input:checked + .inv-opt__in::after { content: '\2713'; position: absolute; top: -10px; right: -8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #4a0a14;
+  background: radial-gradient(circle at 35% 30%, #f0c46a, #c39446 55%, #8a6424); box-shadow: 0 0 0 3px #fffaf0, 0 4px 8px rgba(42, 10, 10, .3); animation: invSeal .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes invSeal { from { scale: .2; } }
+.inv-build .inv-opt__in b { font-family: var(--serif, serif); font-size: 1.2rem; font-weight: 600; color: var(--ac); }
+.inv-build .inv-opt__in em { color: var(--ac); }
+.inv-build .inv-opt__badge { background: var(--ac); }
+.inv-build .inv-addon__in { border-radius: 14px; background: #fffdf8; border-color: rgba(195, 148, 70, .45); }
+.inv-build .inv-addon.is-on .inv-addon__in { background: #f1faf3; border-color: #1fa855; }
+
+/* photos */
+.inv-build .inv-photo__sel { border-radius: 14px; border-color: rgba(195, 148, 70, .6); background: #fffdf8; }
+.inv-build .inv-photo__sel:hover { border-color: var(--ac); }
+.inv-build .inv-photo__up { border-color: rgba(195, 148, 70, .55); background: #fffdf8; }
+.inv-build .inv-photo__up:hover { border-color: var(--ac); color: var(--ac); }
+
+/* pay */
+.inv-build .inv-pay { border: 0; border-radius: 999px; background: var(--ac); color: #fff8ec; font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 220, 160, .35), 0 6px 0 color-mix(in srgb, var(--ac) 60%, #000); transition: transform .15s ease, box-shadow .15s ease; }
+.inv-build .inv-pay:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px rgba(255, 220, 160, .35), 0 8px 0 color-mix(in srgb, var(--ac) 60%, #000); }
+.inv-build .inv-pay:active { transform: translateY(4px); box-shadow: inset 0 0 0 1.5px rgba(255, 220, 160, .35), 0 2px 0 color-mix(in srgb, var(--ac) 60%, #000); }
+.inv-build .inv-link { color: var(--ac); text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* the live preview, inside a mehrab arch */
+.inv-arch { position: relative; padding: 34px 26px 26px; border-radius: 999px 999px 26px 26px; background: var(--ac); overflow: hidden;
+  box-shadow: 0 30px 60px -28px rgba(58, 8, 18, .55); }
+.inv-arch::after { content: ''; position: absolute; inset: 10px 10px 10px; border: 1.5px solid rgba(255, 220, 160, .55); border-radius: 999px 999px 18px 18px; pointer-events: none; }
+.inv-arch__pat { position: absolute; inset: 0; opacity: .45; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(255, 220, 160, .35) 9.5px 10.5px, transparent 11px) 0 0 / 36px 36px, radial-gradient(circle, rgba(255, 220, 160, .45) 1.5px, transparent 2px) 18px 18px / 36px 36px; }
+.inv-arch .inv-phone { position: relative; z-index: 1; max-width: 330px; margin-top: 30px; background: #1d1416; box-shadow: 0 20px 40px rgba(0, 0, 0, .45); }
+.inv-build .inv-live { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--mute2); }
+.inv-live i { width: 8px; height: 8px; border-radius: 50%; background: #1fa855; animation: invLive 1.6s ease-out infinite; }
+@keyframes invLive { 0% { box-shadow: 0 0 0 0 rgba(31, 168, 85, .55); } 100% { box-shadow: 0 0 0 9px rgba(31, 168, 85, 0); } }
+
+@media (max-width: 960px) {
+  .inv-arch { max-width: 340px; margin: 0 auto; padding: 26px 20px 20px; }
+  .inv-arch .inv-phone { max-width: 260px; margin-top: 22px; }
+}
+@media (max-width: 560px) {
+  .inv-build { padding-top: 96px !important; }
+  .inv-toran { height: 80px; }
+  .inv-toran span:nth-child(n+10) { display: none; }
+  .inv-toran b { width: 16px; height: 16px; }
+  .inv-build .inv-box { padding: 22px 16px 18px; }
+  .inv-arch { max-width: 300px; }
+  .inv-arch .inv-phone { max-width: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv-toran span, .inv-live i { animation: none; }
+}

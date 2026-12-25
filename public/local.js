@@ -58,6 +58,10 @@
       copy.textContent='Copy link'
       copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);copy.textContent='Copied ✓'}catch{dialog.querySelector('p').textContent=link.href}}
       dialog.querySelector('div').prepend(link,copy)
+      if(window.shareSavedGift){
+        copy.textContent='Share gift'
+        copy.onclick=()=>window.shareSavedGift(link.href)
+      }
     }
     dialog.querySelectorAll('div>*').forEach(e=>e.style.cssText='color:white;background:#a82138;padding:10px 14px;border:none;border-radius:35px;cursor:pointer;font:600 14px system-ui')
     document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()
@@ -74,6 +78,9 @@
   window.addEventListener('click',e=>{
     const btn=e.target.closest('button,a')
     if(!btn)return
+    if(window.shareSavedGift && btn.matches('#invPay,[data-dsb-pay],#storySave')){
+      e.preventDefault();e.stopImmediatePropagation();save();return
+    }
     if(btn.id==='buyBtn'||btn.id==='localSave'||btn.querySelector('#gsPbGoTxt')){
       e.preventDefault();e.stopImmediatePropagation()
       if(window.localConfig)save();else notice('Online checkout is unavailable in this local copy.')

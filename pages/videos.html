@@ -249,116 +249,49 @@ oaiq("init",{pixelId:"UhZ1Pqm8yYUNXVLrGBcBQS"});
         .nav__dd-foot a:hover{text-decoration:underline;text-underline-offset:3px}
         </style>
 
-<style id="dsc-xmas">
-:root{--xm-red:#b3262e;--xm-pine:#1f4d3a;--xm-cream:#fbf5ea;--xm-gold:#c99a3b;--xm-stripe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Crect width='20' height='7' fill='%23fbf5ea'/%3E%3Cpath d='M-3 7L4 0h5L2 7zM7 7l7-7h5l-7 7zM17 7l7-7h5l-7 7z' fill='%23b3262e'/%3E%3Cpath d='M4.5 7L11.5 0h1.4L5.9 7zM14.5 7l7-7' stroke='%231f4d3a' stroke-width='1.2'/%3E%3C/svg%3E")}
-.nav--xmas{background:rgba(251,245,234,.93)}
-.nav--xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;pointer-events:none;
-  background:var(--xm-stripe) 0 0/20px 7px repeat-x;box-shadow:0 1px 0 rgba(31,77,58,.25)}
-.nav--xmas .nav__in{padding-top:6px}
-/* fairy lights hanging under the bar */
-.xm-lights{position:absolute;left:0;right:0;top:100%;height:20px;pointer-events:none;overflow:hidden}
-.xm-lights svg.xm-wire{position:absolute;left:0;top:0;width:100%;height:12px}
-.xm-lights i{position:absolute;top:5px;left:var(--x);width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
-  background:var(--c);box-shadow:inset -1.5px -2px 0 rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.12);animation:xmBlink 2.6s ease-in-out var(--dl) infinite}
-.xm-lights i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3b3b36}
-@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.42}}
-.xm-logo{position:relative;display:inline-block;line-height:0;flex:none}
-.xm-logo > img:first-child{position:relative;box-shadow:0 0 0 2px var(--xm-cream),0 0 0 3px rgba(179,38,46,.2)}
-.xm-hat{position:absolute;right:-13px;top:-15px;width:30px;height:auto;transform:rotate(18deg);transform-origin:40% 90%;pointer-events:none;
-  filter:drop-shadow(0 1px 1px rgba(60,20,20,.25));animation:xmTip 5s ease-in-out infinite}
-@keyframes xmTip{0%,100%{transform:rotate(18deg)}50%{transform:rotate(10deg)}}
-.xm-word{color:var(--ink,#302a2c)}
-.xm-tag{display:none;align-items:center;gap:6px;font-family:var(--sans,system-ui,sans-serif);font-size:.7rem;font-weight:700;letter-spacing:.03em;
-  color:var(--xm-red);background:#fff;border:1.5px solid rgba(179,38,46,.35);padding:2px 10px 2px 4px;border-radius:99px;white-space:nowrap}
-.xm-tag img{width:18px;height:18px}
-/* the tag only shows where the bar has room: India visitors get an extra "Get Plus" button */
-@media (min-width:1440px){.nav__in:not(:has(.nav__plus)) .xm-tag{display:inline-flex;margin-left:4px}}
-.nav--xmas .nav__brand{flex:none}
-.nav--xmas .nav__brand,.foot__brand.xm-foot{gap:13px}
-.foot__brand.xm-foot .xm-hat{right:-12px;top:-14px;width:27px;animation:none}
-/* snowfall */
-.xm-snow{position:fixed;inset:0;z-index:61;pointer-events:none;overflow:hidden;contain:strict}
-.xm-snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
-  background:#fff;box-shadow:0 0 0 1px rgba(150,120,110,.35);opacity:.95;will-change:transform;animation:xmFall var(--d) linear var(--dl) infinite}
-@keyframes xmFall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--dx),52vh,0)}100%{transform:translate3d(0,104vh,0)}}
-@media (max-width:700px){.xm-snow i:nth-child(2n){display:none}.xm-lights i:nth-child(3n){display:none}}
-html.gs-on .xm-snow,html.gs-on .xm-lights{display:none}
-html.gs-on body .gs-bar{position:relative}
-html.gs-on .gs-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;pointer-events:none;background:var(--xm-stripe) 0 0/14px 5px repeat-x}
-/* footer: ribbon on top + stickers peeking over the edge */
-.foot:has(.xm-foot){border-top:0;position:relative;margin-top:28px}
-.foot:has(.xm-foot)::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--xm-stripe) 0 0/20px 7px repeat-x}
-.xm-peek{position:absolute;z-index:1;top:14px;right:clamp(10px,2vw,28px);display:flex;align-items:flex-end;gap:2px;pointer-events:none}
-.xm-peek img{height:62px;width:auto;filter:drop-shadow(0 3px 4px rgba(60,30,20,.18))}
-.xm-peek img:nth-child(1){transform:rotate(-8deg);height:70px}
-.xm-peek img:nth-child(2){transform:rotate(6deg) translateY(6px)}
-.xm-peek img:nth-child(3){transform:rotate(-4deg);height:56px}
-@media (max-width:600px){.xm-peek{top:16px}.xm-peek img{height:46px}.xm-peek img:nth-child(1){height:52px}.xm-peek img:nth-child(3){height:42px}}
-/* homepage hero: Christmas stickers on the phones + warmer background tints */
-.hero__xm{position:absolute;z-index:4;height:auto;pointer-events:none;filter:drop-shadow(0 5px 6px rgba(70,30,20,.22));animation:xmBob 5s ease-in-out infinite}
-.hero__xm--tree{width:92px;left:-52px;top:44%;--r:-7deg}
-.hero__xm--holly{width:58px;right:-14px;top:22%;--r:14deg;animation-delay:-3.1s}
-@keyframes xmBob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-6px)}}
-.hero.is-away .hero__xm{animation-play-state:paused}
-@media (max-width:700px){.hero__xm--tree{width:62px;left:-10px;top:34%}.hero__xm--holly{width:44px;right:-4px}}
-.hero__aurora i:nth-child(1){background:radial-gradient(closest-side,rgba(226,140,132,.32),rgba(226,140,132,0))}
-.hero__aurora i:nth-child(2){background:radial-gradient(closest-side,rgba(160,196,170,.34),rgba(160,196,170,0))}
-.hero__aurora i:nth-child(3){background:radial-gradient(closest-side,rgba(240,206,140,.42),rgba(240,206,140,0))}
-@media (prefers-reduced-motion:reduce){.hero__xm{animation:none;transform:rotate(var(--r))}}
-/* Santa's sleigh flying back and forth along the header lights and the footer ribbon (owner 2026-12-13) */
-.xm-ride{position:absolute;left:0;right:0;height:40px;pointer-events:none;overflow:hidden;container-type:inline-size;z-index:0}
-/* inside the bar, behind the menu (links stay on top and clickable); runners skim the bar's bottom edge */
-.xm-ride--top{bottom:1px}
-.nav--xmas .nav__in{position:relative;z-index:1}
-/* inside the footer, just under its ribbon, behind the text and the peeking stickers */
-.xm-ride--foot{top:12px;height:46px}
-.foot:has(.xm-foot) > .wrap{position:relative;z-index:1}
-.xm-ride__go{position:absolute;left:0;bottom:1px;width:150px;will-change:transform;animation:xmRide var(--t,26s) linear var(--dl,0s) infinite}
-.xm-ride--top .xm-ride__go{width:112px;opacity:.9}
-.xm-ride__go svg{display:block;width:100%;height:auto;animation:xmTurn var(--t,26s) linear var(--dl,0s) infinite;filter:drop-shadow(0 2px 2px rgba(60,30,20,.2))}
-@keyframes xmRide{0%{transform:translateX(-160px)}46%,50%{transform:translateX(100cqw)}96%,100%{transform:translateX(-160px)}}
-@keyframes xmTurn{0%{transform:scaleX(1) translateY(0)}6%,18%,30%,42%{transform:scaleX(1) translateY(-3px)}12%,24%,36%{transform:scaleX(1) translateY(2px)}
-  47.9%{transform:scaleX(1)}48%{transform:scaleX(-1)}56%,68%,80%,92%{transform:scaleX(-1) translateY(-3px)}62%,74%,86%{transform:scaleX(-1) translateY(2px)}99.9%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
-.xm-ride .xm-leg{transform-box:fill-box;transform-origin:0 0;animation:xmLeg .5s ease-in-out infinite alternate}
-.xm-ride .xm-leg--b{animation-delay:-.25s}
-@keyframes xmLeg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@media (max-width:700px){.xm-ride__go{width:110px}.xm-ride--top .xm-ride__go{width:84px}.xm-ride--foot{top:10px}}
-html.gs-on .xm-ride--top{display:none}
-@media (prefers-reduced-motion:reduce){.xm-ride{display:none}}
-@media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-hat,.xm-lights i{animation:none}}
-/* ── Christmas buttons + cards (owner 2026-12-13: "buttons red ya christmas style me, cards ka this that").
-   Cranberry pill with a stitched ribbon edge (dashed outline inside), pine green on hover.
-   Gift cards = a wrapped present: candy-stripe top, holly sticker on the fold, cream paper.
-   3D cards (tpl--3d) and the homepage bands keep their own look. Studio (html.gs-on) untouched. */
-:root{--xm-red-d:#8f1d25;--xm-pine-d:#163a2b}
-html:not(.gs-on) .btn--primary,html:not(.gs-on) .btn--rose{background:var(--xm-red);color:#fff8ee;border-color:transparent;
-  box-shadow:0 8px 18px rgba(143,29,37,.24);outline:1.5px dashed rgba(255,248,238,.5);outline-offset:-5px}
-html:not(.gs-on) .btn--primary:hover,html:not(.gs-on) .btn--rose:hover{background:var(--xm-pine);box-shadow:0 10px 22px rgba(22,58,43,.26)}
-html:not(.gs-on) .btn--ghost{border-color:rgba(179,38,46,.32);color:var(--xm-red-d)}
-html:not(.gs-on) .btn--ghost:hover{border-color:var(--xm-red);background:#fff8f2}
-.eyebrow{color:var(--xm-red-d)}
-.eyebrow::before{width:26px;height:4px;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--xm-red) 0 4px,#fbf5ea 4px 7px,var(--xm-pine) 7px 11px,#fbf5ea 11px 14px)}
-.tpl:not(.tpl--3d){background:#fffaf2;border-color:rgba(179,38,46,.16)}
-.tpl:not(.tpl--3d)::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:3;pointer-events:none;background:var(--xm-stripe) 0 0/17px 6px repeat-x}
-.tpl:not(.tpl--3d):hover,.tpl:not(.tpl--3d):focus-within{border-color:rgba(179,38,46,.42)}
-.tpl:not(.tpl--3d) .tpl__body{position:relative}
-.tpl:not(.tpl--3d) .tpl__body::before{content:"";position:absolute;top:-24px;right:12px;width:44px;height:44px;z-index:2;pointer-events:none;
-  background:url("/assets/img/xmas/holly.webp?v=1796283497") center/contain no-repeat;transform:rotate(14deg);filter:drop-shadow(0 3px 3px rgba(70,30,20,.22))}
-.tpl:not(.tpl--3d) .tpl__kicker{color:var(--xm-pine)}
-.tpl:not(.tpl--3d) .tpl__now{color:var(--xm-red-d)}
-.tpl:not(.tpl--3d) .tpl__off{background:#e6f0e8;color:var(--xm-pine)}
-.tpl:not(.tpl--3d) .tpl__make{background:var(--xm-red);color:#fff8ee;outline:1.2px dashed rgba(255,248,238,.5);outline-offset:-4px}
-.tpl:not(.tpl--3d) .tpl__make:hover{background:var(--xm-pine)}
-.tpl:not(.tpl--3d) .tpl__flag--new{background:var(--xm-red);color:#fff8ee}
-.tpl:not(.tpl--3d) .tpl__flag--top{background:var(--xm-pine);color:#fff8ee}
-html:not(.gs-on) .gd-btn--main{background:var(--xm-red);color:#fff8ee;box-shadow:0 12px 26px rgba(143,29,37,.24);outline:1.5px dashed rgba(255,248,238,.5);outline-offset:-5px}
-html:not(.gs-on) .gd-btn--main:hover{background:var(--xm-pine)}
-html:not(.gs-on) .gd-final .gd-btn--main{background:#fff8ee;color:var(--xm-red-d);outline-color:rgba(179,38,46,.35)}
-html:not(.gs-on) .gd-btn--ghost{box-shadow:inset 0 0 0 1.5px rgba(179,38,46,.32);color:var(--xm-red-d)}
-html:not(.gs-on) .gd-eyebrow span{background:#f9e3e1;color:var(--xm-red-d)}
-html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
+<style id="dsc-newyear">
+:root{--ny-ink:#1e1b2e;--ny-cream:#fff0d2;--ny-pink:#ff5c8a;--ny-rose:#cf2159;--ny-gold:#ffc94d;--ny-teal:#2ba89a;--ny-strip:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%226%22%3E%3Cpath%20fill%3D%22%23ff5c8a%22%20d%3D%22M0%200h16v6H0z%22%2F%3E%3Cpath%20fill%3D%22%23ffc94d%22%20d%3D%22M16%200h16v6H16z%22%2F%3E%3Cpath%20fill%3D%22%232ba89a%22%20d%3D%22M32%200h16v6H32z%22%2F%3E%3Cpath%20fill%3D%22%231e1b2e%22%20d%3D%22M48%200h16v6H48z%22%2F%3E%3C%2Fsvg%3E")}
+.nav--ny{background:rgba(255,250,240,.95)}
+/* paper bunting under the bar */
+.nav--ny::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22216%22%20height%3D%2230%22%20viewBox%3D%220%200%20216%2030%22%3E%3Cpath%20d%3D%22M5.5%202.5L21.5%205.1L13.5%2018.8z%22%20fill%3D%22%23ff5c8a%22%2F%3E%3Cpath%20d%3D%22M32.5%206.6L48.5%208.5L40.5%2022.6z%22%20fill%3D%22%23ffc94d%22%2F%3E%3Cpath%20d%3D%22M59.5%209.5L75.5%2010.6L67.5%2025.1z%22%20fill%3D%22%232ba89a%22%2F%3E%3Cpath%20d%3D%22M86.5%2011.1L102.5%2011.5L94.5%2026.3z%22%20fill%3D%22%231e1b2e%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M113.5%2011.5L129.5%2011.1L121.5%2026.3z%22%20fill%3D%22%23ff5c8a%22%2F%3E%3Cpath%20d%3D%22M140.5%2010.6L156.5%209.5L148.5%2025.1z%22%20fill%3D%22%23ffc94d%22%2F%3E%3Cpath%20d%3D%22M167.5%208.5L183.5%206.6L175.5%2022.6z%22%20fill%3D%22%232ba89a%22%2F%3E%3Cpath%20d%3D%22M194.5%205.1L210.5%202.5L202.5%2018.8z%22%20fill%3D%22%231e1b2e%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%201.500Q108%2021.500%20216%201.500%22%20fill%3D%22none%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%201.500Q108%2021.500%20216%201.500%22%20fill%3D%22none%22%20stroke%3D%22%231e1b2e%22%20stroke-width%3D%221.400%22%2F%3E%3C%2Fsvg%3E") 50% 0/216px 30px repeat-x}
+.nav--ny .nav__brand{flex:none;gap:14px}
+.ny-logo{position:relative;display:inline-block;line-height:0;flex:none}
+.ny-hat{position:absolute;right:-11px;top:-15px;width:22px;height:auto;transform:rotate(24deg);transform-origin:30% 90%;pointer-events:none;animation:nyTip 4.500s ease-in-out infinite}
+@keyframes nyTip{0%,100%{transform:rotate(24deg)}50%{transform:rotate(15deg)}}
+.ny-tag{display:none;align-items:center;font:700 .7rem/1 var(--sans,system-ui,sans-serif);letter-spacing:.03em;color:var(--ny-cream);background:var(--ny-ink);padding:6px 11px;border-radius:4px;white-space:nowrap;transform:rotate(-2deg)}
+@media (min-width:1440px){.nav__in:not(:has(.nav__plus)) .ny-tag{display:inline-flex}}
+/* confetti: two falls, then gone */
+.ny-confetti{position:fixed;inset:0;z-index:61;pointer-events:none;overflow:hidden;contain:strict}
+.ny-confetti i{position:absolute;top:-20px;left:var(--x);width:7px;height:12px;border-radius:1px;background:var(--c);animation:nyFall var(--d) linear var(--dl) 2 both}
+.ny-confetti i.d{width:8px;height:8px;border-radius:50%}
+.ny-confetti i.s{width:4px;height:16px}
+@keyframes nyFall{0%{transform:translate3d(0,-20px,0) rotate(0) rotateX(0)}50%{transform:translate3d(var(--dx),52vh,0) rotate(200deg) rotateX(360deg)}100%{transform:translate3d(0,106vh,0) rotate(400deg) rotateX(720deg)}}
+@media (max-width:700px){.ny-confetti i:nth-child(2n){display:none}.nav--ny::after{background-size:172px 24px;height:24px}}
+/* gift studio stays clean */
+html.gs-on .ny-confetti,html.gs-on .nav--ny::after{display:none}
+/* buttons: raspberry with a hard ink edge, like the ticket's button */
+html:not(.gs-on) .btn--primary,html:not(.gs-on) .btn--rose,html:not(.gs-on) .gd-btn--main{background:var(--ny-rose);color:#fff;border-color:transparent;box-shadow:0 4px 0 var(--ny-ink)}
+html:not(.gs-on) .btn--primary:hover,html:not(.gs-on) .btn--rose:hover,html:not(.gs-on) .gd-btn--main:hover{background:#b8174b;color:#fff;box-shadow:0 5px 0 var(--ny-ink)}
+html:not(.gs-on) .btn--primary:active,html:not(.gs-on) .btn--rose:active,html:not(.gs-on) .gd-btn--main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ny-ink)}
+html:not(.gs-on) .btn--sm.btn--primary{box-shadow:0 3px 0 var(--ny-ink)}
+/* gift cards: a paper-party strip along the top */
+.tpl:not(.tpl--3d)::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:3;pointer-events:none;background:var(--ny-strip) 0 0/64px 6px repeat-x}
+.tpl:not(.tpl--3d):hover,.tpl:not(.tpl--3d):focus-within{border-color:rgba(30,27,46,.45)}
+.tpl:not(.tpl--3d) .tpl__make{background:var(--ny-ink);color:var(--ny-cream)}
+.tpl:not(.tpl--3d) .tpl__make:hover{background:var(--ny-rose);color:#fff}
+/* footer: bunting along the edge + the 2027 balloons */
+.foot:has(.ny-foot){border-top:0;position:relative}
+.foot:has(.ny-foot)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22216%22%20height%3D%2230%22%20viewBox%3D%220%200%20216%2030%22%3E%3Cpath%20d%3D%22M5.5%202.5L21.5%205.1L13.5%2018.8z%22%20fill%3D%22%23ff5c8a%22%2F%3E%3Cpath%20d%3D%22M32.5%206.6L48.5%208.5L40.5%2022.6z%22%20fill%3D%22%23ffc94d%22%2F%3E%3Cpath%20d%3D%22M59.5%209.5L75.5%2010.6L67.5%2025.1z%22%20fill%3D%22%232ba89a%22%2F%3E%3Cpath%20d%3D%22M86.5%2011.1L102.5%2011.5L94.5%2026.3z%22%20fill%3D%22%231e1b2e%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M113.5%2011.5L129.5%2011.1L121.5%2026.3z%22%20fill%3D%22%23ff5c8a%22%2F%3E%3Cpath%20d%3D%22M140.5%2010.6L156.5%209.5L148.5%2025.1z%22%20fill%3D%22%23ffc94d%22%2F%3E%3Cpath%20d%3D%22M167.5%208.5L183.5%206.6L175.5%2022.6z%22%20fill%3D%22%232ba89a%22%2F%3E%3Cpath%20d%3D%22M194.5%205.1L210.5%202.5L202.5%2018.8z%22%20fill%3D%22%231e1b2e%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M0%201.500Q108%2021.500%20216%201.500%22%20fill%3D%22none%22%20stroke%3D%22%23fff0d2%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%201.500Q108%2021.500%20216%201.500%22%20fill%3D%22none%22%20stroke%3D%22%231e1b2e%22%20stroke-width%3D%221.400%22%2F%3E%3C%2Fsvg%3E") 50% 0/216px 30px repeat-x}
+.foot__brand.ny-foot{gap:14px}
+.ny-foot .ny-hat{animation:none}
+.ny-peek{position:absolute;z-index:1;top:34px;right:clamp(14px,3vw,44px);width:150px;height:auto;pointer-events:none}
+.ny-bal{animation:nyBal 4s ease-in-out var(--dl) infinite}
+@keyframes nyBal{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.dm:has(.ny-foot) .dm-sky .wrap{padding-top:112px}
+@media (max-width:700px){.ny-peek{width:112px;top:32px;right:12px}.dm:has(.ny-foot) .dm-sky .wrap{padding-top:92px}}
+@media (prefers-reduced-motion:reduce){.ny-confetti{display:none}.ny-hat,.ny-bal{animation:none}}
 </style>
-<div class="xm-snow" aria-hidden="true"><i style="--x:5%;--s:5px;--d:14s;--dl:-2s;--dx:24px"></i><i style="--x:14%;--s:3px;--d:18s;--dl:-9s;--dx:-18px"></i><i style="--x:23%;--s:6px;--d:16s;--dl:-5s;--dx:28px"></i><i style="--x:34%;--s:4px;--d:19s;--dl:-13s;--dx:-20px"></i><i style="--x:45%;--s:3px;--d:15s;--dl:-1s;--dx:16px"></i><i style="--x:56%;--s:6px;--d:18s;--dl:-7s;--dx:-26px"></i><i style="--x:67%;--s:4px;--d:16s;--dl:-11s;--dx:20px"></i><i style="--x:78%;--s:6px;--d:20s;--dl:-3s;--dx:-22px"></i><i style="--x:88%;--s:3px;--d:15s;--dl:-14s;--dx:18px"></i><i style="--x:95%;--s:5px;--d:17s;--dl:-6s;--dx:-16px"></i></div>
+<div class="ny-confetti" aria-hidden="true"><i class="" style="--x:6%;--c:#ff5c8a;--d:9s;--dl:0.4s;--dx:30px"></i><i class="d" style="--x:15%;--c:#ffc94d;--d:11s;--dl:2.1s;--dx:-24px"></i><i class="" style="--x:24%;--c:#2ba89a;--d:10s;--dl:1.2s;--dx:26px"></i><i class="s" style="--x:33%;--c:#1e1b2e;--d:12s;--dl:3.4s;--dx:-30px"></i><i class="d" style="--x:42%;--c:#ff5c8a;--d:10s;--dl:0.9s;--dx:22px"></i><i class="" style="--x:51%;--c:#ffc94d;--d:9s;--dl:2.8s;--dx:-20px"></i><i class="s" style="--x:60%;--c:#2ba89a;--d:12s;--dl:0.2s;--dx:34px"></i><i class="" style="--x:69%;--c:#ff5c8a;--d:11s;--dl:3.1s;--dx:-26px"></i><i class="s" style="--x:78%;--c:#ffc94d;--d:10s;--dl:1.6s;--dx:20px"></i><i class="d" style="--x:87%;--c:#2ba89a;--d:9s;--dl:2.4s;--dx:-32px"></i><i class="" style="--x:95%;--c:#ff5c8a;--d:12s;--dl:0.7s;--dx:-18px"></i></div>
 <style id="dsc-nav-plus">
         .nav .nav__plus{display:inline-flex;align-items:center;gap:7px;margin-left:var(--s-4,16px);padding:8px 15px 8px 12px;border-radius:999px;
           text-decoration:none;white-space:nowrap;font-size:var(--t-sm,15px);font-weight:700;letter-spacing:.01em;
@@ -376,15 +309,15 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
         @media (max-width:960px){.nav__in:has(.nav__plus){gap:8px}.nav__in:has(.nav__plus) .nav__brand{margin-right:0;flex:none}.nav .nav__plus{margin-left:auto;margin-right:0;padding:6px 11px 6px 9px;font-size:13px;gap:5px}.nav__plus svg{width:14px;height:14px}.nav__plus + .nav__account{margin-left:0}}
         @media (max-width:379px){.nav .nav__plus{padding:0;width:36px;height:36px;justify-content:center}.nav__plus .nav__plus-short{display:none}.nav__plus svg{width:17px;height:17px}}
         </style>
-<header class="nav nav--xmas" id="dscNav">
-        <span class="xm-lights" aria-hidden="true"><svg class="xm-wire" viewBox="0 0 1000 12" preserveAspectRatio="none"><path d="M0 1 Q20.83 9 41.67 1 Q62.50 9 83.33 1 Q104.17 9 125.00 1 Q145.83 9 166.67 1 Q187.50 9 208.33 1 Q229.17 9 250.00 1 Q270.83 9 291.67 1 Q312.50 9 333.33 1 Q354.17 9 375.00 1 Q395.83 9 416.67 1 Q437.50 9 458.33 1 Q479.17 9 500.00 1 Q520.83 9 541.67 1 Q562.50 9 583.33 1 Q604.17 9 625.00 1 Q645.83 9 666.67 1 Q687.50 9 708.33 1 Q729.17 9 750.00 1 Q770.83 9 791.67 1 Q812.50 9 833.33 1 Q854.17 9 875.00 1 Q895.83 9 916.67 1 Q937.50 9 958.33 1 Q979.17 9 1000.00 1" fill="none" stroke="#3b3b36" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><i style="--x:2.083%;--c:#d6333c;--dl:-0s"></i><i style="--x:6.25%;--c:#e8b23a;--dl:-0.85s"></i><i style="--x:10.417%;--c:#2f7a55;--dl:-1.1s"></i><i style="--x:14.583%;--c:#f2efe6;--dl:-0.3s"></i><i style="--x:18.75%;--c:#d6333c;--dl:-0.55s"></i><i style="--x:22.917%;--c:#e8b23a;--dl:-1.4s"></i><i style="--x:27.084%;--c:#2f7a55;--dl:-0s"></i><i style="--x:31.25%;--c:#d6333c;--dl:-0.85s"></i><i style="--x:35.417%;--c:#e8b23a;--dl:-1.1s"></i><i style="--x:39.584%;--c:#2f7a55;--dl:-0.3s"></i><i style="--x:43.75%;--c:#f2efe6;--dl:-0.55s"></i><i style="--x:47.917%;--c:#d6333c;--dl:-1.4s"></i><i style="--x:52.084%;--c:#e8b23a;--dl:-0s"></i><i style="--x:56.25%;--c:#2f7a55;--dl:-0.85s"></i><i style="--x:60.417%;--c:#d6333c;--dl:-1.1s"></i><i style="--x:64.584%;--c:#e8b23a;--dl:-0.3s"></i><i style="--x:68.751%;--c:#2f7a55;--dl:-0.55s"></i><i style="--x:72.917%;--c:#f2efe6;--dl:-1.4s"></i><i style="--x:77.084%;--c:#d6333c;--dl:-0s"></i><i style="--x:81.251%;--c:#e8b23a;--dl:-0.85s"></i><i style="--x:85.417%;--c:#2f7a55;--dl:-1.1s"></i><i style="--x:89.584%;--c:#d6333c;--dl:-0.3s"></i><i style="--x:93.751%;--c:#e8b23a;--dl:-0.55s"></i><i style="--x:97.917%;--c:#2f7a55;--dl:-1.4s"></i></span><span class="xm-ride xm-ride--top" aria-hidden="true"><span class="xm-ride__go" style="--t:26s;--dl:0s"><svg viewBox="-2 0 160 42" xmlns="http://www.w3.org/2000/svg"><path d="M42 15Q70 22 96 15.5M96 15.5Q118 22 135 15.5" fill="none" stroke="#7a2a1e" stroke-width=".9"/><path d="M7 22c-3-6 0-13 6-14l1-2 3 1-1 2c5 1 7 8 4 13z" fill="#8c6b45"/><path d="M12 7.6l4 .8" stroke="#5e4529" stroke-width="1.2"/><rect x="9" y="11" width="5" height="5" rx=".8" fill="#2f7a55"/><path d="M11.5 11v5" stroke="#e8b23a" stroke-width="1"/><path d="M22 24c0-7 4-12 10-12s9 5 9 12z" fill="#c62d36"/><path d="M22.5 21h18" stroke="#f6f1e7" stroke-width="2.2"/><path d="M38 16l7 1.6" stroke="#c62d36" stroke-width="3.2" stroke-linecap="round"/><circle cx="45.6" cy="17.6" r="1.6" fill="#2b2b2b"/><circle cx="33" cy="9" r="4" fill="#f2c9a5"/><path d="M28.6 9.6c0 4 2.2 6.6 4.6 6.6s4.6-2.6 4.6-6.6c-1.4 1.2-7.8 1.2-9.2 0z" fill="#f6f1e7"/><path d="M28.6 7.4c.2-3.6 2.6-5.4 5-5.4 2.8 0 4 1.6 5 3.6l2.4-.4c-1.4-4-4.4-6-7.6-5.6-3.6.4-6 3.2-5.6 7.8z" fill="#c62d36"/><path d="M28.4 7.6c2.4-.8 7.4-.8 9.8 0" stroke="#f6f1e7" stroke-width="1.8" stroke-linecap="round"/><circle cx="41.4" cy="5.2" r="1.7" fill="#f6f1e7"/><circle cx="34.4" cy="8.4" r=".6" fill="#2b2b2b"/><path d="M4 20h44c4 0 6-2 7-6.6h4.4C59 24 54 31 45 31H13c-6 0-9-4-9-11z" fill="#b3262e"/><path d="M6 23.4h42c3.4 0 5.6-1.8 6.6-5" fill="none" stroke="#e8b23a" stroke-width="1.2"/><path d="M14 31v5M28 31v5M42 31v5" stroke="#c99a3b" stroke-width="1.6"/><path d="M4 36h48c6 0 9-3 9.4-7.4-.2-2-1.8-2.6-3-1.8" fill="none" stroke="#c99a3b" stroke-width="2" stroke-linecap="round"/><g transform="translate(64 0)"><path class="xm-leg" d="M21 25l6 4 2-.5" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="xm-leg xm-leg--b" d="M8 25l-6 4-1.5-.6" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5l-3.2-2.4" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="13.5" cy="21.5" rx="12" ry="5.6" fill="#8a5a3b"/><ellipse cx="13" cy="24.2" rx="8.5" ry="2.4" fill="#c9a27a"/><path d="M21 19.5L27.6 11.4 31 12.6 26 22.6z" fill="#8a5a3b"/><ellipse cx="31.6" cy="11.4" rx="4.6" ry="3" transform="rotate(12 31.6 11.4)" fill="#8a5a3b"/><circle cx="31.4" cy="10.3" r=".8" fill="#2a1a12"/><path d="M28.6 8.6l-2.6-5.4M27.4 6l-3-1.2M31.2 8.4l1.2-5.6M31.9 5.4l3-1.6" fill="none" stroke="#5a3a24" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 9.8l-2.6-.8" stroke="#6b4329" stroke-width="1.6" stroke-linecap="round"/><circle cx="35.4" cy="12.2" r="1.2" fill="#3a2418"/><path d="M15 16.2v10.6" stroke="#b3262e" stroke-width="2.4"/><circle cx="15" cy="27.6" r="1.6" fill="#e8b23a"/></g><g transform="translate(102 0)"><path class="xm-leg" d="M21 25l6 4 2-.5" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="xm-leg xm-leg--b" d="M8 25l-6 4-1.5-.6" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5l-3.2-2.4" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="13.5" cy="21.5" rx="12" ry="5.6" fill="#8a5a3b"/><ellipse cx="13" cy="24.2" rx="8.5" ry="2.4" fill="#c9a27a"/><path d="M21 19.5L27.6 11.4 31 12.6 26 22.6z" fill="#8a5a3b"/><ellipse cx="31.6" cy="11.4" rx="4.6" ry="3" transform="rotate(12 31.6 11.4)" fill="#8a5a3b"/><circle cx="31.4" cy="10.3" r=".8" fill="#2a1a12"/><path d="M28.6 8.6l-2.6-5.4M27.4 6l-3-1.2M31.2 8.4l1.2-5.6M31.9 5.4l3-1.6" fill="none" stroke="#5a3a24" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 9.8l-2.6-.8" stroke="#6b4329" stroke-width="1.6" stroke-linecap="round"/><circle cx="35.6" cy="12.2" r="1.9" fill="#e0333c"/><path d="M15 16.2v10.6" stroke="#b3262e" stroke-width="2.4"/><circle cx="15" cy="27.6" r="1.6" fill="#e8b23a"/></g></svg></span></span>    <div class="wrap nav__in">
-                <a class="nav__brand" href="/" aria-label="DilSeCraft home, Merry Christmas">
-            <span class="xm-logo" aria-hidden="true">
+<header class="nav nav--ny" id="dscNav">
+            <div class="wrap nav__in">
+                <a class="nav__brand" href="/" aria-label="DilSeCraft home, Happy New Year 2027">
+            <span class="ny-logo" aria-hidden="true">
                 <img src="/uploads/media/logo-7eed9ad93cc8.png?v=1786125135" alt="" width="32" height="32" decoding="async">
-                <img class="xm-hat" src="/assets/img/xmas/hat.webp?v=1796283472" alt="" width="34" height="27" decoding="async">
+                <svg class="ny-hat" viewBox="0 0 34 36" aria-hidden="true" focusable="false"><path d="M17 5L30 31Q17 37 4 31z" fill="#ff5c8a" stroke="#1e1b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.600 14.200Q17 16.800 21.600 14.200M8.700 22Q17 26.500 25.400 22" fill="none" stroke="#ffc94d" stroke-width="2.6"/><path d="M4 31Q17 37 30 31" fill="none" stroke="#1e1b2e" stroke-width="1.600" stroke-linecap="round"/><circle cx="17" cy="5" r="4" fill="#2ba89a" stroke="#1e1b2e" stroke-width="1.500"/></svg>
             </span>
-            <span class="xm-word">DilSeCraft<sup class="dsc-tm" style="font-size:.5em;font-weight:600;margin-left:1px;vertical-align:super;line-height:0">™</sup></span>
-            <span class="xm-tag" aria-hidden="true"><img src="/assets/img/xmas/holly.webp?v=1796283497" alt="" width="18" height="18" decoding="async">Merry Christmas</span>
+            <span class="ny-word">DilSeCraft<sup class="dsc-tm" style="font-size:.5em;font-weight:600;margin-left:1px;vertical-align:super;line-height:0">™</sup></span>
+            <span class="ny-tag" aria-hidden="true">Happy New Year 2027</span>
         </a>
         
         <nav class="nav__links" aria-label="Main">
@@ -503,28 +436,28 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                         <path d="M430 266 Q433 291 455 294 Q433 296 430 322 Q425 298 406 294 Q425 291 430 266M465 236 Q468 251 482 254 Q467 256 465 271 Q462 257 450 254 Q462 252 465 236" fill="#D99F39"/>
                     </svg>
                                         <a class="vs-slide vs-play" data-pos="front" href="/videos/golden-blush" data-name="Golden Blush Birthday" aria-label="Make Golden Blush Birthday">
-                        <img src="/media-unavailable" alt="" width="540" height="960" fetchpriority="high">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/golden-blush.jpg" alt="" width="540" height="960" fetchpriority="high">
+                        
                         <span class="vs-use">Use template <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                     </a>
                                         <a class="vs-slide vs-play" data-pos="next" href="/videos/sunset-beach-love" data-name="Names in the Sand" aria-label="Make Names in the Sand" tabindex="-1">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sunset-beach-love.jpg" alt="" width="540" height="960" loading="lazy">
+                        
                         <span class="vs-use">Use template <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                     </a>
                                         <a class="vs-slide vs-play" data-pos="away" href="/videos/squad-goals" data-name="Squad Goals" aria-label="Make Squad Goals" tabindex="-1">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/squad-goals.jpg" alt="" width="540" height="960" loading="lazy">
+                        
                         <span class="vs-use">Use template <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                     </a>
                                         <a class="vs-slide vs-play" data-pos="away" href="/videos/christmas-cozy" data-name="Cosy Merry Christmas" aria-label="Make Cosy Merry Christmas" tabindex="-1">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/christmas-cozy.jpg" alt="" width="540" height="960" loading="lazy">
+                        
                         <span class="vs-use">Use template <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                     </a>
                                         <a class="vs-slide vs-play" data-pos="prev" href="/videos/love-letter-story" data-name="Love Letter" aria-label="Make Love Letter" tabindex="-1">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/love-letter-story.jpg" alt="" width="540" height="960" loading="lazy">
+                        
                         <span class="vs-use">Use template <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                     </a>
                                     </div>
@@ -544,8 +477,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
             </div>
             <div class="vs-occs">
                                 <a class="vs-occ vs-play" href="/videos/birthday" data-route="birthday" style="--delay:0ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/birthday.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-cake2" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Birthday</strong>
@@ -554,8 +487,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/anniversary" data-route="anniversary" style="--delay:55ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/anniversary.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-balloon-heart" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Anniversary</strong>
@@ -564,8 +497,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/love" data-route="love" style="--delay:110ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-heart" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Love</strong>
@@ -574,8 +507,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/diwali" data-route="diwali" style="--delay:165ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/diwali.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-brightness-high" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Diwali</strong>
@@ -584,8 +517,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/bhai-dooj" data-route="bhai-dooj" style="--delay:220ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/bhai-dooj.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-flower1" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Bhai Dooj</strong>
@@ -594,8 +527,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/friendship" data-route="friendship" style="--delay:0ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/friendship.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Friends</strong>
@@ -604,8 +537,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/miss-you" data-route="miss-you" style="--delay:55ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-cloud-moon" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Miss You</strong>
@@ -614,8 +547,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/sorry" data-route="sorry" style="--delay:110ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/sorry.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-envelope-heart" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Sorry</strong>
@@ -624,8 +557,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/new-year" data-route="new-year" style="--delay:165ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/new-year.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>New Year</strong>
@@ -634,8 +567,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                     <i class="bi bi-arrow-up-right vs-arrow" aria-hidden="true"></i>
                 </a>
                                 <a class="vs-occ vs-play" href="/videos/christmas" data-route="christmas" style="--delay:220ms">
-                    <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                    <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <img src="/posters/christmas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                    
                     <span class="vs-icon"><i class="bi bi-tree" aria-hidden="true"></i></span>
                     <span class="vs-occ-copy">
                         <strong>Christmas</strong>
@@ -691,8 +624,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
             <div class="vs-grid">
                                 <a class="vs-card" href="/videos/golden-blush" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/golden-blush.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -705,8 +638,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/neon-party" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/neon-party.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -719,8 +652,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/movie-trailer" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/movie-trailer.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -733,8 +666,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/disco-fever" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/disco-fever.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -747,8 +680,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/magazine-cover" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/magazine-cover.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -761,8 +694,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/filmy-star" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/filmy-star.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -775,8 +708,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/retro-vhs" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/retro-vhs.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -789,8 +722,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/black-gold-luxe" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/black-gold-luxe.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -803,8 +736,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/level-up-gamer" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/level-up-gamer.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -817,8 +750,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/pastel-dream" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/pastel-dream.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -831,8 +764,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/royal-jharokha" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/royal-jharokha.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -845,8 +778,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/kids-party" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/kids-party.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>9 photos</span>
                     </div>
@@ -859,8 +792,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/watercolor-garden" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/watercolor-garden.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -873,8 +806,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/desi-dhamaka" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/desi-dhamaka.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -887,8 +820,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/candy-land" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/candy-land.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -901,8 +834,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/starry-night" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/starry-night.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -915,8 +848,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/space-birthday" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/space-birthday.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -929,8 +862,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/make-a-wish" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/make-a-wish.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -943,8 +876,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/minimal-elegance" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/minimal-elegance.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -957,8 +890,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/photo-booth" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/photo-booth.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>9 photos</span>
                     </div>
@@ -971,8 +904,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/birthday-queen" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/birthday-queen.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -985,8 +918,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/scrapbook-memories" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/scrapbook-memories.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -999,8 +932,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/balloon-bash" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/balloon-bash.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1013,8 +946,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/rose-gold-glam" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/rose-gold-glam.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1027,8 +960,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bollywood-poster" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bollywood-poster.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1041,8 +974,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/teddy-hug" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/teddy-hug.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1055,8 +988,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/comic-pop" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/comic-pop.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1069,8 +1002,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/boho-bloom" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/boho-bloom.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1083,8 +1016,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bold-type" data-occ="birthday">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bold-type.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1097,8 +1030,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/wedding-album" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/wedding-album.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1111,8 +1044,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/forever-always" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/forever-always.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1125,8 +1058,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/vintage-romance" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/vintage-romance.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1139,8 +1072,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/rose-petals" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/rose-petals.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1153,8 +1086,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/eternal-rings" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/eternal-rings.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1167,8 +1100,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/our-love-story" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/our-love-story.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1181,8 +1114,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/garden-vows" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/garden-vows.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1195,8 +1128,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/saalgirah-mubarak" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/saalgirah-mubarak.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1209,8 +1142,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/paris-nights" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/paris-nights.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1223,8 +1156,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/moonlit-love" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/moonlit-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1237,8 +1170,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/years-together" data-occ="anniversary">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/years-together.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1251,8 +1184,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/our-song" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/our-song.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1265,8 +1198,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/neon-love" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/neon-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1279,8 +1212,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/red-roses" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/red-roses.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1293,8 +1226,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/love-letter-story" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/love-letter-story.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1307,8 +1240,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/love-constellation" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/love-constellation.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1321,8 +1254,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/heartbeat" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/heartbeat.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1335,8 +1268,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/fairy-lights-love" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/fairy-lights-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1349,8 +1282,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/cute-couple" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/cute-couple.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1363,8 +1296,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/hot-air-balloon-love" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/hot-air-balloon-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1377,8 +1310,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sunset-beach-love" data-occ="love">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sunset-beach-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1391,8 +1324,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/squad-goals" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/squad-goals.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1405,8 +1338,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/besties-forever" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/besties-forever.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1419,8 +1352,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/road-trip-friends" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/road-trip-friends.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1433,8 +1366,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bff-bracelet" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bff-bracelet.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1447,8 +1380,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/chai-and-gossip" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/chai-and-gossip.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1461,8 +1394,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/yearbook-besties" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/yearbook-besties.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1475,8 +1408,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/best-friend-award" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/best-friend-award.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1489,8 +1422,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sleepover-club" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sleepover-club.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1503,8 +1436,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/partners-in-crime" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/partners-in-crime.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1517,8 +1450,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/player-two-joined" data-occ="friendship">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/player-two-joined.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1531,8 +1464,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/rainy-window-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/rainy-window-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1545,8 +1478,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/miss-you-dreamy" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/miss-you-dreamy.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1559,8 +1492,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/long-distance-love" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/long-distance-love.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1573,8 +1506,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/video-call-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/video-call-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1587,8 +1520,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/same-moon-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/same-moon-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1601,8 +1534,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/airmail-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/airmail-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>8 photos</span>
                     </div>
@@ -1615,8 +1548,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/empty-chair-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/empty-chair-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1629,8 +1562,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/counting-days-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/counting-days-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1643,8 +1576,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/voice-note-miss-you" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/voice-note-miss-you.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1657,8 +1590,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/missing-hugs-plush" data-occ="miss-you">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/missing-hugs-plush.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1671,8 +1604,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-royal-gold" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-royal-gold.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1685,8 +1618,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-sky-lanterns" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-sky-lanterns.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1699,8 +1632,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-phuljhadi" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-phuljhadi.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1713,8 +1646,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-diyas" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-diyas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1727,8 +1660,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-rangoli-bloom" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-rangoli-bloom.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1741,8 +1674,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-fireworks" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-fireworks.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1755,8 +1688,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bhai-dooj-tilak" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bhai-dooj-tilak.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1769,8 +1702,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bhai-dooj-superhero" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bhai-dooj-superhero.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1783,8 +1716,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bhai-dooj-mithai" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bhai-dooj-mithai.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1797,8 +1730,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bhai-dooj-sibling-duo" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bhai-dooj-sibling-duo.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1811,8 +1744,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bhai-dooj-roli-thali" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bhai-dooj-roli-thali.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1825,8 +1758,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sibling-scoreboard" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sibling-scoreboard.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1839,8 +1772,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/my-first-best-friend" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/my-first-best-friend.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1853,8 +1786,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/tilak-and-gift" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/tilak-and-gift.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1867,8 +1800,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diya-courtyard-siblings" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diya-courtyard-siblings.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1881,8 +1814,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/the-sibling-times" data-occ="bhai-dooj">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/the-sibling-times.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1895,8 +1828,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-teal-gold" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-teal-gold.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1909,8 +1842,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-welcome-home" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-welcome-home.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1923,8 +1856,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-ghat-lights" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-ghat-lights.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -1937,8 +1870,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/diwali-sweet-box" data-occ="diwali">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/diwali-sweet-box.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1951,8 +1884,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-bunny" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-bunny.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -1965,8 +1898,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-yes-yes" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-yes-yes.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1979,8 +1912,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-white-flag" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-white-flag.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -1993,8 +1926,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-crumpled-note" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-crumpled-note.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2007,8 +1940,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-puppy-eyes" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-puppy-eyes.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2021,8 +1954,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-mended-heart" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-mended-heart.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2035,8 +1968,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-after-rain" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-after-rain.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2049,8 +1982,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-sealed-letter" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-sealed-letter.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -2063,8 +1996,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-paper-boat" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-paper-boat.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2077,8 +2010,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/sorry-sticky-notes" data-occ="sorry">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/sorry-sticky-notes.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2091,8 +2024,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/new-year-countdown" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/new-year-countdown.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2105,8 +2038,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/new-year-cheers" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/new-year-cheers.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -2119,8 +2052,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/midnight-clock-tower" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/midnight-clock-tower.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2133,8 +2066,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/skyline-fireworks" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/skyline-fireworks.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2147,8 +2080,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/disco-dance-floor" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/disco-dance-floor.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -2161,8 +2094,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/bollywood-dhol-bash" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/bollywood-dhol-bash.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2175,8 +2108,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/cheers-new-memories" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/cheers-new-memories.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2189,8 +2122,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/balloon-drop-party" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/balloon-drop-party.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2203,8 +2136,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/spotlight-stage-gala" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/spotlight-stage-gala.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>5 photos</span>
                     </div>
@@ -2217,8 +2150,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/lantern-wishes" data-occ="new-year">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/lantern-wishes.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2231,8 +2164,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/christmas-cozy" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/christmas-cozy.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2245,8 +2178,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/snowy-village-christmas" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/snowy-village-christmas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2259,8 +2192,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/santa-sleigh-night" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/santa-sleigh-night.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2273,8 +2206,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/christmas-gift-unwrap" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/christmas-gift-unwrap.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2287,8 +2220,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/christmas-snow-globe" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/christmas-snow-globe.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>6 photos</span>
                     </div>
@@ -2301,8 +2234,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/gingerbread-candy-christmas" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/gingerbread-candy-christmas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2315,8 +2248,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/christmas-garland-tags" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/christmas-garland-tags.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2329,8 +2262,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/red-gold-christmas" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/red-gold-christmas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2343,8 +2276,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/nordic-knit-christmas" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/nordic-knit-christmas.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2357,8 +2290,8 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                 </a>
                                 <a class="vs-card" href="/videos/north-pole-postcard" data-occ="christmas">
                     <div class="vs-play vs-media">
-                        <img src="/media-unavailable" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <video data-src="/media-unavailable" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <img src="/posters/north-pole-postcard.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        
                         <span class="vs-time"><i class="bi bi-play-fill" aria-hidden="true"></i>14s</span>
                         <span class="vs-photos"><i class="bi bi-images" aria-hidden="true"></i>7 photos</span>
                     </div>
@@ -2450,15 +2383,15 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
 </section>
     <link rel="stylesheet" href="/assets/css/dsc-mail.css?v=1797618006">
 <footer class="foot dm" aria-label="DilSeCraft">
-    <span class="xm-peek" aria-hidden="true"><img src="/assets/img/xmas/tree.webp?v=1796283475" alt="" loading="lazy" decoding="async" width="251" height="360"><img src="/assets/img/xmas/gift.webp?v=1796283478" alt="" loading="lazy" decoding="async" width="318" height="360"><img src="/assets/img/xmas/deer.webp?v=1796283487" alt="" loading="lazy" decoding="async" width="317" height="360"></span><span class="xm-ride xm-ride--foot" aria-hidden="true"><span class="xm-ride__go" style="--t:32s;--dl:-9s"><svg viewBox="-2 0 160 42" xmlns="http://www.w3.org/2000/svg"><path d="M42 15Q70 22 96 15.5M96 15.5Q118 22 135 15.5" fill="none" stroke="#7a2a1e" stroke-width=".9"/><path d="M7 22c-3-6 0-13 6-14l1-2 3 1-1 2c5 1 7 8 4 13z" fill="#8c6b45"/><path d="M12 7.6l4 .8" stroke="#5e4529" stroke-width="1.2"/><rect x="9" y="11" width="5" height="5" rx=".8" fill="#2f7a55"/><path d="M11.5 11v5" stroke="#e8b23a" stroke-width="1"/><path d="M22 24c0-7 4-12 10-12s9 5 9 12z" fill="#c62d36"/><path d="M22.5 21h18" stroke="#f6f1e7" stroke-width="2.2"/><path d="M38 16l7 1.6" stroke="#c62d36" stroke-width="3.2" stroke-linecap="round"/><circle cx="45.6" cy="17.6" r="1.6" fill="#2b2b2b"/><circle cx="33" cy="9" r="4" fill="#f2c9a5"/><path d="M28.6 9.6c0 4 2.2 6.6 4.6 6.6s4.6-2.6 4.6-6.6c-1.4 1.2-7.8 1.2-9.2 0z" fill="#f6f1e7"/><path d="M28.6 7.4c.2-3.6 2.6-5.4 5-5.4 2.8 0 4 1.6 5 3.6l2.4-.4c-1.4-4-4.4-6-7.6-5.6-3.6.4-6 3.2-5.6 7.8z" fill="#c62d36"/><path d="M28.4 7.6c2.4-.8 7.4-.8 9.8 0" stroke="#f6f1e7" stroke-width="1.8" stroke-linecap="round"/><circle cx="41.4" cy="5.2" r="1.7" fill="#f6f1e7"/><circle cx="34.4" cy="8.4" r=".6" fill="#2b2b2b"/><path d="M4 20h44c4 0 6-2 7-6.6h4.4C59 24 54 31 45 31H13c-6 0-9-4-9-11z" fill="#b3262e"/><path d="M6 23.4h42c3.4 0 5.6-1.8 6.6-5" fill="none" stroke="#e8b23a" stroke-width="1.2"/><path d="M14 31v5M28 31v5M42 31v5" stroke="#c99a3b" stroke-width="1.6"/><path d="M4 36h48c6 0 9-3 9.4-7.4-.2-2-1.8-2.6-3-1.8" fill="none" stroke="#c99a3b" stroke-width="2" stroke-linecap="round"/><g transform="translate(64 0)"><path class="xm-leg" d="M21 25l6 4 2-.5" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="xm-leg xm-leg--b" d="M8 25l-6 4-1.5-.6" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5l-3.2-2.4" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="13.5" cy="21.5" rx="12" ry="5.6" fill="#8a5a3b"/><ellipse cx="13" cy="24.2" rx="8.5" ry="2.4" fill="#c9a27a"/><path d="M21 19.5L27.6 11.4 31 12.6 26 22.6z" fill="#8a5a3b"/><ellipse cx="31.6" cy="11.4" rx="4.6" ry="3" transform="rotate(12 31.6 11.4)" fill="#8a5a3b"/><circle cx="31.4" cy="10.3" r=".8" fill="#2a1a12"/><path d="M28.6 8.6l-2.6-5.4M27.4 6l-3-1.2M31.2 8.4l1.2-5.6M31.9 5.4l3-1.6" fill="none" stroke="#5a3a24" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 9.8l-2.6-.8" stroke="#6b4329" stroke-width="1.6" stroke-linecap="round"/><circle cx="35.4" cy="12.2" r="1.2" fill="#3a2418"/><path d="M15 16.2v10.6" stroke="#b3262e" stroke-width="2.4"/><circle cx="15" cy="27.6" r="1.6" fill="#e8b23a"/></g><g transform="translate(102 0)"><path class="xm-leg" d="M21 25l6 4 2-.5" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="xm-leg xm-leg--b" d="M8 25l-6 4-1.5-.6" fill="none" stroke="#6b4329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.5l-3.2-2.4" stroke="#8a5a3b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="13.5" cy="21.5" rx="12" ry="5.6" fill="#8a5a3b"/><ellipse cx="13" cy="24.2" rx="8.5" ry="2.4" fill="#c9a27a"/><path d="M21 19.5L27.6 11.4 31 12.6 26 22.6z" fill="#8a5a3b"/><ellipse cx="31.6" cy="11.4" rx="4.6" ry="3" transform="rotate(12 31.6 11.4)" fill="#8a5a3b"/><circle cx="31.4" cy="10.3" r=".8" fill="#2a1a12"/><path d="M28.6 8.6l-2.6-5.4M27.4 6l-3-1.2M31.2 8.4l1.2-5.6M31.9 5.4l3-1.6" fill="none" stroke="#5a3a24" stroke-width="1.3" stroke-linecap="round"/><path d="M27.2 9.8l-2.6-.8" stroke="#6b4329" stroke-width="1.6" stroke-linecap="round"/><circle cx="35.6" cy="12.2" r="1.9" fill="#e0333c"/><path d="M15 16.2v10.6" stroke="#b3262e" stroke-width="2.4"/><circle cx="15" cy="27.6" r="1.6" fill="#e8b23a"/></g></svg></span></span>    <div class="dm-sky">
+        <svg class="ny-peek" viewBox="0 0 172 92" aria-hidden="true" focusable="false"><g transform="translate(5 6)"><g class="ny-bal" style="--dl:-0s"><path d="M18 46q-5 10 1 20t-2 20" fill="none" stroke="#1e1b2e" stroke-width="1.200" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#1e1b2e" stroke-width="13"/><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#ffc94d" stroke-width="10"/><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#fff" stroke-width="1.800" opacity=".6" transform="translate(-1.600 -1.800)" stroke-dasharray="14 60"/></g></g></g><g transform="translate(47 0)"><g class="ny-bal" style="--dl:-0.8s"><path d="M18 46q-5 10 1 20t-2 20" fill="none" stroke="#1e1b2e" stroke-width="1.200" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8Q28 8 28 25T18 42 8 25 18 8z" stroke="#1e1b2e" stroke-width="13"/><path d="M18 8Q28 8 28 25T18 42 8 25 18 8z" stroke="#ff5c8a" stroke-width="10"/><path d="M18 8Q28 8 28 25T18 42 8 25 18 8z" stroke="#fff" stroke-width="1.800" opacity=".6" transform="translate(-1.600 -1.800)" stroke-dasharray="14 60"/></g></g></g><g transform="translate(89 8)"><g class="ny-bal" style="--dl:-1.6s"><path d="M18 46q-5 10 1 20t-2 20" fill="none" stroke="#1e1b2e" stroke-width="1.200" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#1e1b2e" stroke-width="13"/><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#2ba89a" stroke-width="10"/><path d="M9 17Q9 8 18 8t9 9Q27 25 9 41h19" stroke="#fff" stroke-width="1.800" opacity=".6" transform="translate(-1.600 -1.800)" stroke-dasharray="14 60"/></g></g></g><g transform="translate(131 2)"><g class="ny-bal" style="--dl:-2.4s"><path d="M18 46q-5 10 1 20t-2 20" fill="none" stroke="#1e1b2e" stroke-width="1.200" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h20Q17 24 15 42" stroke="#1e1b2e" stroke-width="13"/><path d="M8 9h20Q17 24 15 42" stroke="#ffc94d" stroke-width="10"/><path d="M8 9h20Q17 24 15 42" stroke="#fff" stroke-width="1.800" opacity=".6" transform="translate(-1.600 -1.800)" stroke-dasharray="14 60"/></g></g></g></svg>    <div class="dm-sky">
         <div class="wrap">
             <div class="dm-title">
-                                <a class="foot__brand xm-foot" href="/">
-                    <span class="xm-logo" aria-hidden="true">
+                                <a class="foot__brand ny-foot" href="/">
+                    <span class="ny-logo" aria-hidden="true">
                         <img src="/uploads/media/logo-7eed9ad93cc8.png?v=1786125135" alt="" width="30" height="30" decoding="async">
-                        <img class="xm-hat" src="/assets/img/xmas/hat.webp?v=1796283472" alt="" width="34" height="27" decoding="async">
+                        <svg class="ny-hat" viewBox="0 0 34 36" aria-hidden="true" focusable="false"><path d="M17 5L30 31Q17 37 4 31z" fill="#ff5c8a" stroke="#1e1b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.600 14.200Q17 16.800 21.600 14.200M8.700 22Q17 26.500 25.400 22" fill="none" stroke="#ffc94d" stroke-width="2.6"/><path d="M4 31Q17 37 30 31" fill="none" stroke="#1e1b2e" stroke-width="1.600" stroke-linecap="round"/><circle cx="17" cy="5" r="4" fill="#2ba89a" stroke="#1e1b2e" stroke-width="1.500"/></svg>
                     </span>
-                    <span class="xm-word">DilSeCraft<sup class="dsc-tm" style="font-size:.5em;font-weight:600;margin-left:1px;vertical-align:super;line-height:0">™</sup></span>
+                    <span class="ny-word">DilSeCraft<sup class="dsc-tm" style="font-size:.5em;font-weight:600;margin-left:1px;vertical-align:super;line-height:0">™</sup></span>
                 </a>
                                 <p>Made with love, sent <em>dil se.<svg viewBox="0 0 100 12" fill="none" aria-hidden="true"><path pathLength="1" d="M2 9Q38 0 97 6Q68 5 42 10"/></svg></em></p>
             </div>
@@ -2601,7 +2534,7 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
                         <div class="dm-hello">
                 <h2>Say hello</h2>
                 <ul>
-                    <li><a href="/cdn-cgi/l/email-protection#9ff7faf3f3f0dffbf6f3ecfafcedfef9ebb1fcf0f2"><span class="__cf_email__" data-cfemail="3e565b5252517e5a57524d5b5d4c5f584a105d5153">[email&#160;protected]</span></a></li>
+                    <li><a href="/cdn-cgi/l/email-protection#d8b0bdb4b4b798bcb1b4abbdbbaab9beacf6bbb7b5"><span class="__cf_email__" data-cfemail="29414c454546694d40455a4c4a5b484f5d074a4644">[email&#160;protected]</span></a></li>
                                         <li><a href="https://wa.me/916324359773" target="_blank" rel="noopener noreferrer">WhatsApp +91 63243 59773</a></li>
                                     </ul>
                 <div class="foot__social">
@@ -2676,7 +2609,7 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
         <div class="dm-bottom">
             <span>© <span id="dscYear">2026</span> DilSeCraft™</span>
             <span>Payments by Cashfree or PhonePe</span>
-                                    <span class="foot__visits"><b>14,03,828</b> visits so far</span>
+                                    <span class="foot__visits"><b>14,06,697</b> visits so far</span>
                     </div>
     </div>
 </footer>
@@ -2692,195 +2625,95 @@ html:not(.gs-on) .gd-kicker{color:var(--xm-pine)}
   else window.addEventListener('load', start, { once: true });
 })();
 </script>
-<style id="dsc-spin-wheel">
-@font-face{font-family:SantaDisplay;src:url("/assets/fonts/gabarito-latin-700.woff2?v=1788873566") format('woff2');font-weight:700;font-display:swap}
-#swFab {
-  --xw-title:SantaDisplay,"DM Sans",system-ui,sans-serif; --xw-ease:cubic-bezier(.22,1,.36,1);
-  --xw-gold:#ffe299; --xw-deep:#102641; --xw-cream:#fffbef;
-  font:500 15px/1.45 "DM Sans",system-ui,sans-serif; text-align:center;
-  -webkit-tap-highlight-color:transparent; color:var(--xw-cream);
-}
-#swFab * { box-sizing:border-box }
-#swFab { cursor:pointer; touch-action:manipulation }
-#swFab:focus-visible { outline:3px solid #ffca4c; outline-offset:4px }
-html.gs-on #swFab,html.sw-open #swFab { display:none }
-/* Mini wheel */
-#swFab {
-  position:fixed; left:max(20px,env(safe-area-inset-left)); bottom:max(20px,env(safe-area-inset-bottom));
-  z-index:84; display:flex; align-items:center; padding:0; border:none; border-radius:50px; background:none;
-  filter:drop-shadow(0 6px 9px #5e122538); animation:xwEnter .85s var(--xw-ease) backwards;
-}
-.sw-fab__wheel {
-  position:relative; width:62px; height:62px; display:grid; place-items:center; border-radius:50%;
-  background:linear-gradient(150deg,#fff4ac,#ad5917 39%,#ffdc67 62%,#b16812); box-shadow:0 0 0 3px white;
-}
-.sw-fab__wheel svg { width:88%; height:88%; border:2px solid #9d1522; border-radius:50%; animation:xwIdle 9s linear infinite }
-.xw-mini-gift { position:absolute; width:44%; height:44%; border-radius:50%; padding:2px; background:#ffefc1; box-shadow:0 1px 4px #35122a77 }
-.xw-hat { position:absolute; width:65%; height:auto; top:-29%; left:-15%; rotate:-21deg; transform-origin:70% 82%; animation:xwHat 4.4s ease-in-out infinite }
-.sw-fab__wheel i { position:absolute; right:-9%; top:-19%; color:#e99519; font:700 21px/1 Georgia,serif; text-shadow:0 1px white; animation:xwGlimmer 1.8s ease-in-out infinite }
-.sw-fab__wheel i+i { left:0; top:auto; bottom:-6%; right:auto; color:#ffcc45; animation-delay:-.8s }
-.sw-fab__tag {
-  display:flex; flex-direction:column; text-align:left; padding:9px 16px 9px 23px; margin-left:-14px; z-index:-1; border-radius:0 28px 28px 0;
-  background:linear-gradient(115deg,#8b0b25,#cd1d31); border:2px solid #fff8e9; outline:1px solid #c58531;
-  transition:padding .3s var(--xw-ease);
-}
-.sw-fab__tag b { font:700 17px/1.04 var(--xw-title); letter-spacing:-.03em; white-space:nowrap }
-.sw-fab__tag small { color:#ffefbf; font:600 11px/1.3 "DM Sans",system-ui,sans-serif; margin-top:2px }
-#swFab:hover .sw-fab__tag { padding-left:29px }
-#swFab.is-won .sw-fab__tag { background:#075441 }
-#swFab.is-won .sw-fab__wheel svg { animation:none }
-@media(max-width:600px) {
-  #swFab { left:max(16px,env(safe-area-inset-left)); bottom:max(17px,env(safe-area-inset-bottom)) }
-  .sw-fab__tag { display:none }
-  .sw-fab__wheel { width:53px; height:53px }
-}
-
-@keyframes xwEnter { from { opacity:0; transform:translate(-80%,35px) rotate(-20deg) } }
-@keyframes xwIdle { to { transform:rotate(360deg) } }
-@keyframes xwHat { 0%,65%,100% { transform:none } 73% { transform:translateY(-5px) rotate(-12deg) } 82% { transform:rotate(9deg) } 89% { transform:rotate(-6deg) } }
-@keyframes xwGlimmer { 50% { transform:scale(.58) rotate(60deg); opacity:.6 } }
-@media(prefers-reduced-motion:reduce) { #swFab,#swFab * { animation:none!important; transition:none!important } }
-/* ---------- the card ---------- */
-.sw-xmas-back{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:30px 16px 16px;background:rgba(32,22,20,.6)}
-.sw-xmas-back[hidden]{display:none}
-.sw-xmas-card{position:relative;width:min(370px,100%);background:#fbf5ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg stroke='%231f4d3a' stroke-opacity='.07' stroke-width='1.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M16 8v12M10.8 11l10.4 6M10.8 17l10.4-6M48 40v12M42.8 43l10.4 6M42.8 49l10.4-6'/%3E%3C/g%3E%3Ccircle cx='46' cy='14' r='1.6' fill='%23b3262e' fill-opacity='.1'/%3E%3Ccircle cx='14' cy='46' r='1.6' fill='%23c99a3b' fill-opacity='.16'/%3E%3C/svg%3E") 0 0/64px 64px;border-radius:20px;
-  padding:30px 22px 22px;text-align:center;color:#302a2c;box-shadow:0 0 0 2px #c99a3b,0 0 0 7px #fbf5ea,0 0 0 8.5px rgba(179,38,46,.35),0 24px 60px rgba(30,15,10,.4);animation:swPop .35s cubic-bezier(.2,1.4,.4,1)}
-.sw-scroll{max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;margin:0 -10px;padding:0 10px}
-.sw-xmas-card::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:20px 20px 0 0;background:var(--xm-stripe,#b3262e) 0 0/20px 9px repeat-x}
-@keyframes swPop{from{transform:scale(.86);opacity:0}}
-.sw-st{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 4px 5px rgba(60,30,20,.22))}
-.sw-st--holly{width:80px;left:-28px;top:-32px;transform:rotate(-14deg)}
-.sw-st--ginger{width:58px;left:-24px;bottom:70px;transform:rotate(-10deg)}
-.sw-st--gift{width:64px;right:-24px;bottom:60px;transform:rotate(9deg)}
-/* nothing may cover the ad on the prize card (AdSense rule) */
-.sw-xmas-card.is-won .sw-st--ginger,.sw-xmas-card.is-won .sw-st--gift{display:none}
-@media (max-width:420px){.sw-st--holly{width:64px;left:-12px;top:-26px}.sw-st--ginger{width:44px;left:-12px}.sw-st--gift{width:48px;right:-12px}}
-.sw-x{position:absolute;right:12px;top:18px;z-index:4;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#6b5d57;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 0 0 1.5px rgba(201,154,59,.55)}
-.sw-x:hover{background:#f6ead8}
-.sw-k{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1f4d3a;margin:0}
-.sw-k::before,.sw-k::after{content:"";width:18px;height:1.5px;background:#c99a3b}
-.sw-h{font-family:var(--serif,Georgia,serif);font-size:27px;line-height:1.12;margin:6px 0 4px;color:#b3262e}
-.sw-p{font-size:14px;line-height:1.45;color:#5b514d;margin:0 0 4px}
-.sw-count{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:4px 12px;border-radius:99px;background:#fff;box-shadow:0 0 0 1.5px rgba(201,154,59,.55);font-size:12.5px;color:#5b514d}
-.sw-count::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f7a55;box-shadow:0 0 0 3px rgba(47,122,85,.18)}
-.sw-count b{color:#1f4d3a}
-.sw-count i{width:1px;height:12px;background:rgba(201,154,59,.7)}
-/* ---------- the wheel ---------- */
-.sw-wheel{position:relative;width:min(258px,68vw);margin:18px auto 0;aspect-ratio:1}
-.sw-wheel > svg:not(.sw-pin){width:100%;height:100%;display:block;overflow:visible}
-.sw-rot{transform-origin:110px 110px;transform-box:view-box;transition:transform 4.6s cubic-bezier(.12,.72,.12,1)}
-.sw-wheel .sw-pin{position:absolute;left:50%;top:-16px;width:30px;height:42px;margin-left:-15px;transform-origin:50% 30%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.sw-wheel.is-spinning .sw-pin{animation:swTick .11s ease-in-out infinite alternate}
-@keyframes swTick{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
-.sw-stand{display:block;width:min(150px,42vw);height:auto;margin:-12px auto 16px}
-.sw-bulb{animation:swBlink 1.4s steps(1) infinite}.sw-bulb--b{animation-delay:-.7s}
-.sw-wheel.is-spinning .sw-bulb{animation-duration:.35s}.sw-wheel.is-spinning .sw-bulb--b{animation-delay:-.175s}
-@keyframes swBlink{50%{opacity:.3}}
-.sw-go{text-decoration:none!important;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:180px;padding:14px 24px;border:0;border-radius:99px;cursor:pointer;
-  font:inherit;font-size:16px;font-weight:800;letter-spacing:.08em;color:#fbf5ea;background:#b3262e;box-shadow:0 0 0 3px #fbf5ea,0 0 0 5px #c99a3b,0 6px 0 5px #7d1a20}
-.sw-go:active{transform:translateY(2px)}
-.sw-go[disabled]{opacity:.7;cursor:default}
-.sw-go svg{color:#f2d27a;flex:none}
-.sw-go--pine{background:#1f4d3a;box-shadow:0 0 0 3px #fbf5ea,0 0 0 5px #c99a3b,0 6px 0 5px #12301f;letter-spacing:.03em}
-.sw-msg{min-height:1.2em;font-size:13px;color:#b3262e;margin:14px 0 0}
-.sw-small{font-size:11.5px;color:#8a7f79;margin:2px 0 0}
-.sw-won[hidden],.sw-spin[hidden]{display:none}
-/* ---------- the prize ---------- */
-.sw-won{padding-top:6px}
-.sw-ribbon{position:relative;z-index:0;display:inline-block;margin:14px auto 4px;padding:10px 26px 12px;background:#1f4d3a;color:#fbf5ea;
-  font-family:var(--serif,Georgia,serif);font-size:40px;font-weight:700;line-height:1;box-shadow:0 4px 0 #12301f}
-.sw-ribbon::before,.sw-ribbon::after{content:"";position:absolute;top:10px;width:24px;height:100%;background:#173b2c;z-index:-1}
-.sw-ribbon::before{left:-18px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
-.sw-ribbon::after{right:-18px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
-.sw-tag{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px auto 8px;max-width:280px;padding:10px 10px 10px 30px;
-  border:2px dashed #c99a3b;border-radius:6px 14px 14px 6px;background:#fff}
-.sw-tag::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fbf5ea;box-shadow:inset 0 0 0 2px #c99a3b}
-.sw-tag b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.06em;color:#302a2c}
-.sw-copy{border:0;border-radius:8px;padding:8px 12px;background:#b3262e;color:#fbf5ea;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.sw-terms{font-size:12.5px;line-height:1.45;color:#6b5d57;margin:0 0 20px}
-.sw-ad{margin:22px -6px 0;max-height:290px;overflow:hidden;border-top:1px dashed rgba(201,154,59,.6);padding-top:8px}
-.sw-ad:empty{display:none}
-.sw-ad__l{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a918a;margin-bottom:6px}
-.sw-ad ins[data-ad-status="unfilled"]{display:none!important}
-.sw-ad:has(ins[data-ad-status="unfilled"]){display:none}
-/* confetti when they win */
-.sw-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:20px;z-index:3}
-.sw-confetti i{position:absolute;top:-14px;left:var(--x);width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);opacity:0;
-  animation:swDrop var(--d) cubic-bezier(.3,.6,.5,1) var(--dl) forwards}
-@keyframes swDrop{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),440px,0) rotate(var(--rt))}}
-@media (prefers-reduced-motion:reduce){.sw-fab,.sw-fab__wheel svg,.sw-bulb,.sw-xmas-card{animation:none}.sw-rot{transition-duration:1.2s}.sw-wheel.is-spinning .sw-pin{animation:none}.sw-confetti{display:none}}
+<style id="dsc-scratch-card">
+#scFab{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:84;display:flex;align-items:center;gap:0;padding:0;border:0;background:none;cursor:pointer;
+  font:600 13px/1.2 var(--sans,system-ui,sans-serif);color:#1e1b2e;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:scIn .6s cubic-bezier(.2,1.3,.4,1) .8s backwards}
+#scFab:focus-visible{outline:3px solid #cf2159;outline-offset:4px;border-radius:8px}
+#scFab svg{width:78px;height:auto;display:block;transform:rotate(-7deg);transition:transform .2s;filter:drop-shadow(0 3px 0 rgba(30,27,46,.3));animation:scNudge 7s ease-in-out 3s infinite}
+#scFab:hover svg{transform:rotate(-2deg) scale(1.04)}
+#scFab span{background:#1e1b2e;color:#fff0d2;padding:9px 14px 9px 20px;margin-left:-12px;border-radius:4px;text-align:left;z-index:-1}
+#scFab b{display:block;font-size:15px;font-weight:700;white-space:nowrap}#scFab small{font-size:11.5px;color:#ffc94d}
+#scFab.is-won span{background:#1c6f65}#scFab.is-won small{color:#fff0d2}#scFab.is-won svg{animation:none}
+html.gs-on #scFab,html.sc-open #scFab{display:none}
+@keyframes scIn{from{opacity:0;transform:translateX(-60px)}}
+@keyframes scNudge{0%,88%,100%{transform:rotate(-7deg)}91%{transform:rotate(-13deg)}94%{transform:rotate(-2deg)}97%{transform:rotate(-10deg)}}
+@media (max-width:600px){#scFab{left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom))}#scFab svg{width:70px}#scFab span{display:none}}
+/* ---- the ticket ---- */
+#scBack{border:0;padding:0;margin:auto;background:none;color:#1e1b2e;width:min(396px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 24px);overflow:visible;font:400 15px/1.5 var(--sans,system-ui,sans-serif)}
+#scBack::backdrop{background:rgba(20,18,33,.74)}
+#scBack[open]{animation:scPop .34s cubic-bezier(.2,1.35,.4,1)}
+@keyframes scPop{from{transform:translateY(26px) rotate(-2deg);opacity:0}}
+.sc-card{position:relative;background:#fff0d2;border-radius:14px;box-shadow:0 0 0 2px #1e1b2e,0 9px 0 0 #0f0d1a;overflow:hidden}
+.sc-scroll{max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:0 24px 24px;text-align:center}
+.sc-top{display:flex;align-items:center;gap:10px;margin:0 -24px;padding:15px 62px 14px 24px;background:#1e1b2e;color:#fff0d2;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-align:left}
+.sc-top b{font:700 1.5rem/1 var(--serif,Georgia,serif);color:#ffc94d;letter-spacing:.02em}
+.sc-x{position:absolute;right:12px;top:8px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#fff0d2;font-size:26px;line-height:1;cursor:pointer}
+.sc-x:hover{background:rgba(255,240,210,.14)}.sc-x:focus-visible,.sc-btn:focus-visible,.sc-copy:focus-visible,.sc-foil:focus-visible{outline:3px solid #cf2159;outline-offset:3px}
+.sc-h{margin:22px 0 6px;font:600 1.85rem/1.12 var(--serif,Georgia,serif);letter-spacing:-.01em;color:#1e1b2e;text-wrap:balance}
+.sc-p{margin:0 auto 18px;max-width:32ch;color:#544c63}
+.sc-count{display:flex;justify-content:center;gap:8px;margin:-6px 0 16px;font-size:.86rem;color:#544c63}
+.sc-count span{padding:5px 12px;border-radius:5px;background:#ffe2a0}.sc-count b{color:#1e1b2e;font-weight:700}
+/* the panel: prize underneath, foil canvas on top */
+.sc-panel{position:relative;height:172px;border-radius:10px;background:#fffaf0;box-shadow:0 0 0 2px #1e1b2e;overflow:hidden}
+.sc-prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;visibility:hidden}
+.sc-panel.has-prize .sc-prize{visibility:visible}
+.sc-prize i{position:absolute;width:9px;height:16px;border-radius:1px}
+.sc-prize small{font-size:.86rem;font-weight:600;color:#544c63}
+.sc-prize strong{font:700 3.1rem/1 var(--serif,Georgia,serif);color:#cf2159;letter-spacing:-.02em;outline:none}
+.sc-prize em{font-style:normal;font-size:.86rem;color:#544c63}
+.sc-foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .45s}
+.sc-foil.is-gone{opacity:0;pointer-events:none}
+.sc-crumb{position:absolute;z-index:2;width:5px;height:3px;background:#d99a22;pointer-events:none}
+.sc-msg{min-height:1.4em;margin:12px 0 0;font-size:.88rem;font-weight:600;color:#cf2159}
+.sc-small{margin:6px 0 0;font-size:.8rem;color:#6b6078}
+.sc-won[hidden],.sc-play[hidden]{display:none}
+.sc-code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;padding:9px 9px 9px 18px;border:2px dashed #1e1b2e;border-radius:8px;background:#fffaf0}
+.sc-code b{font:700 1.12rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em}
+.sc-copy{border:0;border-radius:6px;padding:11px 15px;background:#1e1b2e;color:#fff0d2;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.sc-terms{margin:0 0 16px;font-size:.86rem;color:#544c63}
+.sc-btn{display:block;padding:15px 20px;border-radius:99px;background:#cf2159;color:#fff!important;font-weight:700;text-decoration:none!important;box-shadow:0 4px 0 #1e1b2e}
+.sc-btn:hover{background:#b8174b}.sc-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e1b2e}
+.sc-ad{margin:34px -10px 0;padding-top:10px;border-top:1px dashed rgba(30,27,46,.35);max-height:300px;overflow:hidden}
+.sc-ad:empty,.sc-ad:has(ins[data-ad-status="unfilled"]){display:none}
+.sc-ad span{display:block;margin-bottom:6px;font-size:.7rem;color:#6b6078}
+.sc-pop{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.sc-pop i{position:absolute;left:50%;top:250px;width:8px;height:14px;border-radius:1px}
+@media (max-height:640px){.sc-panel{height:142px}.sc-h{margin-top:14px;font-size:1.55rem}.sc-p{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){#scFab,#scFab svg,#scBack[open]{animation:none}.sc-foil{transition:none}}
 </style>
-<button type="button" class="sw-fab" id="swFab" aria-label="Open Christmas prize wheel" aria-haspopup="dialog" aria-controls="swBack" aria-expanded="false">
-  <span class="sw-fab__wheel" aria-hidden="true">
-    <svg viewBox="6 6 208 208"><path d="M110 110L74.43 12.27A104 104 0 0 1 145.57 12.27Z" fill="#59112d"/><path d="M110 110L145.57 12.27A104 104 0 0 1 200.07 58.00Z" fill="#bc1531"/><path d="M110 110L200.07 58.00A104 104 0 0 1 212.42 128.06Z" fill="#fff2ce"/><path d="M110 110L212.42 128.06A104 104 0 0 1 176.85 189.67Z" fill="#00634d"/><path d="M110 110L176.85 189.67A104 104 0 0 1 110.00 214.00Z" fill="#ffd071"/><path d="M110 110L110.00 214.00A104 104 0 0 1 43.15 189.67Z" fill="#bc1531"/><path d="M110 110L43.15 189.67A104 104 0 0 1 7.58 128.06Z" fill="#fff2ce"/><path d="M110 110L7.58 128.06A104 104 0 0 1 19.93 58.00Z" fill="#00634d"/><path d="M110 110L19.93 58.00A104 104 0 0 1 74.43 12.27Z" fill="#ffd071"/></svg>
-    <img class="xw-mini-gift" src="/assets/gifts/keepsake/christmas-magic/gift_r.webp?v=1797689336" width="24" height="27" alt="">
-    <img class="xw-hat" src="/assets/img/xmas/hat.webp?v=1796283472" width="40" height="32" alt="">
-    <i>✦</i><i>✦</i>
-  </span>
-  <span class="sw-fab__tag"><b>Spin &amp; win</b><small>Christmas special</small></span>
+<button type="button" class="sw-fab" id="scFab" aria-label="Open today's New Year scratch card" aria-haspopup="dialog" aria-controls="scBack">
+    <svg viewBox="0 0 78 52" aria-hidden="true"><path d="M4 3h70a2 2 0 0 1 2 2v15a6 6 0 0 0 0 12v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V32a6 6 0 0 0 0-12V5a2 2 0 0 1 2-2z" fill="#fff0d2" stroke="#1e1b2e" stroke-width="2"/><rect x="13" y="10" width="52" height="32" rx="3" fill="#ffc94d" stroke="#1e1b2e" stroke-width="1.600"/><path d="M19 35l9-13 4 9 9-15 4 12 8-13" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 26h2M37 24l2 3M46 25h3" stroke="#cf2159" stroke-width="3" stroke-linecap="round"/><circle cx="57" cy="17" r="8" fill="#ff5c8a" stroke="#1e1b2e" stroke-width="1.600"/><path d="M54.500 13.500h5M54.500 16h5M54.500 13.500c5 0 5 5 0 5l4 3.500" fill="none" stroke="#1e1b2e" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="sw-fab__tag"><b>Scratch &amp; win</b><small>New Year card</small></span>
 </button>
-<div class="sw-xmas-back" id="swBack" role="dialog" aria-modal="true" aria-labelledby="swTitle" hidden>
-  <div class="sw-xmas-card">
-    <img class="sw-st sw-st--holly" src="/assets/img/xmas/holly.webp?v=1796283497" alt="" loading="lazy" decoding="async">
-    <img class="sw-st sw-st--ginger" src="/assets/img/xmas/ginger.webp?v=1796283484" alt="" loading="lazy" decoding="async">
-    <img class="sw-st sw-st--gift" src="/assets/img/xmas/gift.webp?v=1796283478" alt="" loading="lazy" decoding="async">
-    <button type="button" class="sw-x" data-sw-close aria-label="Close">&times;</button>
-    <span class="sw-confetti" id="swConfetti" aria-hidden="true"></span>
-    <div class="sw-scroll">
-    <div class="sw-spin">
-      <p class="sw-k">Christmas offer</p>
-      <h2 class="sw-h" id="swTitle">Spin the Christmas wheel</h2>
-      <p class="sw-p">A free spin every day. Win ₹10, ₹20, 5% or 10% off, or a <b style="color:#1f4d3a">FREE gift</b>!</p>
-            <p class="sw-count"><span><b>144</b> spins today</span><i></i><span><b>859</b> in total</span></p>
-            <div class="sw-wheel" id="swWheel">
-        <svg viewBox="0 0 220 220" aria-hidden="true">
-          <defs>
-            <pattern id="swDots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.2" fill="#fbf5ea" fill-opacity=".16"/></pattern>
-            <pattern id="swStars" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#f2d27a" fill-opacity=".55"/><circle cx="10" cy="11" r=".7" fill="#fbf5ea" fill-opacity=".45"/></pattern>
-            <pattern id="swStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="8" fill="#b3262e" fill-opacity=".07"/></pattern>
-          </defs>
-          <circle cx="110" cy="113" r="109" fill="#5c1217" opacity=".35"/>
-          <circle cx="110" cy="110" r="109" fill="#8f1f26"/>
-          <circle cx="110" cy="110" r="97" fill="#c99a3b"/>
-          <g class="sw-rot" id="swRot"><path d="M110 110L77.85 21.67A94 94 0 0 1 142.15 21.67Z" fill="#2b2b2b"/><path d="M110 110L77.85 21.67A94 94 0 0 1 142.15 21.67Z" fill="url(#swStars)"/><g transform="rotate(0 110 110)" fill="#f2d27a" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#2b2b2b" stroke-width="3" paint-order="stroke">FREE</text><text x="110" y="54" font-size="9" letter-spacing="1.6">GIFT</text><path d="M110 60.5l2.1 4.6 5 .5-3.8 3.4 1.1 4.9-4.4-2.6-4.4 2.6 1.1-4.9-3.8-3.4 5-.5z" fill="#f2d27a"/></g><path d="M110 110L142.15 21.67A94 94 0 0 1 191.41 63.00Z" fill="#b3262e"/><path d="M110 110L142.15 21.67A94 94 0 0 1 191.41 63.00Z" fill="url(#swDots)"/><g transform="rotate(40 110 110)" fill="#fbf5ea" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#b3262e" stroke-width="3" paint-order="stroke">₹10</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#fbf5ea" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L191.41 63.00A94 94 0 0 1 202.57 126.32Z" fill="#fbf5ea"/><path d="M110 110L191.41 63.00A94 94 0 0 1 202.57 126.32Z" fill="url(#swStripe)"/><g transform="rotate(80 110 110)" fill="#b3262e" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#fbf5ea" stroke-width="3" paint-order="stroke">5%</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#b3262e" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L202.57 126.32A94 94 0 0 1 170.42 182.01Z" fill="#1f4d3a"/><path d="M110 110L202.57 126.32A94 94 0 0 1 170.42 182.01Z" fill="url(#swDots)"/><g transform="rotate(120 110 110)" fill="#fbf5ea" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#1f4d3a" stroke-width="3" paint-order="stroke">₹20</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#fbf5ea" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L170.42 182.01A94 94 0 0 1 110.00 204.00Z" fill="#e8b23a"/><g transform="rotate(160 110 110)" fill="#1f4d3a" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#e8b23a" stroke-width="3" paint-order="stroke">10%</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#1f4d3a" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L110.00 204.00A94 94 0 0 1 49.58 182.01Z" fill="#b3262e"/><path d="M110 110L110.00 204.00A94 94 0 0 1 49.58 182.01Z" fill="url(#swDots)"/><g transform="rotate(200 110 110)" fill="#fbf5ea" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#b3262e" stroke-width="3" paint-order="stroke">₹10</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#fbf5ea" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L49.58 182.01A94 94 0 0 1 17.43 126.32Z" fill="#fbf5ea"/><path d="M110 110L49.58 182.01A94 94 0 0 1 17.43 126.32Z" fill="url(#swStripe)"/><g transform="rotate(240 110 110)" fill="#b3262e" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#fbf5ea" stroke-width="3" paint-order="stroke">5%</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#b3262e" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L17.43 126.32A94 94 0 0 1 28.59 63.00Z" fill="#1f4d3a"/><path d="M110 110L17.43 126.32A94 94 0 0 1 28.59 63.00Z" fill="url(#swDots)"/><g transform="rotate(280 110 110)" fill="#fbf5ea" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#1f4d3a" stroke-width="3" paint-order="stroke">₹20</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#fbf5ea" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L28.59 63.00A94 94 0 0 1 77.85 21.67Z" fill="#e8b23a"/><g transform="rotate(320 110 110)" fill="#1f4d3a" text-anchor="middle" font-family="var(--sans,system-ui,sans-serif)" font-weight="800"><text x="110" y="41" font-size="17" stroke="#e8b23a" stroke-width="3" paint-order="stroke">10%</text><text x="110" y="54" font-size="9" letter-spacing="1.6">OFF</text><path d="M110 62v9M106.1 64.25l7.8 4.5M106.1 68.75l7.8-4.5" stroke="#1f4d3a" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></g><path d="M110 110L77.85 21.67" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L142.15 21.67" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L191.41 63.00" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L202.57 126.32" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L170.42 182.01" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L110.00 204.00" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L49.58 182.01" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L17.43 126.32" stroke="#c99a3b" stroke-width="2.2"/><path d="M110 110L28.59 63.00" stroke="#c99a3b" stroke-width="2.2"/></g>
-          <circle cx="126.11" cy="8.27" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="156.76" cy="18.23" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="182.83" cy="37.17" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="201.77" cy="63.24" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="211.73" cy="93.89" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="211.73" cy="126.11" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="201.77" cy="156.76" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="182.83" cy="182.83" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="156.76" cy="201.77" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="126.11" cy="211.73" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="93.89" cy="211.73" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="63.24" cy="201.77" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="37.17" cy="182.83" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="18.23" cy="156.76" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="8.27" cy="126.11" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="8.27" cy="93.89" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="18.23" cy="63.24" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="37.17" cy="37.17" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/><circle cx="63.24" cy="18.23" r="2.7" fill="#f2d27a" class="sw-bulb"/><circle cx="93.89" cy="8.27" r="2.7" fill="#fbf5ea" class="sw-bulb sw-bulb--b"/>          <!-- hub: a red bauble with a gold cap -->
-          <circle cx="110" cy="110" r="22" fill="#fbf5ea" stroke="#c99a3b" stroke-width="3"/>
-          <rect x="105.5" y="94" width="9" height="6" rx="1.5" fill="#c99a3b"/>
-          <circle cx="110" cy="112" r="13.5" fill="#b3262e"/>
-          <path d="M97.5 110.5c4 3 21 3 25 0" fill="none" stroke="#e8b23a" stroke-width="1.6"/>
-          <path d="M98.8 116c4 2.4 18.4 2.4 22.4 0" fill="none" stroke="#fbf5ea" stroke-width="1.2" stroke-dasharray="1.6 2.4"/>
-          <ellipse cx="104.5" cy="106" rx="2.8" ry="4.4" transform="rotate(30 104.5 106)" fill="#fbf5ea" opacity=".55"/>
-        </svg>
-        <svg class="sw-pin" viewBox="0 0 30 42" aria-hidden="true">
-          <defs><clipPath id="swPinClip"><path d="M15 40L3 14a12 12 0 1 1 24 0z"/></clipPath></defs>
-          <path d="M15 40L3 14a12 12 0 1 1 24 0z" fill="#fbf5ea"/>
-          <g clip-path="url(#swPinClip)" stroke="#b3262e" stroke-width="3.4"><path d="M-6 12l20-14M-6 22l30-22M-2 30l34-26M4 38l30-24M10 46l24-18"/></g>
-          <path d="M15 40L3 14a12 12 0 1 1 24 0z" fill="none" stroke="#7d1a20" stroke-width="1.4"/>
-          <circle cx="15" cy="13" r="5.5" fill="#c99a3b"/>
-          <path d="M15 9.2l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z" fill="#fbf5ea"/>
-        </svg>
-      </div>
-      <svg class="sw-stand" viewBox="0 0 150 34" aria-hidden="true">
-        <path d="M58 0h34l14 26H44z" fill="#1f4d3a"/><path d="M62 4h26M57 12h36M52 20h46" stroke="#fbf5ea" stroke-opacity=".25" stroke-width="1.4"/>
-        <rect x="24" y="25" width="102" height="9" rx="4.5" fill="#173b2c"/>
-      </svg>
-      <button type="button" class="sw-go" id="swGo"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.7 6.2 6.8.6-5.1 4.5 1.5 6.6L12 16.9l-5.9 3.5 1.5-6.6-5.1-4.5 6.8-.6z" fill="currentColor"/></svg>SPIN<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.7 6.2 6.8.6-5.1 4.5 1.5 6.6L12 16.9l-5.9 3.5 1.5-6.6-5.1-4.5 6.8-.6z" fill="currentColor"/></svg></button>
-      <p class="sw-msg" id="swMsg" role="status"></p>
-      <p class="sw-small">1 free spin a day · codes last 48 hours</p>
+<dialog id="scBack" aria-labelledby="scTitle" data-sc="{&quot;url&quot;:&quot;/scratch-card&quot;,&quot;day&quot;:&quot;20261226&quot;,&quot;ad&quot;:{&quot;client&quot;:&quot;ca-pub-1762871568359898&quot;,&quot;slot&quot;:&quot;4058333225&quot;}}">
+    <div class="sc-card">
+        <button type="button" class="sc-x" aria-label="Close">&times;</button>
+        <div class="sc-pop" aria-hidden="true"></div>
+        <div class="sc-scroll">
+            <div class="sc-top"><b>2027</b> New Year scratch card</div>
+            <h2 class="sc-h" id="scTitle">Every card wins something</h2>
+            <p class="sc-p">₹10, ₹20, 5% or 10% off. Or, very rarely, a whole gift for free.</p>
+                        <p class="sc-count"><span><b>2</b> scratched today</span><span><b>6</b> in total</span></p>
+                        <div class="sc-panel">
+                <div class="sc-prize"><i style="left:9%;top:18%;background:#2ba89a;transform:rotate(24deg)"></i><i style="right:10%;top:22%;background:#ffc94d;transform:rotate(-30deg)"></i><i style="left:15%;bottom:16%;background:#ffc94d;transform:rotate(-18deg)"></i><i style="right:14%;bottom:18%;background:#ff5c8a;transform:rotate(38deg)"></i>
+                    <small>You won</small><strong id="scPrize" tabindex="-1"></strong><em id="scMin"></em></div>
+                <canvas class="sc-foil" tabindex="0" role="button" aria-label="Scratch the card. Press Enter to scratch it with the keyboard."></canvas>
+            </div>
+            <div class="sc-play">
+                <p class="sc-msg" role="status"></p>
+                <p class="sc-small">One free card a day until 7 January</p>
+            </div>
+            <div class="sc-won" hidden>
+                <div class="sc-code"><b id="scCode"></b><button type="button" class="sc-copy">Copy</button></div>
+                <p class="sc-terms"></p>
+                <a class="sc-btn" href="/gifts">Use it on a gift</a>
+                <p class="sc-small" style="margin-top:14px">Come back tomorrow for a new card.</p>
+                <div class="sc-ad"></div>
+            </div>
+        </div>
     </div>
-    <div class="sw-won" hidden>
-      <p class="sw-k">Merry Christmas! You won</p>
-      <div><span class="sw-ribbon" id="swPrize"></span></div>
-      <div class="sw-tag"><b id="swCode"></b><button type="button" class="sw-copy" id="swCopy">Copy</button></div>
-      <p class="sw-terms" id="swTerms"></p>
-      <p class="sw-small" style="margin:-8px 0 16px">Come back tomorrow for another free spin.</p>
-      <a class="sw-go sw-go--pine" id="swUse" href="/gifts">Use it on a gift</a>
-      <div class="sw-ad" id="swAd"></div>
-    </div>
-    </div>
-  </div>
-</div>
-
+</dialog>
+<script src="/assets/js/scratch-card.js?v=1798221101" defer></script>
     <script>
       window.__GIFT_PING_URL__ = "\/gifts\/ping";
       window.__GIFT_RESTORE_URL__ = "\/gifts\/restore-draft";

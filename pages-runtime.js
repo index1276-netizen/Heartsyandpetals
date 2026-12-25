@@ -23,6 +23,18 @@
  const respond=obj=>new Response(JSON.stringify(obj),{headers:{'Content-Type':'application/json'}})
  const relative=v=>new URL(v,location.href).pathname.replace(/^\/dilsecraft-studio\//,'/').replace(/\/$/,'')
  const url=v=>root+v.replace(/^\//,'')
+ function display(page,portable){
+   if(!portable){inject(page);return}
+   // A received gift must never run with access to the recipient's drafts.
+   const frame=document.createElement('iframe')
+   frame.title='Your gift'
+   frame.setAttribute('sandbox','allow-scripts allow-modals allow-downloads')
+   frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff8ee'
+   frame.allow='autoplay; fullscreen'
+   frame.srcdoc=page.replace(/<head[^>]*>/i,m=>m+'<meta name="referrer" content="no-referrer">')
+   document.body.replaceChildren(frame)
+ }
+ const safeJSON=x=>JSON.stringify(x).replace(/</g,'\\u003c').replace(/>/g,'\\u003e')
  const flatten=value=>{
    if(typeof value!=='string'||!['[','{'].includes(value[0]))return value
    try{return JSON.parse(value)}catch{return value}
@@ -36,6 +48,8 @@
    return cfg
  }
  function choose(cfg){
+   if(route.startsWith('/invites/'))return route+'?design='+cfg.design
+   if(CATALOG[route]&& !route.startsWith('/gifts/'))return route
    let path='/gifts/'+cfg.gift_product
    if(cfg.variety&&CATALOG[path+'/'+cfg.variety])return path+'/'+cfg.variety
    if(CATALOG[route])return route
@@ -81,7 +95,7 @@
      photos=JSON.parse(fd.get('photos')||'[]').filter(x=>x.startsWith('data:image/')).map(path=>({path,url:path}))
      return respond({ok:true,photos})
    }
-   if(/^\/gifts\/(upload|remove)-/.test(path))return respond(await media(path,fd))
+   if(/^\/(gifts|invites)\/(upload|remove)-/.test(path))return respond(await media(path,fd))
    if(path==='/gifts/ping'||path==='/gifts/preview-palette')return respond({ok:true})
    if(path==='/api/live-visitors')return respond({count:1})
    if(path==='/plus/state')return respond({active:false,signedIn:false})
@@ -90,7 +104,7 @@
  }
  const nativeOpen=XMLHttpRequest.prototype.open,nativeSend=XMLHttpRequest.prototype.send
  XMLHttpRequest.prototype.open=function(method,v,...args){
-   this.isMedia=/^\/gifts\/(upload|remove)-/.test(relative(v))?v:null
+   this.isMedia=/^\/(gifts|invites)\/(upload|remove)-/.test(relative(v))?v:null
    return nativeOpen.call(this,method,v,...args)
  }
  XMLHttpRequest.prototype.send=function(body){
@@ -105,6 +119,7 @@
    const p=relative(v)
    if(p==='/gifts/preview')v=url('view.html?preview='+key+'&t='+Date.now())
    else if(p.startsWith('/gifts/demo/'))v=url(p+'/')+new URL(v,location.href).search
+   else if(p.startsWith('/invites/preview/'))v=url(p+'/')+new URL(v,location.href).search
    frame.set.call(this,v)
  }})
  window.fetch=api
@@ -115,10 +130,24 @@
  }
  async function view(){
    const id=args.get('gift')
-   let item=await load(id?'gift:'+id:'preview:'+args.get('preview'))
+   const portable=location.hash.startsWith('#gift1.')
+   let item=portable?await GiftShare.read(location.hash):await load(id?'gift:'+id:'preview:'+args.get('preview'))
    if(!item){document.body.textContent='Open this gift in the browser where it was created.';return}
    const {cfg,path}=item
+   if(typeof path!=='string'||!Object.hasOwn(CATALOG,path))throw Error('Unknown design')
+   if(path.startsWith('/videos/')){
+     display(StoryCards.render(path,cfg),portable)
+     return
+   }
    let page=await (await originalFetch(url(CATALOG[path]))).text()
+   if(path.startsWith('/invites/')){
+     const marker='window.__INVITE__=',start=page.indexOf(marker)+marker.length
+     const end=page.indexOf(';</script>',start)
+     if(start<marker.length||end===-1)throw Error('Invalid invitation template')
+     const invite={preview:true,guest:cfg.to,details:cfg.details,photos:cfg.photos,captions:cfg.captions}
+     display(page.slice(0,start)+safeJSON(invite)+page.slice(end),portable)
+     return
+   }
    const marker='window.__GIFT_CFG__=', start=page.indexOf(marker)
    if(start===-1){
      const doc=new DOMParser().parseFromString(page,'text/html')
@@ -132,7 +161,7 @@
      doc.querySelectorAll('script').forEach(el=>{if(el.textContent.includes('sample.pdf'))el.remove()})
      const print=doc.getElementById('lbDl')
      if(print){print.hidden=false;print.textContent='Print / Save PDF';print.href='#';print.setAttribute('onclick','window.print();return false')}
-     inject('<!doctype html>'+doc.documentElement.outerHTML)
+     display('<!doctype html>'+doc.documentElement.outerHTML,portable)
      return
    }
    const i=start+marker.length, end=page.indexOf(';window.',i)
@@ -140,10 +169,11 @@
    const payload={...defaults}
    for(const [k,v] of Object.entries(cfg))if(v!==''&&v!=null&&!k.startsWith('studio'))payload[k]=v
    if(cfg.ks)payload.ks={...defaults.ks,...cfg.ks}
+   if(path.startsWith('/magazine/'))payload.ks.photos=cfg.ks?.ph||{}
    if(cfg.voice)payload.audio=cfg.voice
    if(cfg.song_custom){payload.song_url=cfg.song_custom;payload.song_uploaded=true}
    else if(cfg.song)payload.song_url=url('keepsake.mp3')
-   inject(page.slice(0,i)+JSON.stringify(payload).replace(/</g,'\\u003c')+page.slice(end))
+   display(page.slice(0,i)+safeJSON(payload)+page.slice(end),portable)
  }
  async function library(){
    const list=document.querySelector('main')
@@ -157,12 +187,21 @@
      for(const [text,link] of [['Open','view.html?gift='+id],['Edit',item.path+'/?studio=1&edit='+id]]){
        const a=document.createElement('a');a.href=url(link);a.textContent=text;row.append(a)
      }
+     row.append(GiftShare.button(()=>item))
      list.append(row)
    }
  }
  async function boot(){
+   window.shareSavedGift=href=>GiftShare.showFromURL(href,load)
    if(route==='/view.html')return view()
    if(route==='/studio')return library()
+   if(route.startsWith('/invites/')&&INVITES[route]){
+     const variants=INVITES[route]
+     const selected=args.get('design')
+     const file=Object.hasOwn(variants,selected)?variants[selected]:Object.values(variants)[0]
+     inject(await (await originalFetch(url(file))).text())
+     return
+   }
    if(route==='/editor/new'){
      const path=args.get('path')
      location.replace(url(path?.startsWith('/gifts/')?path+'/?studio=1':'gifts/'));return
@@ -180,6 +219,7 @@
        window.localEdit.studioPhotos=(item.cfg.photos||[]).map(path=>({path,url:path}))
      }
    }
+   if(Object.hasOwn(STORIES,route)){StoryCards.edit(route,window.localEdit);return}
    if(PAGE)inject(await (await originalFetch(url(PAGE))).text())
  }
  window.addEventListener('click',e=>{

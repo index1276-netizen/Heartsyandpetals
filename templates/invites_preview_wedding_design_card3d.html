@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.__INVITE__={"preview":true,"guest":"Sharma ji \u0026 family","details":{"groomName":"Aarav","brideName":"Ananya","date":"2027-02-12","time":"19:30","city":"Udaipur","venue":"Sheesh Mahal Palace Gardens","venueAddress":"Lake Pichola Road, Udaipur, Rajasthan 313001","mapUrl":""},"photos":[],"captions":[],"festival":{"key":"wedding","name":"Wedding"},"design":"card3d"};</script><script src="/assets/js/invite-card3d-adapter.js?v=1796577711"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<meta name="theme-color" content="#7a0c1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mukta:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/invites/wedding/card3d/app.491632a175.css">
+</head>
+<body>
+<div id="stage">
+  <div class="bgm" id="bgm" aria-hidden="true"></div>
+  <section class="scene" id="s-cover" aria-label="Invitation cover"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-couple" aria-label="The couple"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-date" aria-label="Save the date"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-fn" aria-label="Wedding functions"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-msg" aria-label="Messages"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-ph" aria-label="Photos"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-venue" aria-label="The venue"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-rsvp" aria-label="RSVP"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <section class="scene" id="s-bless" aria-label="Blessings"><div class="tilt"><div class="pane"><div class="in"></div></div></div></section>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div id="toran" aria-hidden="true"></div>
+  <div class="jh l"><svg viewBox="0 0 30 120" aria-hidden="true"><path d="M15 0v62M15 100v16M10 100v11M20 100v11" stroke="currentColor" fill="none"/><circle class="ac" cx="15" cy="66" r="3.5"/><path d="M15 70c-8 2-11 10-11 18h22c0-8-3-16-11-18z" fill="currentColor"/><path class="ac" d="M3 88h24v4H3z"/><circle cx="15" cy="97" r="3" fill="currentColor"/></svg></div><div class="jh r"><svg viewBox="0 0 30 120" aria-hidden="true"><path d="M15 0v62M15 100v16M10 100v11M20 100v11" stroke="currentColor" fill="none"/><circle class="ac" cx="15" cy="66" r="3.5"/><path d="M15 70c-8 2-11 10-11 18h22c0-8-3-16-11-18z" fill="currentColor"/><path class="ac" d="M3 88h24v4H3z"/><circle cx="15" cy="97" r="3" fill="currentColor"/></svg></div>
+  <div id="top">
+    <button class="ib" id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="prog"></div>
+    <button class="ib" id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="ib on" id="musicBtn" type="button" aria-label="Turn sound off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <button id="edBtn" type="button" hidden>Customize</button>
+  </div>
+  <nav id="nav" class="off" aria-label="Invitation pages"></nav>
+  <p id="hint" aria-hidden="true">Tap the right side for the next page, the left side to go back</p>
+</div>
+
+<aside id="ed" aria-label="Customize invitation">
+  <header><strong>Customize invitation</strong><button class="eb alt" type="button" data-act="close">Close</button></header>
+  <div id="edStatus" role="status">Changes show on the invitation as you type.</div>
+  <div id="edBody"></div>
+</aside>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="lbnav"><button type="button" data-lb="-1">Previous</button><button type="button" data-lb="x">Close</button><button type="button" data-lb="1">Next</button></div>
+</dialog>
+<audio id="aud" loop preload="none"></audio>
+
+<!-- ===================================================================
+  INVITE DATA. Everything is drawn from this one JSON block.
+  Your server can print a couple's saved JSON here in place of the sample.
+  "showEditor": true shows the Customize panel; false gives the final guest view.
+  Dates are YYYY-MM-DD, times are 24-hour HH:MM, "utcOffset" is the wedding's time zone.
+  Event "kind": haldi, mehndi, sangeet, tilak, baraat, wedding, reception, other.
+  Guest name: fill "guestName", or add ?to=Sharma%20Family to the link for each guest.
+==================================================================== -->
+<script id="invite-data" type="application/json">
+{
+  "showEditor": true,
+  "theme": "sindoor",
+  "custom": null,
+  "utcOffset": "+05:30",
+  "guestLabel": "Dear",
+  "guestName": "",
+  "coverLine": "You are invited to the wedding of",
+  "blessing": "॥ श्री गणेशाय नमः ॥",
+  "inviteLine": "With the blessings of our elders and together with our families",
+  "bride": { "name": "Priya", "parents": "Daughter of Smt. Sunita & Shri Rajesh Sharma" },
+  "groom": { "name": "Arjun", "parents": "Son of Smt. Kavita & Shri Anil Verma" },
+  "groomFirst": false,
+  "wedsWord": "weds",
+  "tagline": "We invite you to bless us and celebrate our wedding",
+  "weddingDate": "2027-02-14",
+  "weddingTime": "20:00",
+  "city": "Patna, Bihar",
+  "hashtag": "#PriyaKeArjun",
+  "couplePhoto": "",
+  "titles": {
+    "date": "Save the date",
+    "functions": "Wedding functions",
+    "messages": "A message for you",
+    "gallery": "Our moments",
+    "venue": "The venue"
+  },
+  "messages": [
+    { "from": "From the bride's side", "text": "You have been part of Priya's journey since she was little, and this celebration would feel incomplete without you. Please come with your whole family and bless the couple as they begin their new life.", "sign": "The Sharma family" },
+    { "from": "From the groom's side", "text": "Our home is filling up with music, marigolds and mithai, and we are waiting for you to join us. Come dance in the baraat, eat well and shower Arjun and Priya with your love.", "sign": "The Verma family" }
+  ],
+  "events": [
+    { "name": "Haldi", "kind": "haldi", "date": "2027-02-12", "time": "10:00", "venue": "Sharma Niwas", "address": "Rajendra Nagar, Patna", "mapUrl": "", "note": "Wear yellow." },
+    { "name": "Mehndi", "kind": "mehndi", "date": "2027-02-12", "time": "16:00", "venue": "Sharma Niwas", "address": "Rajendra Nagar, Patna", "mapUrl": "", "note": "Mehndi artists for all guests." },
+    { "name": "Sangeet", "kind": "sangeet", "date": "2027-02-13", "time": "19:00", "venue": "Utsav Banquet Hall", "address": "Boring Road, Patna", "mapUrl": "", "note": "Dance performances, then dinner." },
+    { "name": "Baraat", "kind": "baraat", "date": "2027-02-14", "time": "17:30", "venue": "Hotel Rajmahal", "address": "Fraser Road, Patna", "mapUrl": "", "note": "Baraatis gather at the hotel gate." },
+    { "name": "Vivah", "kind": "wedding", "date": "2027-02-14", "time": "20:00", "venue": "Shubh Vatika Garden", "address": "Bailey Road, Patna", "mapUrl": "", "note": "Varmala at 8 PM, pheras after dinner." },
+    { "name": "Reception", "kind": "reception", "date": "2027-02-15", "time": "19:00", "venue": "Shubh Vatika Garden", "address": "Bailey Road, Patna", "mapUrl": "", "note": "" }
+  ],
+  "photos": [],
+  "venue": { "name": "Shubh Vatika Garden", "address": "Bailey Road, Patna, Bihar 800014", "mapUrl": "" },
+  "contacts": [
+    { "label": "Bride's side", "name": "Rohit Sharma", "phone": "+91 98765 43210" },
+    { "label": "Groom's side", "name": "Neha Verma", "phone": "+91 98765 01234" }
+  ],
+  "closing": "Your presence and blessings will make our day complete.",
+  "music": ""
+}
+</script>
+
+<script src="/assets/invites/wedding/card3d/app.b969f7f4c6.js"></script>
+</body>
+</html>

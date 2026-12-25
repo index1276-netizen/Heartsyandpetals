@@ -1,0 +1,722 @@
+{
+  "/videos/golden-blush": {
+    "name": "Golden Blush Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/neon-party": {
+    "name": "Neon Party Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/movie-trailer": {
+    "name": "Blockbuster Trailer Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/disco-fever": {
+    "name": "Disco Fever Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/magazine-cover": {
+    "name": "Cover Star Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/filmy-star": {
+    "name": "Filmy Superstar Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/retro-vhs": {
+    "name": "Retro VHS Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/black-gold-luxe": {
+    "name": "Black & Gold Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/level-up-gamer": {
+    "name": "Level Up Gamer Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/pastel-dream": {
+    "name": "Pastel Dream Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/royal-jharokha": {
+    "name": "Rajwadi Royal Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/kids-party": {
+    "name": "Cartoon Party Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 9
+  },
+  "/videos/watercolor-garden": {
+    "name": "Watercolor Garden Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/desi-dhamaka": {
+    "name": "Desi Dhamaka Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/candy-land": {
+    "name": "Candy Land Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/starry-night": {
+    "name": "Starry Night Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/space-birthday": {
+    "name": "Out of This World Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/make-a-wish": {
+    "name": "Make a Wish Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/minimal-elegance": {
+    "name": "Minimal Elegance Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/photo-booth": {
+    "name": "Photo Booth Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 9
+  },
+  "/videos/birthday-queen": {
+    "name": "Birthday Queen Glitter",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/scrapbook-memories": {
+    "name": "Scrapbook Memories Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/balloon-bash": {
+    "name": "Balloon Bash Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/rose-gold-glam": {
+    "name": "Rose Gold Glam Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bollywood-poster": {
+    "name": "Bollywood Blockbuster Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/teddy-hug": {
+    "name": "Beary Happy Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/comic-pop": {
+    "name": "Comic Pop Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/boho-bloom": {
+    "name": "Boho Bloom Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/bold-type": {
+    "name": "Bold Type Birthday",
+    "occasion": "birthday",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/wedding-album": {
+    "name": "Our Wedding Album Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/forever-always": {
+    "name": "Forever & Always Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/vintage-romance": {
+    "name": "Vintage Romance Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/rose-petals": {
+    "name": "Rose Petals Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/eternal-rings": {
+    "name": "Two Rings Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/our-love-story": {
+    "name": "Our Love Story Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/garden-vows": {
+    "name": "Garden Vows Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/saalgirah-mubarak": {
+    "name": "Saalgirah Mubarak Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/paris-nights": {
+    "name": "Paris Nights Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/moonlit-love": {
+    "name": "Moonlit City Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/years-together": {
+    "name": "Our Timeline Anniversary",
+    "occasion": "anniversary",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/our-song": {
+    "name": "You Are My Favourite Song",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/neon-love": {
+    "name": "Neon Love",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/red-roses": {
+    "name": "Red Roses I Love You",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/love-letter-story": {
+    "name": "Love Letter",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/love-constellation": {
+    "name": "Written in the Stars",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/heartbeat": {
+    "name": "You Make My Heart Skip a Beat",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/fairy-lights-love": {
+    "name": "You Light Up My Life",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/cute-couple": {
+    "name": "You & Me Cute Couple",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/hot-air-balloon-love": {
+    "name": "Up and Away With You",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sunset-beach-love": {
+    "name": "Names in the Sand",
+    "occasion": "love",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/squad-goals": {
+    "name": "Squad Goals",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/besties-forever": {
+    "name": "Besties Forever",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/road-trip-friends": {
+    "name": "Road Trip Friends",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bff-bracelet": {
+    "name": "Friendship Bracelet",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/chai-and-gossip": {
+    "name": "Chai & Gossip",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/yearbook-besties": {
+    "name": "Yearbook Besties",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/best-friend-award": {
+    "name": "Best Friend Award",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/sleepover-club": {
+    "name": "Sleepover Club",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/partners-in-crime": {
+    "name": "Partners in Crime",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/player-two-joined": {
+    "name": "Player 2 Has Joined",
+    "occasion": "friendship",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/rainy-window-miss-you": {
+    "name": "Rainy Window Miss You",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/miss-you-dreamy": {
+    "name": "Miss You Every Day",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/long-distance-love": {
+    "name": "Long Distance Love",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/video-call-miss-you": {
+    "name": "Missed Video Call",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/same-moon-miss-you": {
+    "name": "Under the Same Moon",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/airmail-miss-you": {
+    "name": "Airmail Miss You",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 8
+  },
+  "/videos/empty-chair-miss-you": {
+    "name": "Your Empty Chair",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/counting-days-miss-you": {
+    "name": "Counting the Days",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/voice-note-miss-you": {
+    "name": "Voice Note Miss You",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/missing-hugs-plush": {
+    "name": "Missing Your Hugs",
+    "occasion": "miss-you",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/diwali-royal-gold": {
+    "name": "Royal Gold Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diwali-sky-lanterns": {
+    "name": "Sky Lanterns Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diwali-phuljhadi": {
+    "name": "Phuljhadi Sparkler Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/diwali-diyas": {
+    "name": "Happy Diwali Diyas",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/diwali-rangoli-bloom": {
+    "name": "Rangoli Bloom Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/diwali-fireworks": {
+    "name": "Diwali Fireworks Night",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bhai-dooj-tilak": {
+    "name": "Happy Bhai Dooj",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/bhai-dooj-superhero": {
+    "name": "My Superhero Bhaiya",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bhai-dooj-mithai": {
+    "name": "Meetha Rishta Bhai Dooj",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bhai-dooj-sibling-duo": {
+    "name": "Brother and Sister Duo",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/bhai-dooj-roli-thali": {
+    "name": "Roli and Rice Thali",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/sibling-scoreboard": {
+    "name": "Sibling Scoreboard",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/my-first-best-friend": {
+    "name": "My First Best Friend",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/tilak-and-gift": {
+    "name": "Tilak and a Gift",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diya-courtyard-siblings": {
+    "name": "Diya-Lit Courtyard",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/the-sibling-times": {
+    "name": "The Sibling Times",
+    "occasion": "bhai-dooj",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/diwali-teal-gold": {
+    "name": "Teal and Gold Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diwali-welcome-home": {
+    "name": "Welcome Home Diwali",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diwali-ghat-lights": {
+    "name": "Ghat of a Thousand Diyas",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/diwali-sweet-box": {
+    "name": "Diwali Sweet Box",
+    "occasion": "diwali",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-bunny": {
+    "name": "I Am Sorry Cute Bunny",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/sorry-yes-yes": {
+    "name": "Forgive Me? Yes or Yes",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-white-flag": {
+    "name": "White Flag Truce",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-crumpled-note": {
+    "name": "I Messed Up Note",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-puppy-eyes": {
+    "name": "Puppy Eyes Please",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-mended-heart": {
+    "name": "Mending Hearts Sorry",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-after-rain": {
+    "name": "After the Rain Sorry",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/sorry-sealed-letter": {
+    "name": "Sealed With Sorry",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/sorry-paper-boat": {
+    "name": "Paper Boat Apology",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/sorry-sticky-notes": {
+    "name": "Sorry Sticky Notes",
+    "occasion": "sorry",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/new-year-countdown": {
+    "name": "New Year Countdown",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/new-year-cheers": {
+    "name": "Cheers to 2027",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/midnight-clock-tower": {
+    "name": "Midnight Clock New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/skyline-fireworks": {
+    "name": "Skyline Fireworks New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/disco-dance-floor": {
+    "name": "Disco Floor New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/bollywood-dhol-bash": {
+    "name": "Bollywood Dhol New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/cheers-new-memories": {
+    "name": "Cheers to New Memories",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/balloon-drop-party": {
+    "name": "Balloon Drop New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/spotlight-stage-gala": {
+    "name": "Spotlight Gala New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 5
+  },
+  "/videos/lantern-wishes": {
+    "name": "Lantern Wishes New Year",
+    "occasion": "new-year",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/christmas-cozy": {
+    "name": "Cosy Merry Christmas",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/snowy-village-christmas": {
+    "name": "Snowy Village Christmas",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/santa-sleigh-night": {
+    "name": "Santa's Sleigh Night",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/christmas-gift-unwrap": {
+    "name": "Unwrap the Christmas Gift",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/christmas-snow-globe": {
+    "name": "Christmas Snow Globe",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 6
+  },
+  "/videos/gingerbread-candy-christmas": {
+    "name": "Gingerbread & Candy Cane",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/christmas-garland-tags": {
+    "name": "Garland Gift Tags",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/red-gold-christmas": {
+    "name": "Red & Gold Christmas",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/nordic-knit-christmas": {
+    "name": "Cosy Knit Christmas",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  },
+  "/videos/north-pole-postcard": {
+    "name": "North Pole Postcard",
+    "occasion": "christmas",
+    "seconds": 14,
+    "count": 7
+  }
+}
