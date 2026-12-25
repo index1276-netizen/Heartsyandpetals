@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="g" x1="24%" y1="8%" x2="76%" y2="96%">
+      <stop offset="0%"  stop-color="#FBEAB8"/>
+      <stop offset="52%" stop-color="#F4DFA6"/>
+      <stop offset="100%" stop-color="#E9C878"/>
+    </linearGradient>
+  </defs>
+  <!-- one chunky, soft-cornered star: the stroke does the rounding -->
+  <path d="M50 6 L61 35 L92 36 L68 56 L76 86 L50 69 L24 86 L32 56 L8 36 L39 35 Z"
+        fill="url(#g)" stroke="#EBCE85" stroke-width="9"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 6 L61 35 L92 36 L68 56 L76 86 L50 69 L24 86 L32 56 L8 36 L39 35 Z"
+        fill="none" stroke="#FDF4DA" stroke-width="1.6" stroke-linejoin="round"
+        opacity=".55"/>
+  <!-- the little catch of light -->
+  <path d="M63 38 l1.9 4.4 4.4 1.9 -4.4 1.9 -1.9 4.4 -1.9 -4.4 -4.4 -1.9 4.4 -1.9 Z"
+        fill="#FFFDF6" opacity=".95"/>
+  <circle cx="45" cy="45" r="5.5" fill="#FFFBEE" opacity=".38"/>
+</svg>

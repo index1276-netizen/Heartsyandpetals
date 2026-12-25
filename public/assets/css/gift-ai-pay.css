@@ -1,0 +1,211 @@
+/* DilSeGenie pay sheet (owner 2026-12-15: "giene ka payment page redesign krke hamare
+   dilsegiene type me krdo"). The sheet is built from shared parts (song add-ons, reveal,
+   notify, lock, name link, Plus, coupon, pay methods) that each bring their own pink /
+   violet / gold look. Here, only inside #aigPay, everything is re-dressed in the Genie
+   style: white cards, ink, Octet greens, DM Sans, the 4-point star. Own file, loaded after
+   gift-ai.css, so editor edits can't undo it. Nothing outside #aigPay changes. */
+
+#aigPay {
+    --gift-rose: #1BC237; --gift-rose-dark: #12962B; --gift-rose-soft: #DBE5DD; --gift-blush: #EAF7ED;
+    --gift-haldi: #12962B; --gift-violet: #12962B; --gift-tota: #1BC237;
+    --gift-text: #111512; --gift-text-muted: #6B726D; --gift-muted: #6B726D;
+    --gift-ink: #111512; --gift-ink2: #4A514C; --gift-ink3: #6B726D;
+    --gift-border: #E2E6E3; --gift-input: #F6F8F6; --gift-card: #FFFFFF; --gift-surface: #FFFFFF; --gift-cream: #F6F8F6; --gift-chalk: #FFFFFF;
+    --gift-display: 'DM Sans', system-ui, sans-serif; --gift-body: 'DM Sans', system-ui, sans-serif;
+    --gift-radius: 20px; --gift-radius-sm: 14px;
+    --gift-shadow: 0 18px 40px -30px rgba(17, 21, 18, .5); --gift-shadow-sm: 0 8px 20px -16px rgba(17, 21, 18, .45);
+    --gp-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 6.4 17.6 11.2 24 12C17.6 12.8 12.8 17.6 12 24C11.2 17.6 6.4 12.8 0 12C6.4 11.2 11.2 6.4 12 0Z'/%3E%3C/svg%3E");
+}
+#aigPay, #aigPay :where(h2, h3, p, span, strong, small, b, em, label, input, button, a, li, del, div) { font-family: 'DM Sans', system-ui, sans-serif; }
+#aigPay .aig-pay-box { padding: 26px 18px calc(24px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(ellipse 90% 140px at 50% 0%, rgba(110, 217, 135, .16), transparent 80%), #fff; scrollbar-width: thin; }
+#aigPay .aig-pay-box > * + * { position: relative; }
+
+/* ---------- header + what's included ---------- */
+#aigPay .aig-pay-k { padding: 5px 12px 5px 8px; border-radius: 99px; background: #fff; border: 1px solid #E2E6E3; box-shadow: 0 6px 16px -12px rgba(17, 21, 18, .4); font-size: .88rem; }
+#aigPay .aig-pay-box h2 { margin: 14px 0 6px; font-size: 2rem; letter-spacing: -.045em; }
+#aigPay .aig-bill { margin: 14px 0 22px; padding: 6px 14px; border-radius: 20px; background: #F6F8F6; border: 1px solid #E2E6E3; }
+#aigPay .aig-bill li { align-items: center; padding: 11px 0; border-bottom: 1px dashed #DCE2DD; font-size: .93rem; font-weight: 500; }
+#aigPay .aig-bill li:last-child { border-bottom: 0; }
+#aigPay .aig-bill li > span { display: flex; align-items: center; gap: 10px; }
+#aigPay .aig-bill li > span::before { content: ''; flex: none; width: 13px; height: 13px; background: #1BC237; -webkit-mask: var(--gp-star) center / contain no-repeat; mask: var(--gp-star) center / contain no-repeat; }
+#aigPay .aig-bill b { padding: 4px 9px; border-radius: 99px; background: #DBF5E1; color: #0B6E1E; font-size: .6rem; letter-spacing: .12em; }
+
+/* section labels */
+#aigPay .aig-song-h, #aigPay .gift-payflow-lead, #aigPay .gift-paymethods-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #12962B; }
+#aigPay .aig-song-h::before { content: ''; width: 12px; height: 12px; background: #1BC237; -webkit-mask: var(--gp-star) center / contain no-repeat; mask: var(--gp-star) center / contain no-repeat; }
+
+/* ---------- one card look for every add-on ---------- */
+#aigPay .gift-song-own, #aigPay .gift-song-made, #aigPay .gift-reveal, #aigPay .gsc, #aigPay .gplus, #aigPay .gift-coupon-card {
+    margin: 0 0 10px; padding: 14px; border-radius: 20px; background: #fff; border: 1px solid #E2E6E3; box-shadow: 0 10px 24px -22px rgba(17, 21, 18, .6); color: #111512; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#aigPay .gift-song-own:hover, #aigPay .gift-song-made:hover, #aigPay .gift-reveal:hover, #aigPay .gsc:hover { border-color: #B9E9C4; }
+#aigPay .gift-reveal:has(.gift-reveal__switch:checked), #aigPay .gsc:has(.gift-reveal__switch:checked), #aigPay .gplus:has(#giftPlusOn:checked) { border-color: #1BC237; background: #F4FCF6; box-shadow: 0 0 0 4px rgba(110, 217, 135, .18); }
+
+/* song: own audio */
+#aigPay .gift-song-own { border-style: dashed; border-color: #CFD6D1; }
+#aigPay .gift-song-own__pick { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+#aigPay .gift-song-own__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: #DBF5E1; color: #12962B; }
+#aigPay .gift-song-own__ic { color: #12962B; }
+#aigPay .gift-song-own__copy strong, #aigPay .gift-song-made__copy strong { font-size: .98rem; font-weight: 700; color: #111512; }
+#aigPay .gift-song-own__copy small, #aigPay .gift-song-made__copy small { font-size: .8rem; color: #6B726D; }
+#aigPay .gift-song-own__rights { margin: 10px 0 0; font-size: .74rem; line-height: 1.45; color: #868C88; }
+#aigPay .gift-song-own__rights a, #aigPay .gift-muted a, #aigPay .gplus__fine a { color: #12962B; text-decoration-color: rgba(18, 150, 43, .35); }
+#aigPay .gift-upload-progress-bar span { background: linear-gradient(90deg, #12962B, #6ED987); }
+
+/* song: one written for them */
+#aigPay .gift-song-made { background: radial-gradient(ellipse 60% 120% at 0% 50%, rgba(110, 217, 135, .18), transparent 70%), #fff; }
+#aigPay .gift-song-made__pick { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; box-shadow: none; }
+#aigPay .gift-song-made__disc { flex: none; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #6ED987 0 14%, #111512 15% 20%, transparent 21%), repeating-radial-gradient(circle, #252B27 0 2px, #111512 2px 4px); box-shadow: 0 6px 14px -8px rgba(17, 21, 18, .8); animation: aig-spin 4s linear infinite; }
+#aigPay .gift-song-made__disc * { display: none; }
+#aigPay .gift-song-made__tag { padding: 4px 9px; border-radius: 99px; background: #111512; color: #6ED987; border: 0; font-size: .6rem; font-weight: 800; letter-spacing: .12em; box-shadow: none; }
+
+/* ---------- total ---------- */
+#aigPay .gift-buy-box { padding: 0; background: none; border: 0; box-shadow: none; }
+#aigPay #buyPriceTitle { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 2px; font-size: 1.05rem; font-weight: 600; letter-spacing: 0; color: #4A514C; }
+#aigPay #buyPriceTitle .gift-price-now, #aigPay #buyPriceTitle { color: #111512; }
+#aigPay #buyPriceTitle .gift-price-now { font-size: 2.1rem; font-weight: 700; letter-spacing: -.045em; }
+#aigPay .gift-price-was { color: #9AA19C !important; font-weight: 500; text-decoration-thickness: 1.5px; }
+#aigPay #buyPriceNote { margin: 0 0 16px; font-size: .86rem; color: #6B726D; }
+#aigPay #buyPriceNote .gift-price-now { color: #12962B; font-weight: 700; }
+
+/* ---------- reveal / notify / lock rows ---------- */
+#aigPay .gift-reveal__head, #aigPay .gsc__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; margin: 0; cursor: pointer; }
+#aigPay .gift-reveal__ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #DBF5E1; color: #12962B; border: 0; box-shadow: none; }
+#aigPay .gift-reveal__ico svg { width: 20px; height: 20px; }
+#aigPay .gift-reveal__copy strong, #aigPay .gsc__copy strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .97rem; font-weight: 700; letter-spacing: -.01em; color: #111512; }
+#aigPay .gift-reveal__copy strong em { padding: 3px 7px; border-radius: 99px; background: #111512; color: #6ED987; font-style: normal; font-size: .56rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+#aigPay .gift-reveal__copy small, #aigPay .gsc__copy small { margin-top: 3px; font-size: .8rem; line-height: 1.4; color: #6B726D; }
+#aigPay .gift-reveal__price, #aigPay .gsc__price { font-size: .95rem; font-weight: 700; color: #12962B; }
+/* the switch */
+#aigPay .gift-reveal__switch { width: 46px; height: 28px; background: #DDE3DF; border: 0; box-shadow: inset 0 1px 2px rgba(17, 21, 18, .12); }
+#aigPay .gift-reveal__switch::after { top: 3px; left: 3px; width: 22px; height: 22px; background: #fff; box-shadow: 0 2px 6px rgba(17, 21, 18, .25); }
+#aigPay .gift-reveal__switch:checked { background: #1BC237; }
+#aigPay .gift-reveal__switch:checked::after { transform: translateX(18px); }
+#aigPay .gift-reveal__switch:focus-visible { outline: 2px solid #6ED987; outline-offset: 2px; }
+/* opened bodies */
+#aigPay .gift-reveal__body, #aigPay .gsc__body { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #DCE2DD; }
+#aigPay .gift-reveal__row label, #aigPay .gift-notify__fields label, #aigPay .gift-lock__fields label, #aigPay .gsc__lock label { color: #4A514C; font-weight: 600; }
+#aigPay .gift-reveal__chip, #aigPay .gift-notify__opt { border-radius: 99px; border: 1px solid #E2E6E3; background: #fff; color: #111512; font-weight: 600; }
+#aigPay .gift-reveal__chip:hover { border-color: #6ED987; background: #F4FCF6; }
+#aigPay .gift-notify__opt.is-on { border-color: #1BC237; background: #F4FCF6; color: #0B6E1E; }
+#aigPay .gift-reveal__when, #aigPay .gift-notify__note, #aigPay .gift-lock__note, #aigPay .gsc__note, #aigPay .gsc__state { color: #6B726D; }
+#aigPay .gift-reveal__when strong { color: #12962B; }
+
+/* name link (was a dark premium card) */
+#aigPay .gsc { background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(110, 217, 135, .16), transparent 70%), #fff; color: #111512; }
+#aigPay .gsc__head { grid-template-columns: minmax(0, 1fr) auto auto; }
+#aigPay .gsc__tag { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 99px; background: #111512; color: #6ED987; font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+#aigPay .gsc__copy strong { font-size: 1.02rem; }
+#aigPay .gsc__copy small { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .78rem; color: #4A514C; }
+#aigPay .gsc__copy small b { color: #12962B; }
+#aigPay .gsc__name { border-radius: 14px; background: #F6F8F6; border: 1px solid #E2E6E3; color: #111512; }
+#aigPay .gsc__name input { color: #111512; background: transparent; }
+#aigPay .gsc__sugs button { border-radius: 99px; border: 1px solid #E2E6E3; background: #fff; color: #111512; }
+
+/* ---------- what happens next ---------- */
+#aigPay .gift-payflow { margin: 18px 0 12px; padding: 16px; border-radius: 20px; background: #F6F8F6; border: 1px solid #E2E6E3; box-shadow: none; }
+#aigPay .gift-payflow-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+#aigPay .gift-payflow-step { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 10px; border-radius: 16px; background: #fff; border: 1px solid #E2E6E3; }
+#aigPay .gift-payflow-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #111512; color: #6ED987; border: 0; box-shadow: none; font-size: .95rem; }
+#aigPay .gift-payflow-n { display: none; }
+#aigPay .gift-payflow-copy { font-size: .78rem; line-height: 1.3; color: #6B726D; }
+#aigPay .gift-payflow-copy b, #aigPay .gift-payflow-copy strong { display: block; font-size: .86rem; color: #111512; }
+
+/* ---------- Plus ---------- */
+#aigPay .gplus { padding: 16px; }
+#aigPay .gplus__head { display: flex; align-items: center; gap: 12px; }
+#aigPay .gplus__icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 14px; background: #111512; color: #6ED987; }
+#aigPay .gplus__title { margin: 0; font-size: 1rem; font-weight: 700; color: #111512; }
+#aigPay .gplus__sub { margin: 2px 0 0; font-size: .8rem; color: #6B726D; }
+#aigPay .gplus__opt { display: flex; gap: 12px; margin: 12px 0 0; padding: 12px; border-radius: 16px; background: #F6F8F6; border: 1px solid #E2E6E3; cursor: pointer; color: #111512; }
+#aigPay .gplus__opt input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: #1BC237; }
+#aigPay .gplus__opt b { color: #111512; }
+#aigPay .gplus__opt span { color: #4A514C; font-size: .84rem; }
+#aigPay .gplus__save { display: inline-flex; padding: 4px 10px; border-radius: 99px; background: #DBF5E1; color: #0B6E1E; font-weight: 700; font-size: .8rem; }
+#aigPay .gplus__fine { margin: 10px 0 0; font-size: .74rem; color: #868C88; }
+
+/* ---------- coupon ---------- */
+#aigPay .gift-coupon { margin: 0 0 18px; }
+#aigPay .gift-coupon-card { border-style: dashed; border-color: #CFD6D1; background: #fff; }
+#aigPay .gift-coupon-head { display: flex; align-items: center; gap: 12px; }
+#aigPay .gift-coupon-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 14px; background: #DBF5E1; color: #12962B; border: 0; }
+#aigPay .gift-coupon-title { margin: 0; font-size: .98rem; font-weight: 700; color: #111512; }
+#aigPay .gift-coupon-hint { margin: 2px 0 0; font-size: .8rem; color: #6B726D; }
+#aigPay .gift-coupon-row { display: flex; gap: 8px; margin-top: 12px; }
+#aigPay .gift-coupon-row input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; background: #F6F8F6; border: 1px solid #E2E6E3; color: #111512; font-size: .95rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+#aigPay .gift-coupon-row input:focus { outline: 0; border-color: #6ED987; box-shadow: 0 0 0 4px rgba(110, 217, 135, .2); }
+#aigPay .gift-coupon-apply { flex: none; width: auto; height: 48px; margin: 0; padding: 0 20px; border-radius: 14px; background: #111512 !important; color: #fff !important; border: 0; box-shadow: none; font-weight: 700; }
+#aigPay .gift-coupon-success { border-radius: 14px; background: #F4FCF6; border: 1px solid #1BC237; color: #0B6E1E; }
+
+/* ---------- buyer fields ---------- */
+#aigPay .gift-form-grid { gap: 12px; }
+#aigPay .gift-field label { font-size: .84rem; font-weight: 600; color: #111512; }
+#aigPay .gift-field label .req { color: #1BC237; }
+#aigPay .gift-field input, #aigPay .gift-reveal__body input, #aigPay .gsc__body input:not(#gscName) { height: 50px; padding: 0 14px; border-radius: 14px; background: #F6F8F6; border: 1px solid #E2E6E3; color: #111512; font-size: 1rem; color-scheme: light; }
+#aigPay .gift-field input:focus, #aigPay .gift-reveal__body input:focus, #aigPay .gsc__body input:focus { outline: 0; background: #fff; border-color: #6ED987; box-shadow: 0 0 0 4px rgba(110, 217, 135, .2); }
+#aigPay .gift-field input::placeholder { color: #9AA19C; }
+#aigPay .gift-field .bi-whatsapp { color: #1BC237; }
+#aigPay .gift-error { color: #C0392B; }
+
+/* ---------- pay button ---------- */
+#aigPay #buyBtn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 16px; border-radius: 999px; border: 0; background: #111512 !important; color: #fff !important; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; box-shadow: 0 20px 36px -18px rgba(27, 194, 55, .75); transition: transform .2s cubic-bezier(.2, .9, .3, 1.4), box-shadow .2s ease; }
+#aigPay #buyBtn:hover { transform: translateY(-2px); box-shadow: 0 24px 40px -18px rgba(27, 194, 55, .9); }
+#aigPay #buyBtn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(110, 217, 135, .3) 50%, transparent 65%) -150% 0 / 200% 100% no-repeat; animation: aig-glint 3.8s ease-in-out infinite; pointer-events: none; }
+#aigPay #buyBtn .bi-lock-fill { color: #6ED987; }
+#aigPay #buyBtn .gift-price-was { color: #8C948E !important; }
+#aigPay #buyBtn .gift-price-now { color: #fff; }
+#aigPay #buyBtn:disabled { opacity: .55; transform: none; }
+
+/* ---------- pay methods + fine print ---------- */
+#aigPay .gift-paymethods { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 16px 0 6px; }
+#aigPay .gift-paymethods-label { margin: 0 4px 0 0; color: #868C88; }
+#aigPay .gift-paymethod { padding: 6px 11px; border-radius: 99px; background: #F6F8F6; border: 1px solid #E2E6E3; color: #4A514C; font-size: .74rem; font-weight: 700; box-shadow: none; }
+#aigPay .gift-muted { text-align: center; color: #868C88; font-size: .8rem; }
+#aigPay .gift-muted .bi-shield-check { color: #1BC237; }
+
+@media (min-width: 900px) {
+    #aigPay .aig-pay-box { padding: 30px 28px 28px; width: min(100%, 560px); }
+}
+@media (max-width: 380px) {
+    #aigPay .gift-payflow-steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- fixes after the first look on a phone ---------- */
+/* add-on rows: give the words the full width; price sits under the switch */
+#aigPay .gift-reveal__head { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ico copy sw" "ico copy price"; column-gap: 12px; row-gap: 6px; align-items: center; }
+#aigPay .gift-reveal__ico { grid-area: ico; align-self: start; }
+#aigPay .gift-reveal__copy { grid-area: copy; }
+#aigPay .gift-reveal__switch { grid-area: sw; align-self: end; }
+#aigPay .gift-reveal__price { grid-area: price; align-self: start; justify-self: center; font-size: .85rem; }
+#aigPay .gsc__head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag price" "copy sw"; row-gap: 8px; }
+#aigPay .gsc__tag { grid-area: tag; grid-column: auto; }
+#aigPay .gsc__copy { grid-area: copy; min-width: 0; }
+#aigPay .gsc__price { grid-area: price; justify-self: end; }
+#aigPay .gsc__head .gift-reveal__switch { grid-area: sw; }
+/* song title: wrap instead of "…" */
+#aigPay .gift-song-made__copy strong { white-space: normal; overflow: visible; line-height: 1.3; }
+/* coupon: no ticket notches, input and Apply side by side */
+#aigPay .gift-coupon-card::before, #aigPay .gift-coupon-card::after { display: none; }
+#aigPay .gift-coupon-row { flex-direction: row; }
+#aigPay .gift-coupon-row input::placeholder { color: #9AA19C; letter-spacing: .1em; }
+
+/* name link body: gift-slug.js injects cream-on-dark styles; make them dark-on-white here */
+#aigPay .gsc__body { border-top-color: #DCE2DD; }
+#aigPay .gsc__name { display: flex; align-items: center; height: 52px; overflow: hidden; background: #F6F8F6; border: 1px solid #E2E6E3; border-radius: 14px; }
+#aigPay .gsc__name:focus-within { background: #fff; border-color: #6ED987; box-shadow: 0 0 0 4px rgba(110, 217, 135, .2); }
+#aigPay .gsc__name input { height: 100%; padding: 0 1px 0 14px; text-align: right; font-size: 16px; font-weight: 700; color: #111512; }
+#aigPay .gsc__name span { padding: 0 14px 0 0; font-size: 16px; font-weight: 600; color: #6B726D; }
+#aigPay .gsc__state { color: #6B726D; }
+#aigPay .gsc__state.is-ok { color: #12962B; }
+#aigPay .gsc__state.is-bad { color: #C0392B; }
+#aigPay .gsc__sugs button { padding: 6px 12px; font-size: .8rem; font-weight: 600; }
+#aigPay .gsc__sugs button:hover { border-color: #6ED987; background: #F4FCF6; }
+#aigPay .gsc__lock label > span { color: #4A514C; font-size: .72rem; }
+#aigPay .gsc__lock label > span svg { color: #12962B; }
+#aigPay .gsc__lock i { color: #868C88; }
+#aigPay .gsc__lock input { height: 50px; padding: 0 14px; background: #F6F8F6; border: 1px solid #E2E6E3; border-radius: 14px; color: #111512; }
+#aigPay .gsc__lock input:focus { background: #fff; border-color: #6ED987; box-shadow: 0 0 0 4px rgba(110, 217, 135, .2); }
+#aigPay .gsc__note { color: #6B726D; }
+/* every placeholder in the sheet: readable grey, never cream */
+#aigPay input::placeholder { color: #9AA19C !important; opacity: 1; }
+#aigPay .gsc__name input, #aigPay .gsc__name input:focus { border: 0; outline: 0; box-shadow: none; background: transparent; border-radius: 0; }

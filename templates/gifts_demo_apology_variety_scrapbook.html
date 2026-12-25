@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.__GIFT_CFG__={"variety":"scrapbook","to":"Sara","from":"Kabir","w":"friend","theme":"blush","ascrap_payload":[],"sig":"","peaks":"","voice":"","song":"","photos":[],"gift_product":"apology","advanced":true,"song_custom":"","song_custom_name":"","song_uploaded":false,"audio":"","song_url":"","song_title":""};window.__GIFT_SOUNDS__="\/assets\/gifts\/sounds\/";window.__GIFT_DEMO__=true;window.__GIFT_PREVIEW__=true;window.__GIFT_TOKEN__=null;window.notifyGiftReply=function(kind,text){var t=window.__GIFT_TOKEN__;if(!t||window.__GIFT_DEMO__||window.__GIFT_PREVIEW__||window.__GIFT_REPLY_SENT__)return;window.__GIFT_REPLY_SENT__=true;try{var b=new URLSearchParams();b.set("kind",String(kind||"choice"));b.set("text",String(text||"").slice(0,180));fetch(location.origin+"/g/"+encodeURIComponent(t)+"/reply",{method:"POST",headers:{"Accept":"application/json","X-Requested-With":"XMLHttpRequest","Content-Type":"application/x-www-form-urlencoded"},body:b.toString(),keepalive:true}).catch(function(){})}catch(e){}};if(window.__GIFT_PREVIEW__||window.__GIFT_TOKEN__||window.__GIFT_DEMO__)document.documentElement.dataset.built="1";</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Private preview</title>
+<meta name="description" content="Builder preview — not for sharing.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="googlebot-image" content="noindex">
+<meta property="og:title" content="Private preview">
+<meta property="og:description" content="Builder preview — not for sharing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="/gifts/demo/apology">
+<meta property="og:site_name" content="DilSeCraft">
+<meta property="og:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:secure_url" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Builder preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Private preview">
+<meta name="twitter:description" content="Builder preview — not for sharing.">
+<meta name="twitter:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta name="twitter:image:alt" content="Builder preview">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="/local-fonts/dead84a5ac5c5e.css" rel="stylesheet">
+<style>
+:root{
+  --ink:#3d2c4f; --ink2:#6f5c84; --line:#4b3a4a;
+  --grape:#7b3fd1; --paper:#fffdf8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#e6d6f5;overflow:hidden;display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+.app{position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;overflow:hidden;
+  background:linear-gradient(170deg,#fbf2ff 0%,#f2e2fc 40%,#f7dcec 100%)}
+/* doodle wallpaper */
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23d7bff2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M24 30c-4-6-14-3-12 5 1 5 12 12 12 12s11-7 12-12c2-8-8-11-12-5z'/%3E%3Cpath d='M110 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M70 95c6-8 16-8 20 0s-6 14-12 8 2-14 10-10'/%3E%3Cpath d='M118 112c-3-5-11-2-9 4 1 4 9 9 9 9s8-5 9-9c2-6-6-9-9-4z'/%3E%3Cpath d='M30 112v12M24 118h12'/%3E%3C/g%3E%3Cg fill='%23e9d8fa'%3E%3Ccircle cx='72' cy='40' r='3'/%3E%3Ccircle cx='140' cy='70' r='2.5'/%3E%3Ccircle cx='12' cy='80' r='2.5'/%3E%3Ccircle cx='80' cy='140' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:150px 150px}
+.app::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.55),transparent 60%)}
+
+.floaties{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.floaty{position:absolute;bottom:-50px;opacity:0;animation:rise linear forwards}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}85%{opacity:.75}100%{transform:translate(var(--dx),-112dvh) rotate(var(--r));opacity:0}}
+
+.corner{position:absolute;z-index:2;pointer-events:none;width:150px;height:150px}
+.corner svg{width:100%;height:100%;overflow:visible}
+.corner.tr{top:52px;right:-46px;transform:rotate(200deg)}
+.corner.bl{bottom:-38px;left:-40px}
+
+/* top bar */
+.topbar{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:30}
+.chip{height:42px;min-width:42px;padding:0 13px;border-radius:999px;background:#fff;border:none;box-shadow:0 6px 18px rgba(110,60,160,.16);display:flex;align-items:center;justify-content:center;gap:6px;font:800 13px Nunito;color:var(--ink2);cursor:pointer}
+.chip svg{width:21px;height:21px}
+#musicBtn.on{background:linear-gradient(180deg,#8c4fe0,#6a33c4)}
+
+/* pages */
+.page{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(70px + env(safe-area-inset-top)) 20px calc(50px + env(safe-area-inset-bottom));text-align:center;
+  opacity:0;visibility:hidden;transform:translateX(40px) rotate(1.5deg);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1.05),visibility 0s linear .6s}
+.page.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .12s,transform .6s cubic-bezier(.2,.9,.3,1.05) .12s}
+.page.leave{opacity:0;transform:translateX(-40px) rotate(-1.5deg)}
+.page > *{flex-shrink:0}
+.page.scroll{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.page.scroll::-webkit-scrollbar{display:none}
+
+/* scrapbook paper sheet */
+.sheet{position:relative;width:100%;max-width:350px;background:var(--paper);border-radius:8px;padding:30px 20px 22px;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 36px rgba(110,60,160,.16),0 3px 8px rgba(110,60,160,.08);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .55 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(#efe3fa 1.1px,transparent 1.2px);
+  background-size:160px 160px,18px 18px;
+  transform:rotate(var(--tilt,-1.2deg))}
+.sheet.r{--tilt:1.2deg}
+.sheet.flat{--tilt:0deg}
+.sheet::after{content:"";position:absolute;left:10px;right:10px;bottom:-7px;height:14px;border-radius:0 0 8px 8px;background:#f6ecfd;z-index:-1;transform:rotate(-1deg);box-shadow:0 8px 16px rgba(110,60,160,.1)}
+
+/* washi tape */
+.tape{position:absolute;width:92px;height:26px;z-index:4;opacity:.92;
+  background:repeating-linear-gradient(-45deg,#ffc6dc 0 7px,#ffdbe9 7px 14px);
+  clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,16% 8%,84% 4%,88% 0,92% 10%,96% 0,100% 8%,100% 92%,96% 100%,92% 90%,88% 100%,84% 92%,16% 96%,12% 100%,8% 90%,4% 100%,0 92%);
+  box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tape.lilac{background:repeating-linear-gradient(-45deg,#d8c2f7 0 7px,#e8dbfb 7px 14px)}
+.tape.mint{background:radial-gradient(#fff 2.2px,transparent 2.6px) 0 0/11px 11px,#bfe8d6}
+.tape.sun{background:radial-gradient(#fff 2.2px,transparent 2.6px) 0 0/11px 11px,#ffe08f}
+.tape.tl{top:-11px;left:-18px;transform:rotate(-38deg)}
+.tape.tr{top:-11px;right:-18px;transform:rotate(38deg)}
+.tape.tc{top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.tape.br{bottom:-10px;right:-16px;transform:rotate(-38deg)}
+
+/* stuck sticker */
+.stuck{position:relative;display:inline-block;transform:rotate(var(--rot,-3deg));margin:2px auto 0}
+.stuck img{display:block;width:var(--w,220px);height:auto;max-height:var(--mh,230px);object-fit:contain;pointer-events:none;
+  filter:drop-shadow(0 2px 1.5px rgba(70,40,90,.22)) drop-shadow(0 7px 10px rgba(70,40,90,.12))}
+.stuck .tape{top:-12px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(calc(-1 * var(--rot,-3deg) + 4deg))}
+.stuck.stickin{animation:stickIn .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stickIn{0%{transform:rotate(var(--rot,-3deg)) scale(.6);opacity:0}100%{transform:rotate(var(--rot,-3deg)) scale(1);opacity:1}}
+
+.dd{position:absolute;display:block;pointer-events:none;z-index:3}
+.dd svg{width:100%;height:auto;overflow:visible;display:block}
+.flt{transform-box:fill-box;transform-origin:center;animation:flt 2.6s ease-in-out infinite}
+.flt.f2{animation-delay:.9s}.flt.f3{animation-delay:1.6s}
+@keyframes flt{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-8px);opacity:.6}}
+.dd.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.8) rotate(12deg);opacity:.6}}
+
+.kicker{font:800 11px Nunito;letter-spacing:.2em;text-transform:uppercase;color:#a983d0}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:27px;line-height:1.15;margin-top:14px;color:var(--ink);letter-spacing:-.01em}
+h1 .big{display:block;font-size:50px;margin-top:2px;background:linear-gradient(180deg,#9256e6,#5b2bab);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .hl{background:linear-gradient(transparent 62%,#ffd6e7 62%);padding:0 3px}
+.hand{font-family:Caveat,cursive;font-size:24px;line-height:1.25;color:var(--ink2);min-height:2.5em;margin:8px auto 0;max-width:310px}
+.typing::after{content:"|";margin-left:2px;color:#a07cc8;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.btn{margin-top:22px;border:none;border-radius:999px;padding:15px 32px;font:800 16px Nunito;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#9256e6,#6a33c4);box-shadow:0 12px 26px rgba(106,51,196,.33),inset 0 2px 0 rgba(255,255,255,.28);
+  opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none;position:relative;z-index:6}
+.btn.show{opacity:1;transform:none;pointer-events:auto}
+.btn:active{transform:scale(.95)}
+.btn.soft{background:#fff;color:var(--grape);box-shadow:0 10px 22px rgba(110,60,160,.16)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 12px 26px rgba(106,51,196,.33),0 0 0 0 rgba(146,86,230,.35)}50%{box-shadow:0 12px 26px rgba(106,51,196,.33),0 0 0 14px rgba(146,86,230,0)}}
+
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:6}
+.nav .btn{margin-top:0}
+.btn.prev{width:52px;height:52px;padding:0;border-radius:50%;background:#fff;color:var(--grape);display:grid;place-items:center;
+  box-shadow:0 10px 22px rgba(110,60,160,.16);opacity:1;transform:none;pointer-events:auto;flex:none}
+.btn.prev:active{transform:scale(.92)}
+.btn[data-next]{overflow:hidden}
+.autobar{position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,.75);border-radius:0 4px 4px 0;pointer-events:none}
+#autoBtn.on{background:linear-gradient(180deg,#8c4fe0,#6a33c4);color:#fff}
+#autoBtn svg{width:18px;height:18px}
+.dots{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:30;transition:opacity .4s}
+.dots i{width:7px;height:7px;border-radius:9px;background:#d6bdf0;transition:.35s}
+.dots i.on{width:22px;background:var(--grape)}
+.dots.hide{opacity:0}
+
+/* ---------- envelope ---------- */
+.env-stage{position:relative;width:310px;height:330px;display:flex;align-items:flex-end;justify-content:center}
+.envelope{position:relative;width:300px;height:196px;perspective:1000px;cursor:pointer;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .6s}
+.envelope.gone{transform:translateY(80px) scale(.85);opacity:0;pointer-events:none}
+.env-back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(180deg,#d9c1f8,#cfb2f4);box-shadow:0 24px 40px rgba(110,60,160,.28),0 4px 10px rgba(110,60,160,.12)}
+.env-paper{position:absolute;left:16px;right:16px;top:12px;height:176px;z-index:2;border-radius:8px;background:var(--paper);
+  background-image:repeating-linear-gradient(transparent 0 25px,#eee0fa 25px 26px);background-position:0 44px;
+  box-shadow:0 2px 6px rgba(70,40,90,.12);padding:14px 18px;text-align:left;transition:transform 1s cubic-bezier(.3,1.15,.5,1)}
+.env-paper b{font:700 24px Caveat;color:var(--ink)}
+.env-paper p{font:500 19px/26px Caveat;color:#8a77a0;margin-top:4px}
+.envelope.out .env-paper{transform:translateY(-128px)}
+.env-front{position:absolute;inset:0;z-index:3;pointer-events:none}
+.env-front svg{position:absolute;inset:0;width:100%;height:100%}
+.env-flap{position:absolute;left:0;right:0;top:0;height:122px;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.5,0,.25,1)}
+.env-flap .fo,.env-flap .fi{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap svg{width:100%;height:100%;display:block;overflow:visible}
+.env-flap .fi{transform:rotateX(180deg)}
+.envelope.open .env-flap{transform:rotateX(178deg)}
+.envelope.under .env-flap{z-index:1}
+.seal{position:absolute;left:50%;top:84px;width:60px;height:60px;margin-left:-30px;z-index:6;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .35s;animation:sealBeat 1.6s ease-in-out infinite}
+.seal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 5px rgba(150,30,80,.35))}
+@keyframes sealBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.envelope.open .seal{animation:none;transform:scale(1.5) rotate(25deg);opacity:0}
+.env-addr{position:absolute;left:0;right:0;bottom:14px;z-index:5;text-align:center;font:700 23px Caveat;color:#5a4372;pointer-events:none;transition:opacity .3s}
+.envelope.out .env-from{opacity:0}
+.env-addr small{font:700 17px Caveat;color:#a585c9;margin-right:4px}
+.env-from{position:absolute;left:16px;top:130px;z-index:5;font:700 15px Caveat;color:#8d71ad;pointer-events:none}
+.env-stamp{position:absolute;right:14px;bottom:14px;z-index:5;width:50px;height:58px;pointer-events:none;transform:rotate(5deg)}
+.env-stamp svg{width:100%;height:100%;overflow:visible}
+.env-sprig{position:absolute;left:-22px;top:28px;width:70px;z-index:6;pointer-events:none;transform:rotate(-22deg)}
+.env-sprig svg{width:100%;height:auto;overflow:visible}
+.env-hearts{position:absolute;inset:-30px -10px auto;height:60px;z-index:0;pointer-events:none}
+.tapme{font:800 13px Nunito;color:#9a77c4;margin-top:16px;display:flex;align-items:center;gap:6px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* ---------- letter ---------- */
+.letter{position:relative;width:100%;max-width:350px;background:var(--paper);border-radius:6px;padding:30px 20px 22px 42px;text-align:left;
+  box-shadow:0 20px 40px rgba(110,60,160,.18),0 3px 8px rgba(110,60,160,.08);display:none;transform:rotate(-1deg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .55 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.letter.show{display:block;animation:letterIn .8s cubic-bezier(.2,1,.3,1.1) both}
+@keyframes letterIn{from{transform:translateY(90px) scale(.8) rotate(2deg);opacity:0}to{transform:rotate(-1deg);opacity:1}}
+.letter::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#ffc2d6}
+.letter .holes{position:absolute;left:10px;top:40px;bottom:40px;width:10px;background:radial-gradient(circle at 5px 5px,#ecdcf8 4px,transparent 4.5px) 0 0/10px 46px repeat-y}
+.letter .scallop{position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 9px 0,var(--paper) 9px,transparent 9.5px) 0 0/18px 10px repeat-x}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-right:46px}
+.lhead h3{font:700 30px/1 Caveat;color:var(--ink)}
+.ldate{font:700 11px Nunito;letter-spacing:.12em;text-transform:uppercase;color:#b49acc;margin-top:4px}
+.lstamp{position:absolute;top:16px;right:14px;width:46px;height:54px;transform:rotate(7deg)}
+.lstamp svg{width:100%;height:100%;overflow:visible}
+.status{display:flex;align-items:center;gap:6px;font:700 13px Nunito;color:#a28bb8;margin-top:16px;font-style:italic}
+.status b{display:inline-flex;gap:3px}
+.status b i{width:5px;height:5px;border-radius:5px;background:#b996dd;animation:dotty 1s infinite}
+.status b i:nth-child(2){animation-delay:.15s}.status b i:nth-child(3){animation-delay:.3s}
+@keyframes dotty{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.lbody{max-height:36vh;overflow-y:auto;scrollbar-width:none;margin-top:8px;
+  background-image:repeating-linear-gradient(transparent 0 35px,#eadcf7 35px 36px);background-attachment:local;min-height:144px}
+.lbody::-webkit-scrollbar{display:none}
+.lbody p{font-family:Caveat,cursive;font-size:23px;line-height:36px;color:#4a3a5c}
+.lsign{display:flex;justify-content:flex-start;align-items:flex-end;margin-top:4px;opacity:0;transform:translateY(6px);transition:.5s;padding-right:110px}
+.lsign.show{opacity:1;transform:none}
+.lsign div{font:700 17px Caveat;color:#9a82b4;text-align:left;line-height:1.1}
+.lsign div b{display:block;font-size:27px;color:var(--ink)}
+.lstk{position:absolute;right:-14px;bottom:-78px;--rot:7deg;--w:112px;display:none;z-index:5}
+.lstk.show{display:block}
+.lflower{position:absolute;left:-20px;bottom:-20px;width:64px;z-index:5;transform:rotate(-18deg)}
+.lflower svg{width:100%;height:auto;overflow:visible}
+
+/* ---------- coupons ---------- */
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
+.pc{perspective:900px;height:112px;cursor:pointer}
+.pc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.35,.5,1);transform-style:preserve-3d}
+.pc.flip .in{transform:rotateY(180deg)}
+.pc .fr,.pc .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px;gap:5px;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.pc .fr{background:linear-gradient(160deg,#fff4f9,#f3e8ff)}
+.pc .fr::before,.pc .bk::before{content:"";position:absolute;inset:7px 14px;border:2px dashed rgba(170,130,215,.45);border-radius:9px}
+.pc .fr .em{font-size:26px;line-height:1}
+.pc .fr small{font:900 10px Nunito;letter-spacing:.14em;color:#a07cc8;text-transform:uppercase}
+.pc .fr i{font:700 15px Caveat;color:#8a6fb0;font-style:normal}
+.pc .bk{background:linear-gradient(155deg,#9a5cea,#c58cf5);color:#fff;transform:rotateY(180deg);font:800 14px/1.25 Nunito}
+.pc .bk::before{border-color:rgba(255,255,255,.5)}
+.pc .bk span{font-size:24px}
+.pcount{font:800 12px Nunito;color:#a07cc8;margin-top:12px}
+.hood{position:absolute;right:-26px;top:-40px;--rot:10deg;--w:96px;z-index:5}
+
+/* ---------- forgive ---------- */
+.mend{position:relative;width:190px;height:172px;cursor:pointer;margin:6px auto 0;touch-action:manipulation}
+.mend svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 16px rgba(226,85,143,.25))}
+.half{transform-box:view-box;transform-origin:100px 170px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mend.whole svg{animation:beatBig 1.2s ease-in-out infinite}
+@keyframes beatBig{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(.98)}45%{transform:scale(1.05)}}
+.meter{width:100%;max-width:280px;margin:12px auto 0}
+.meter .lbl{display:flex;justify-content:space-between;font:800 11px Nunito;letter-spacing:.1em;color:#8b6bb0;text-transform:uppercase}
+.meter .bar{height:12px;border-radius:12px;background:#f3eafc;margin-top:6px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(110,60,160,.15)}
+.meter .fill{height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#ff8fb8,#9256e6);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.pop{position:absolute;pointer-events:none;font:900 18px Nunito;color:#e2558f;animation:popUp .9s ease-out forwards;z-index:40}
+@keyframes popUp{from{transform:translate(-50%,0) scale(.6);opacity:1}to{transform:translate(-50%,-70px) scale(1.2);opacity:0}}
+.ask{display:none;flex-direction:column;align-items:center;width:100%}
+.ask.show{display:flex;animation:fadeUp .6s both}
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.ask h2{font-family:Fraunces,serif;font-size:25px;margin-top:6px}
+.choices{position:relative;width:100%;height:132px;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+#yesBtn{opacity:1;transform:none;pointer-events:auto;width:88%;max-width:280px;margin-top:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+#noBtn{opacity:1;pointer-events:auto;margin-top:0;padding:10px 20px;font-size:14px;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1)}
+#noBtn.run{position:absolute}
+.wait{font:700 12px Nunito;color:#9a82b4;margin-top:2px}
+
+/* ---------- final ---------- */
+.final h1{font-size:25px;margin-top:10px}
+.final .sub{font:700 13px Nunito;color:var(--ink2);margin-top:6px}
+.stack{position:relative;width:214px;height:236px;margin:30px auto 0;touch-action:pan-y;cursor:grab}
+.pcard{position:absolute;inset:0;background:#fff;border-radius:6px;padding:10px 10px 40px;box-shadow:0 14px 28px rgba(110,60,160,.2);transition:transform .5s cubic-bezier(.3,1.2,.5,1),opacity .4s}
+.pcard .ph{width:100%;height:100%;border-radius:3px;overflow:hidden;display:grid;place-items:center;position:relative;background:linear-gradient(150deg,#ffe3ef,#efe0ff)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pcard .ph img.st{object-fit:contain;padding:10px}
+.pcard .cap{position:absolute;left:0;right:0;bottom:8px;font:700 21px Caveat;color:var(--ink)}
+.pcard .tape{top:-12px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(-4deg)}
+.pcard.fly{transform:translateX(150%) rotate(24deg)!important;opacity:0}
+.sdots{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:14px;font:700 12px Nunito;color:#9a82b4}
+.sdots i{width:6px;height:6px;border-radius:6px;background:#d6bdf0}
+.sdots i.on{background:var(--grape)}
+.note{position:relative;width:100%;max-width:330px;margin-top:22px;padding:20px 18px 16px;background:#fff7d6;border-radius:4px;transform:rotate(1.4deg);
+  box-shadow:0 12px 24px rgba(160,120,60,.14);font:700 22px/1.3 Caveat;color:#5a4670;
+  background-image:repeating-linear-gradient(transparent 0 27px,rgba(230,200,120,.35) 27px 28px)}
+.madeby{font:700 13px Nunito;color:#8d73aa;margin-top:18px}
+.replay{background:none;border:none;font:800 13px Nunito;color:var(--grape);margin-top:8px;cursor:pointer;padding:8px 14px}
+.confetti{position:absolute;top:-30px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110dvh) rotate(var(--r))}}
+
+@media (max-height:720px){
+  .stuck img{--w:180px;max-height:180px}
+  .sheet{padding:26px 18px 18px}
+  h1{font-size:24px}
+  h1 .big{font-size:42px}
+  .hand{font-size:22px}
+  .btn{margin-top:16px}
+  .env-stage{height:290px}
+  .lbody{max-height:30vh;min-height:108px}
+  .mend{width:160px;height:146px}
+  .pc{height:100px}
+  .lstk{--w:92px;bottom:-66px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="floaties" id="floaties"></div>
+  <div class="corner tr" id="cornerTR"></div>
+  <div class="corner bl" id="cornerBL"></div>
+
+  <div class="topbar">
+    <div class="chip" id="countChip">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3" fill="#ffd6e7" stroke="#e2558f" stroke-width="1.8"/><path d="M3.8 7.5 12 13l8.2-5.5" stroke="#e2558f" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span id="countTxt">for you</span>
+    </div>
+    <div style="display:flex;gap:8px"><button class="chip" id="autoBtn" aria-label="Auto play"><svg viewBox="0 0 24 24" fill="none" id="autoIco"></svg><span id="autoTxt">Auto</span></button><button class="chip" id="musicBtn" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" id="musicIco"></svg></button></div>
+  </div>
+
+  <!-- 0 · INTRO -->
+  <section class="page active" data-i="0">
+    <div class="sheet">
+      <span class="tape tl"></span><span class="tape tr lilac"></span>
+      <i class="dd tw" data-d="sparkle" data-c="#ffb3cf" style="left:18px;top:58px;width:22px"></i>
+      <i class="dd" data-d="heart" data-c="#c9a8f4" style="right:20px;top:62px;width:26px"></i>
+      <i class="dd tw" data-d="sparkle" data-c="#b98cf0" style="right:28px;bottom:120px;width:16px"></i>
+      <div class="kicker" data-asc="kick0">a little message for</div>
+      <h1 style="margin-top:0"><span class="big" data-name="to"></span></h1>
+      <div class="stuck" style="--rot:-4deg;--w:190px;margin-top:14px"><span class="tape sun"></span><img data-stk="intro" alt=""></div>
+      <div class="hand" data-asct="hand0" data-text="from someone who's really, really sorry 🥺"></div>
+    </div>
+    <button class="btn pulse" data-next data-asc="btn0">Open it 💌</button>
+  </section>
+
+  <!-- 1 -->
+  <section class="page" data-i="1">
+    <div class="sheet r">
+      <span class="tape tr"></span>
+      <i class="dd" data-d="swirl" data-c="#c9a8f4" style="left:14px;top:20px;width:40px"></i>
+      <i class="dd tw" data-d="sparkle" data-c="#ffb3cf" style="right:22px;top:120px;width:20px"></i>
+      <i class="dd" data-d="dots" data-c="#ffc2d6" style="left:20px;bottom:90px;width:30px"></i>
+      <div class="stuck" style="--rot:3deg"><span class="tape lilac"></span><img data-stk="sign" alt=""></div>
+      <h1 data-asc="h1"><span data-name="to"></span>… I have <span class="hl">something to say</span> 🥺</h1>
+      <div class="hand" data-asct="hand1" data-text="Please, just give me one minute…"></div>
+    </div>
+    <div class="nav" style="margin-top:20px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next data-asc="btn1">Okay, go on →</button></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="page" data-i="2">
+    <div class="sheet">
+      <span class="tape tl mint"></span>
+      <i class="dd" data-d="broken" data-c="#c9a8f4" style="left:16px;top:26px;width:40px"></i>
+      <i class="dd" data-d="rain" data-c="#9fd0f5" style="right:18px;top:24px;width:42px"></i>
+      <i class="dd tw" data-d="sparkle" data-c="#ffb3cf" style="right:24px;bottom:96px;width:16px"></i>
+      <div class="stuck" style="--rot:-3deg"><span class="tape"></span><img data-stk="upset" alt=""></div>
+      <h1 data-asc="h2">I know <span class="hl">I hurt you</span></h1>
+      <div class="hand" data-asct="hand2" data-text="And I hate that I was the reason behind your tears."></div>
+    </div>
+    <div class="nav" style="margin-top:20px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next>Next →</button></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="page" data-i="3">
+    <div class="sheet r">
+      <span class="tape tl sun"></span><span class="tape tr"></span>
+      <i class="dd" data-d="heart" data-c="#ff9cc2" style="left:18px;top:40px;width:24px"></i>
+      <i class="dd" data-d="heart" data-c="#c9a8f4" style="left:40px;top:70px;width:16px"></i>
+      <i class="dd tw" data-d="star" data-c="#ffd166" style="right:18px;top:46px;width:26px"></i>
+      <div class="stuck" style="--rot:2deg"><span class="tape mint"></span><img data-stk="teddy" alt=""></div>
+      <h1 data-asc="h3">You mean <span class="hl">everything</span> to me</h1>
+      <div class="hand" data-asct="hand3" data-text="More than my ego. More than being right."></div>
+    </div>
+    <div class="nav" style="margin-top:20px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next>Next →</button></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="page" data-i="4">
+    <div class="sheet">
+      <span class="tape tr lilac"></span>
+      <i class="dd" data-d="flower" data-c="#ffb3cf" style="left:12px;top:22px;width:40px"></i>
+      <i class="dd tw" data-d="sparkle" data-c="#b98cf0" style="right:22px;top:120px;width:18px"></i>
+      <i class="dd" data-d="arrow" data-c="#c9a8f4" style="left:18px;bottom:100px;width:44px"></i>
+      <div class="stuck" style="--rot:-2deg"><span class="tape sun"></span><img data-stk="roses" alt=""></div>
+      <h1 data-asc="h4">I'm <span class="hl">truly sorry</span></h1>
+      <div class="hand" data-asct="hand4" data-text="No excuses this time. I'm owning it, completely."></div>
+    </div>
+    <div class="nav" style="margin-top:20px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next data-asc="btn4">I wrote you something →</button></div>
+  </section>
+
+  <!-- 5 · LETTER -->
+  <section class="page" data-i="5" id="pgLetter">
+    <div id="envBlock" style="display:flex;flex-direction:column;align-items:center">
+      <div class="hand" style="min-height:0;margin:0 0 6px;font-size:26px" data-asc="env5">I wanted to say this the right way…</div>
+      <div class="env-stage">
+        <div class="envelope" id="env">
+          <div class="env-hearts" id="envHearts"></div>
+          <div class="env-back"></div>
+          <div class="env-paper"><b>My dearest <span data-name="to"></span>,</b><p>I've been wanting to tell you…</p></div>
+          <div class="env-front" id="envFront"></div>
+          <div class="env-flap"><div class="fo" id="flapOut"></div><div class="fi" id="flapIn"></div></div>
+          <div class="seal" id="seal"></div>
+          <div class="env-addr"><small>to my</small><span data-name="to"></span> 💜</div>
+          <div class="env-from">from: <span data-name="from"></span></div>
+          <div class="env-stamp" id="envStamp"></div>
+          <div class="env-sprig" id="envSprig"></div>
+        </div>
+      </div>
+      <div class="tapme" id="envTap">👆 tap the envelope to open</div>
+    </div>
+    <div class="letter" id="letter">
+      <span class="tape tc lilac"></span>
+      <div class="holes"></div>
+      <div class="lstamp" id="lStamp"></div>
+      <div class="lhead"><div><h3>My dearest <span data-name="to"></span>,</h3><div class="ldate" id="ldate"></div></div></div>
+      <div class="status" id="lStatus"><span><span data-name="from"></span> is choosing every word carefully ✍️</span><b><i></i><i></i><i></i></b></div>
+      <div class="lbody" id="lBody"></div>
+      <div class="lsign" id="lSig"><div><span data-asc="lsign">yours, always</span><b>— <span data-name="from"></span> 💜</b></div></div>
+      <div class="lflower" id="lFlower"></div>
+      <div class="stuck lstk" id="lStk"><span class="tape mint"></span><img data-stk="cheek" alt=""></div>
+      <div class="scallop"></div>
+    </div>
+    <div class="nav" style="margin-top:84px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next>Next →</button></div>
+  </section>
+
+  <!-- 6 · COUPONS -->
+  <section class="page" data-i="6">
+    <div class="sheet r" style="padding-bottom:18px">
+      <span class="tape tl"></span>
+      <div class="stuck hood"><img data-stk="hood" alt=""></div>
+      <div class="kicker" style="text-align:left" data-asc="kick6">sorry coupons</div>
+      <h1 style="margin-top:4px;text-align:left;font-size:25px;padding-right:70px" data-asc="h6">Let me make it up to you</h1>
+      <div class="hand" style="min-height:1.3em;text-align:left;margin-left:0" data-asct="hand6" data-text="Tap a ticket, each one is a promise 🤞"></div>
+      <div class="promises" id="promises"></div>
+      <div class="pcount" id="pcount">0 of 4 opened</div>
+    </div>
+    <div class="nav" style="margin-top:20px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" data-next>One last thing →</button></div>
+  </section>
+
+  <!-- 7 · FORGIVE -->
+  <section class="page" data-i="7" id="pgForgive">
+    <div class="sheet">
+      <span class="tape tl lilac"></span><span class="tape tr sun"></span>
+      <i class="dd tw" data-d="sparkle" data-c="#ffb3cf" style="left:20px;top:70px;width:20px"></i>
+      <i class="dd" data-d="dots" data-c="#c9a8f4" style="right:18px;top:80px;width:30px"></i>
+      <div class="kicker" id="mendKick">my heart's a little broken</div>
+      <div class="hand" id="mendHand" style="min-height:0;margin-top:4px">Tap it to help it heal 🩹</div>
+      <div class="mend" id="mend"></div>
+      <div class="meter" id="meter"><div class="lbl"><span>💜 Healing</span><span id="mendPct">0%</span></div><div class="bar"><div class="fill" id="mendFill"></div></div></div>
+      <div class="ask" id="ask">
+        <h2 data-asc="ask7">So… can you forgive me? 🥺</h2>
+        <div class="choices" id="choices">
+          <button class="btn" id="yesBtn" data-asc="yes7">I forgive you 💜</button>
+          <button class="btn soft" id="noBtn">Still angry 😤</button>
+        </div>
+        <div class="wait"><span data-name="from"></span> is right here, waiting… 💜</div>
+      </div>
+    </div>
+    <div class="nav" style="margin-top:18px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </section>
+
+  <!-- 8 · FINAL -->
+  <section class="page scroll final" data-i="8" id="pgFinal">
+    <div class="sheet r" style="margin-top:8px">
+      <span class="tape tl sun"></span><span class="tape tr mint"></span>
+      <i class="dd tw" data-d="sparkle" data-c="#ffd166" style="left:22px;top:40px;width:22px"></i>
+      <i class="dd" data-d="heart" data-c="#ff9cc2" style="right:24px;top:36px;width:26px"></i>
+      <i class="dd tw" data-d="star" data-c="#c9a8f4" style="right:30px;top:150px;width:18px"></i>
+      <div class="stuck" style="--rot:-3deg;--w:170px;--mh:190px"><span class="tape lilac"></span><img data-stk="jump" alt=""></div>
+      <h1 data-asc="h8">You have no idea what this <span class="hl">means</span> 💜</h1>
+      <div class="sub" data-asc="sub8">You just made my whole day 🙏 — <span data-name="from"></span></div>
+    </div>
+    <div class="stack" id="stack"></div>
+    <div class="sdots" id="sdots"></div>
+    <div class="note" id="quote"><span class="tape tc"></span><span id="quoteTxt"></span></div>
+    <div class="madeby" data-asc="made8">💜 Made with love, only for you</div>
+    <div class="nav" style="margin-top:10px"><button class="btn prev" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="replay" id="replay">↺ Watch again</button></div>
+    <div style="height:20px"></div>
+  </section>
+
+  <div class="dots hide" id="dots"></div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG — edit this part only.
+   Names can also come from the link: ?to=Sara&from=Kabir
+   ========================================================= */
+const CONFIG = {
+  to:   "Sara",
+  from: "Kabir",
+  letter: [
+    "I let my ego talk when my heart only wanted peace.",
+    "You didn't deserve those words, and I'm sorry I made you feel small, even for a second.",
+    "Being right means nothing if I'm not right with you.",
+    "I'm choosing us. Today, and every day after this."
+  ],
+  promises: [
+    { icon:"🤗", text:"Unlimited hugs, no time limit" },
+    { icon:"🍕", text:"Your favourite food, my treat" },
+    { icon:"👂", text:"I'll listen first, talk later" },
+    { icon:"🌙", text:"A long walk, just us two" }
+  ],
+  // Add photo links here (e.g. "img/1.jpg"). Leave empty to show the couple stickers instead.
+  photos:   [],
+  captions: ["us 💜", "forever, okay?", "my favourite person", "you & me 🥹"],
+  quote: "Fights happen. Love is choosing each other again, every single time.",
+  musicUrl: "",  // optional mp3 link. Empty = built-in soft music box tune
+  autoPlay: true // pages move on by themselves (she can pause with the Auto button). Link: ?auto=0 to start paused
+};
+const qs = new URLSearchParams(location.search);
+
+/* ================= DilSeCraft host (scripts/build-apology-scrapbook-template.py) =================
+   Words come from __GIFT_CFG__.ascrap_payload; the CONFIG above holds the file's own words
+   (keep in step with DigitalGift::ascrapDefaults()). */
+const CFG0 = window.__GIFT_CFG__ || {};
+const hs = v => typeof v === "string" ? v.trim() : "";
+const DEF = { letter: CONFIG.letter.slice(), icons: CONFIG.promises.map(p => p.icon), promises: CONFIG.promises.map(p => p.text),
+  captions: CONFIG.captions.slice(), quote: CONFIG.quote };
+const TX_DEF = { kick7: "my heart's a little broken", no7: "Still angry 😤" };
+let HT = {};
+function hostPayload(c) { let p = c && c.ascrap_payload; if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+  return p && typeof p === "object" && !Array.isArray(p) ? p : {}; }
+function applyCfg(c) {
+  c = c || {}; const p = hostPayload(c);
+  CONFIG.to = hs(c.to).slice(0, 22) || "you";
+  CONFIG.from = hs(c.from).slice(0, 22) || "me";
+  const L = hs(p.letter);
+  CONFIG.letter = L ? L.split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 12) : DEF.letter.slice();
+  CONFIG.promises = DEF.promises.map((d, i) => ({ icon: DEF.icons[i], text: Array.isArray(p.promises) && hs(p.promises[i]) ? hs(p.promises[i]) : d }));
+  CONFIG.captions = DEF.captions.map((d, i) => Array.isArray(p.captions) && hs(p.captions[i]) ? hs(p.captions[i]) : d);
+  CONFIG.quote = hs(p.quote) || DEF.quote;
+  CONFIG.photos = (Array.isArray(c.photos) ? c.photos : []).map(u => typeof u === "string" ? u : (u && (u.url || u.src)) || "").filter(Boolean).slice(0, 4);
+  const raw = p.texts && typeof p.texts === "object" && !Array.isArray(p.texts) ? p.texts : {};
+  HT = {}; for (const k in raw) { const v = hs(raw[k]); if (v) HT[k] = v.slice(0, 200); }
+}
+applyCfg(CFG0);
+CONFIG.musicUrl = hs(CFG0.song_url);
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fill = s => String(s == null ? "" : s).replace(/\{\{\s*NAME\s*\}\}|\[NAME\]/gi, CONFIG.to).replace(/\{\{\s*SENDER_NAME\s*\}\}|\[SENDER_NAME\]/gi, CONFIG.from)
+  .replace(/\{to\}/g, CONFIG.to).replace(/\{from\}/g, CONFIG.from);
+
+/* DilSeCraft host: the editable lines. A changed line is shown as plain text; blank = the file's own markup. */
+const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const ascText = k => fill(HT[k] || TX_DEF[k] || "");
+function applyNames() { $$("[data-name]").forEach(el => el.textContent = CONFIG[el.dataset.name]); }
+function applyTexts() {
+  $$("[data-asc]").forEach(n => { if (n.dataset.def === undefined) n.dataset.def = n.innerHTML;
+    const v = HT[n.dataset.asc]; if (v) n.textContent = fill(v); else n.innerHTML = n.dataset.def; });
+  $$("[data-asct]").forEach(n => { if (n.dataset.deft === undefined) n.dataset.deft = n.dataset.text;
+    n.dataset.text = HT[n.dataset.asct] || n.dataset.deft; });
+  applyNames();
+}
+applyTexts();
+
+/* ---------- sticker images (embedded) ---------- */
+const STK = {"intro":"/assets/gifts/apology-scrapbook/media/intro.webp","sign":"/assets/gifts/apology-scrapbook/media/sign.webp","upset":"/assets/gifts/apology-scrapbook/media/upset.webp","teddy":"/assets/gifts/apology-scrapbook/media/teddy.webp","roses":"/assets/gifts/apology-scrapbook/media/roses.webp","cheek":"/assets/gifts/apology-scrapbook/media/cheek.webp","hood":"/assets/gifts/apology-scrapbook/media/hood.webp","jump":"/assets/gifts/apology-scrapbook/media/jump.webp","p1":"/assets/gifts/apology-scrapbook/media/p1.webp","p2":"/assets/gifts/apology-scrapbook/media/p2.webp","p3":"/assets/gifts/apology-scrapbook/media/p3.webp","p4":"/assets/gifts/apology-scrapbook/media/p4.webp"};
+$$("img[data-stk]").forEach(img => { img.src = STK[img.dataset.stk]; img.draggable = false; });
+
+/* ---------- drawing helpers ---------- */
+const O = "#4b3a4a";
+const ST = `stroke="${O}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"`;
+const svg = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const heartPath = (cx, cy, s) => {
+  const k = s / 50;
+  return `M${cx} ${cy + 40*k} C${cx-30*k} ${cy+20*k} ${cx-50*k} ${cy+2*k} ${cx-50*k} ${cy-16*k} C${cx-50*k} ${cy-34*k} ${cx-36*k} ${cy-44*k} ${cx-22*k} ${cy-44*k} C${cx-11*k} ${cy-44*k} ${cx-4*k} ${cy-37*k} ${cx} ${cy-28*k} C${cx+4*k} ${cy-37*k} ${cx+11*k} ${cy-44*k} ${cx+22*k} ${cy-44*k} C${cx+36*k} ${cy-44*k} ${cx+50*k} ${cy-34*k} ${cx+50*k} ${cy-16*k} C${cx+50*k} ${cy+2*k} ${cx+30*k} ${cy+20*k} ${cx} ${cy+40*k} Z`;
+};
+const flowerAt = (x, y, r, petal, center = "#ffe08f", rot = 0) => {
+  let s = `<g transform="rotate(${rot} ${x} ${y})">`;
+  for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; s += `<circle cx="${(x + Math.cos(a)*r*0.95).toFixed(1)}" cy="${(y + Math.sin(a)*r*0.95).toFixed(1)}" r="${(r*0.72).toFixed(1)}" fill="${petal}"/>`; }
+  return s + `<circle cx="${x}" cy="${y}" r="${(r*0.55).toFixed(1)}" fill="${center}"/></g>`;
+};
+const leaf = (x, y, rot, c = "#a9dcb8", l = 16) => `<ellipse cx="${x}" cy="${y}" rx="${l}" ry="${l*0.42}" transform="rotate(${rot} ${x} ${y})" fill="${c}"/>`;
+
+/* doodles (hand-drawn style line art) */
+const DOODLE = {
+  heart: c => svg("0 0 40 36", `<path d="M20 33C9 25 3 19 3 12 3 6 8 3 12 3c4 0 7 3 8 6 1-3 4-6 8-6 4 0 9 3 9 9 0 7-6 13-17 21z" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 10c-2 1-3 3-3 5" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`),
+  sparkle: c => svg("0 0 24 24", `<path d="M12 0Q14 10 24 12Q14 14 12 24Q10 14 0 12Q10 10 12 0Z" fill="${c}"/>`),
+  star: c => svg("0 0 40 40", `<path d="M20 3l5 11 12 1.5-9 8.5 2.5 12L20 30l-10.5 6 2.5-12-9-8.5L15 14z" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`),
+  swirl: c => svg("0 0 60 40", `<path d="M4 30c10 2 20-2 24-10s-2-16-8-12 0 14 10 14 18-8 26-16" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`),
+  dots: c => svg("0 0 40 14", `<circle cx="6" cy="7" r="4" fill="${c}"/><circle cx="20" cy="7" r="4" fill="${c}" opacity=".7"/><circle cx="34" cy="7" r="4" fill="${c}" opacity=".45"/>`),
+  arrow: c => svg("0 0 60 40", `<path d="M4 8c8 20 26 26 46 20" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M42 20l9 8-11 4" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
+  broken: c => svg("0 0 40 36", `<path d="M18 33C8 25 3 19 3 12 3 6 8 3 12 3c3 0 5 1 7 4l-3 7 4 5-3 6 3 8z" fill="${c}" opacity=".85"/><path d="M22 33c11-8 16-14 16-21 0-6-5-9-9-9-3 0-5 1-7 3l-2 8 4 5-3 6 2 8z" fill="${c}" opacity=".85" transform="translate(2 1) rotate(6 22 20)"/>`),
+  rain: c => svg("0 0 50 44", `<path d="M10 22c-6 0-8-8-2-10 0-7 9-10 13-5 3-6 13-5 14 2 6-1 9 8 3 11H10z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M16 30l-2 6M26 30l-2 8M36 30l-2 6" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`),
+  flower: c => svg("0 0 50 50", flowerAt(25, 20, 9, c) + `<path d="M25 30v18" stroke="#8fcf9f" stroke-width="3" stroke-linecap="round"/>` + leaf(19, 40, -35, "#a9dcb8", 8))
+};
+$$(".dd[data-d]").forEach(el => el.innerHTML = DOODLE[el.dataset.d](el.dataset.c || "#c9a8f4"));
+
+/* corner flower clusters */
+const cluster = svg("0 0 150 150",
+  leaf(40, 100, -40, "#bfe5c9", 22) + leaf(70, 120, 10, "#a9dcb8", 20) + leaf(95, 92, -70, "#bfe5c9", 18) + leaf(20, 70, -80, "#a9dcb8", 16) +
+  flowerAt(50, 80, 15, "#ffc2d8", "#ffe08f", 10) + flowerAt(86, 108, 12, "#dcc6f7", "#fff3b8", 30) + flowerAt(28, 116, 10, "#ffd9b5", "#ffb3cf", 0) +
+  flowerAt(80, 64, 7, "#fff", "#ffc2d8", 20) + `<circle cx="110" cy="122" r="4" fill="#ffc2d8"/><circle cx="64" cy="138" r="3" fill="#c9a8f4"/><circle cx="16" cy="92" r="3" fill="#ffe08f"/>`);
+$("#cornerTR").innerHTML = cluster; $("#cornerBL").innerHTML = cluster;
+
+/* =========================================================
+   ENVELOPE ART
+   ========================================================= */
+$("#envFront").innerHTML = svg("0 0 300 196", `
+  <defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eaff"/><stop offset="1" stop-color="#e8d8fd"/></linearGradient></defs>
+  <path d="M0 14 Q0 0 14 0 L150 112 L286 0 Q300 0 300 14 V182 Q300 196 286 196 H14 Q0 196 0 182 Z" fill="url(#pk)"/>
+  <path d="M2 8 L150 114 L298 8" fill="none" stroke="#cdb0f3" stroke-width="2"/>
+  <path d="M4 192 L124 100 M296 192 L176 100" fill="none" stroke="#dcc7f8" stroke-width="2"/>
+  <path d="M0 14 Q0 0 14 0 L150 112 L286 0 Q300 0 300 14 V182 Q300 196 286 196 H14 Q0 196 0 182 Z" fill="none" stroke="#c4a3ef" stroke-width="2"/>
+  <g opacity=".5">${[[40,150],[70,170],[250,40+110],[230,176]].map(([x,y])=>`<path d="${heartPath(x,y,5)}" fill="#ffb3cf"/>`).join("")}</g>`);
+$("#flapOut").innerHTML = svg("0 0 300 122", `
+  <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4b7f8"/><stop offset="1" stop-color="#c3a0f2"/></linearGradient></defs>
+  <path d="M0 14 Q0 0 14 0 H286 Q300 0 300 14 L160 116 Q150 123 140 116 Z" fill="url(#fl)" stroke="#b48ee8" stroke-width="2"/>
+  <path d="M30 10 H270" stroke="#fff" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"/>`);
+$("#flapIn").innerHTML = svg("0 0 300 122", `
+  <defs><pattern id="lin" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#ffe1ee"/><path d="${heartPath(11,12,5)}" fill="#ffb8d2"/></pattern></defs>
+  <g transform="translate(0 122) scale(1 -1)"><path d="M0 14 Q0 0 14 0 H286 Q300 0 300 14 L160 116 Q150 123 140 116 Z" fill="url(#lin)" stroke="#f3a9c8" stroke-width="2"/></g>`);
+$("#seal").innerHTML = svg("0 0 64 64", `
+  <path d="M32 3c5 0 7 3 11 4s8 0 10 4 0 8 2 11 6 6 5 10-5 6-6 10 1 8-2 11-8 2-11 4-6 5-10 5-7-3-11-4-8 0-10-4 0-8-2-11-6-6-5-10 5-6 6-10-1-8 2-11 8-2 11-4 6-5 9-5z" fill="#e2558f"/>
+  <circle cx="32" cy="32" r="19" fill="#d14680"/><circle cx="32" cy="32" r="19" fill="none" stroke="#ff9cc2" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="${heartPath(32,35,11)}" fill="#ffd6e7"/><ellipse cx="22" cy="18" rx="6" ry="3" fill="#fff" opacity=".35" transform="rotate(-30 22 18)"/>`);
+const stampSVG = svg("0 0 50 58", `
+  <rect x="1" y="1" width="48" height="56" rx="3" fill="#fff" stroke="#e8d6f8" stroke-width="1"/>
+  <g fill="#f1e5fd">${Array.from({length:7},(_,i)=>`<circle cx="${4+i*7}" cy="1" r="2.4"/><circle cx="${4+i*7}" cy="57" r="2.4"/>`).join("")}${Array.from({length:8},(_,i)=>`<circle cx="1" cy="${4+i*7}" r="2.4"/><circle cx="49" cy="${4+i*7}" r="2.4"/>`).join("")}</g>
+  <rect x="6" y="6" width="38" height="46" rx="2" fill="#ffd6e7"/>
+  <path d="${heartPath(25,30,12)}" fill="#ff7aa5"/><text x="25" y="48" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="6" fill="#c24f80">LOVE</text>
+  <g opacity=".55" fill="none" stroke="#8a6fb0" stroke-width="1.5"><circle cx="8" cy="16" r="13"/><path d="M-20 30c6-4 12 4 18 0s12 4 18 0M-20 36c6-4 12 4 18 0s12 4 18 0"/></g>`);
+$("#envStamp").innerHTML = stampSVG; $("#lStamp").innerHTML = stampSVG;
+const sprig = svg("0 0 70 90", `<path d="M35 88 Q30 60 38 20" fill="none" stroke="#8fcf9f" stroke-width="3" stroke-linecap="round"/>` + leaf(28, 60, -50, "#a9dcb8", 11) + leaf(44, 48, 40, "#bfe5c9", 10) + leaf(30, 38, -40, "#a9dcb8", 9) +
+  flowerAt(38, 16, 9, "#ffc2d8", "#ffe08f", 0) + flowerAt(24, 26, 6, "#dcc6f7", "#fff3b8", 20) + flowerAt(50, 30, 5.5, "#fff", "#ffc2d8", 10));
+$("#envSprig").innerHTML = sprig; $("#lFlower").innerHTML = sprig;
+$("#envHearts").innerHTML = svg("0 0 320 60", [[40,40,9,"#ff9cc2","flt"],[120,20,7,"#c9a8f4","flt f2"],[200,34,10,"#ff7aa5","flt f3"],[280,18,8,"#c9a8f4","flt"]].map(([x,y,s,c,cl])=>`<path class="${cl}" d="${heartPath(x,y,s)}" fill="${c}"/>`).join(""));
+
+/* =========================================================
+   FLOATING BACKGROUND
+   ========================================================= */
+const FLO = ["💜","🤍","💗","✨","🌸","💌","🩷","🫶"];
+function spawnFloaty() {
+  const el = document.createElement("span");
+  el.className = "floaty";
+  el.textContent = FLO[Math.floor(Math.random()*FLO.length)];
+  el.style.cssText = `left:${Math.random()*92}%;font-size:${14 + Math.random()*14}px;animation-duration:${11+Math.random()*7}s;--r:${(Math.random()*80-40).toFixed(0)}deg;--dx:${(Math.random()*60-30).toFixed(0)}px`;
+  $("#floaties").appendChild(el);
+  setTimeout(() => el.remove(), 19000);
+}
+for (let i = 0; i < 5; i++) setTimeout(spawnFloaty, i*600);
+setInterval(spawnFloaty, 1400);
+
+/* =========================================================
+   MUSIC
+   ========================================================= */
+const ICON_ON  = `<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
+const ICON_OFF = `<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" stroke="#7b3fd1" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="#7b3fd1" stroke-width="1.8" stroke-linecap="round"/>`;
+let musicOn = false, actx, master, loopT, audioEl;
+const MEL = [76,79,81,79, 76,74,72,74, 76,79,84,83, 81,79,76,null, 77,76,74,72, 74,76,79,76, 74,72,74,76, 72,null,null,null];
+const BASS = [48,43,48,45,41,48,43,48];
+const BEAT = 0.42;
+function tone(midi, t, dur, vol, type="sine") {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = 440 * Math.pow(2, (midi-69)/12);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function scheduleLoop() {
+  let t = actx.currentTime + 0.08;
+  MEL.forEach((n, i) => {
+    if (n) { tone(n, t, 1.4, 0.09); tone(n+12, t, 0.6, 0.018, "triangle"); }
+    if (i % 4 === 0) tone(BASS[i/4], t, BEAT*4, 0.05, "triangle");
+    t += BEAT;
+  });
+  loopT = setTimeout(scheduleLoop, (t - actx.currentTime - 0.15) * 1000);
+}
+function startMusic() {
+  if (CONFIG.musicUrl) {
+    clearTimeout(loopT); if (actx) actx.suspend();
+    if (!audioEl) { audioEl = new Audio(); audioEl.loop = true; audioEl.preload = "auto"; audioEl.volume = .6; }
+    if (audioEl.dataset.src !== CONFIG.musicUrl) { audioEl.src = CONFIG.musicUrl; audioEl.dataset.src = CONFIG.musicUrl; }
+    audioEl.muted = hostMuted;
+    const pr = audioEl.play(); if (pr && pr.catch) pr.catch(() => { musicOn = false; paintMusic(); });
+  } else {
+    if (audioEl) audioEl.pause();
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      master = actx.createGain(); master.gain.value = hostMuted ? 0 : 0.9;
+      const d = actx.createDelay(), fb = actx.createGain(), wet = actx.createGain();
+      d.delayTime.value = 0.32; fb.gain.value = 0.28; wet.gain.value = 0.35;
+      master.connect(actx.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(actx.destination);
+    }
+    actx.resume(); clearTimeout(loopT); scheduleLoop();
+  }
+  musicOn = true; paintMusic();
+}
+function stopMusic() {
+  if (audioEl) audioEl.pause();
+  clearTimeout(loopT); if (actx) actx.suspend();
+  musicOn = false; paintMusic();
+}
+function paintMusic() { $("#musicIco").innerHTML = musicOn ? ICON_ON : ICON_OFF; $("#musicBtn").classList.toggle("on", musicOn); }
+paintMusic();
+$("#musicBtn").onclick = () => { if (musicOn) { userOff = true; stopMusic(); } else { userOff = false; startMusic(); } };
+
+/* =========================================================
+   PAGE FLOW + TYPEWRITER
+   ========================================================= */
+const pages = $$(".page");
+const TOTAL = pages.length - 1;
+let cur = 0, runId = 0, skip = false;
+$("#dots").innerHTML = Array.from({ length: TOTAL }, () => "<i></i>").join("");
+
+async function typeText(el, text, id, speed = 42) {
+  el.textContent = ""; el.classList.add("typing");
+  const scroller = el.closest(".lbody");
+  for (const ch of Array.from(text)) {
+    if (id !== runId) return false;
+    if (skip) { el.textContent = text; break; }
+    el.textContent += ch;
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    await sleep(/[,.…!?]/.test(ch) ? speed * 6 : speed);
+  }
+  el.classList.remove("typing");
+  if (scroller) scroller.scrollTop = scroller.scrollHeight;
+  return id === runId;
+}
+/* ---------- auto play ---------- */
+let autoOn = CONFIG.autoPlay !== false && qs.get("auto") !== "0";
+let autoT = null;
+const AUTO_ICON_ON  = `<rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fff"/>`;
+const AUTO_ICON_OFF = `<path d="M7 5l12 7-12 7z" fill="#7b3fd1"/>`;
+function paintAuto() { $("#autoIco").innerHTML = autoOn ? AUTO_ICON_ON : AUTO_ICON_OFF; $("#autoBtn").classList.toggle("on", autoOn); }
+function clearAuto() {
+  clearTimeout(autoT); autoT = null;
+  $$(".autobar").forEach(b => b.remove());
+}
+// fill a bar inside the Next button, then move on
+function scheduleAuto(ms) {
+  clearAuto();
+  if (!autoOn || cur === 0 || cur >= 7) return;
+  const id = runId;
+  const btn = pages[cur].querySelector(".btn[data-next]");
+  if (btn) {
+    const bar = document.createElement("span"); bar.className = "autobar"; btn.appendChild(bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${ms}ms linear`; bar.style.width = "100%"; }));
+  }
+  autoT = setTimeout(() => { if (id === runId && autoOn) go(cur + 1); }, ms);
+}
+// what auto does on each page once it is ready
+const AUTO_WAIT = { 1: 3800, 2: 4200, 3: 4200, 4: 4000, 5: 5500, 6: 3500 };
+function autoReady() { if (AUTO_WAIT[cur]) scheduleAuto(AUTO_WAIT[cur]); }
+$("#autoBtn").onclick = e => {
+  e.stopPropagation();
+  autoOn = !autoOn; paintAuto();
+  if (!autoOn) { clearAuto(); return; }
+  if (cur === 5 && envState === 0) { setTimeout(() => { if (cur === 5 && envState === 0 && autoOn) openEnvelope(); }, 800); return; }
+  if (cur === 6) { autoFlip(runId); return; }
+  const btn = pages[cur].querySelector(".btn[data-next].show");
+  if (btn) autoReady();
+};
+paintAuto();
+
+const showBtn = (pg, on = true) => pg.querySelectorAll(".btn[data-next]").forEach(b => b.classList.toggle("show", on));
+
+;window.__dscNav=function(a){return go(a)};function go(n) {
+  if (n === cur || n < 0 || n >= pages.length) return;
+  const prev = pages[cur];
+  prev.classList.remove("active"); prev.classList.add("leave");
+  setTimeout(() => prev.classList.remove("leave"), 650);
+  clearAuto();
+  cur = n; runId++; skip = false;
+  const pg = pages[n];
+  pg.scrollTop = 0;
+  pg.classList.add("active");
+  pg.querySelectorAll(".stuck:not(.lstk)").forEach(s => { s.classList.remove("stickin"); void s.offsetWidth; s.classList.add("stickin"); });
+  $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === n - 1));
+  $("#dots").classList.toggle("hide", n === 0 || n === pages.length - 1);
+  $("#countTxt").textContent = n === 0 ? "for you" : `${n} / ${TOTAL}`;
+  (ENTER[n] || enterDefault)(pg, runId);
+}
+
+async function enterDefault(pg, id) {
+  showBtn(pg, false);
+  const h = pg.querySelector(".hand[data-text]");
+  if (h) { h.textContent = ""; await sleep(700); if (!await typeText(h, fill(h.dataset.text), id)) return; }
+  await sleep(250);
+  if (id === runId) { showBtn(pg, true); autoReady(); }
+}
+
+const ENTER = { 5: enterLetter, 6: enterPromises, 7: enterForgive, 8: enterFinal };
+
+$$("[data-next]").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  if (cur === 0 && !musicOn) startMusic();
+  go(cur + 1);
+}));
+$$("[data-prev]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); go(cur - 1); }));
+$$(".page").forEach(p => p.addEventListener("click", () => { skip = true; }));
+
+/* ---------- 5 · envelope + letter ---------- */
+let envState = 0;   // 0 closed · 1 opening · 2 done
+const d = new Date();
+$("#ldate").textContent = d.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+function enterLetter(pg) {
+  showBtn(pg, false);
+  envState = 0;
+  const env = $("#env");
+  env.className = "envelope";
+  $("#envBlock").style.display = "flex";
+  $("#envTap").style.visibility = "visible";
+  $("#letter").classList.remove("show");
+  $("#lStk").classList.remove("show");
+  $("#lBody").innerHTML = ""; $("#lSig").classList.remove("show");
+  const id = runId;
+  if (autoOn) setTimeout(() => { if (id === runId && envState === 0 && autoOn) openEnvelope(); }, 2600);
+}
+async function openEnvelope(e) {
+  if (e) e.stopPropagation();
+  if (envState !== 0) return;
+  envState = 1;
+  const id = runId, env = $("#env");
+  $("#envTap").style.visibility = "hidden";
+  const r = env.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + 120, 10);
+  env.classList.add("open");                       // seal pops, flap swings up
+  await sleep(520); if (id !== runId) return;
+  env.classList.add("under");                      // flap goes behind the paper
+  await sleep(120); if (id !== runId) return;
+  env.classList.add("out");                        // paper slides out
+  await sleep(1150); if (id !== runId) return;
+  env.classList.add("gone");                       // envelope drops away
+  await sleep(450); if (id !== runId) return;
+  $("#envBlock").style.display = "none";
+  $("#letter").classList.add("show");
+  envState = 2;
+  await sleep(700); if (id !== runId) return;
+  $("#lStk").classList.add("show");
+  $("#lStatus").style.display = "flex";
+  skip = false;
+  await sleep(1900); if (id !== runId) return;
+  $("#lStatus").style.display = "none";
+  for (const para of CONFIG.letter) {
+    const p = document.createElement("p");
+    $("#lBody").appendChild(p);
+    if (!await typeText(p, fill(para), id, 36)) return;
+    await sleep(skip ? 0 : 300);
+  }
+  $("#lSig").classList.add("show");
+  await sleep(400);
+  if (id === runId) { showBtn(pages[5], true); autoReady(); }
+}
+$("#env").addEventListener("click", openEnvelope);
+$("#envTap").addEventListener("click", openEnvelope);
+
+/* ---------- 6 · coupons ---------- */
+function enterPromises(pg, id) {
+  showBtn(pg, false);
+  const box = $("#promises");
+  box.innerHTML = CONFIG.promises.map((p, i) => `
+    <div class="pc" data-i="${i}"><div class="in">
+      <div class="fr"><div class="em">${["🎟️","💝","🎀","🧸"][i % 4]}</div><small>Coupon #${i+1}</small><i>tap to redeem</i></div>
+      <div class="bk"><span>${p.icon}</span><div></div></div>
+    </div></div>`).join("");
+  box.querySelectorAll(".pc").forEach(c => c.querySelector(".bk div").textContent = fill(CONFIG.promises[c.dataset.i].text));
+  let opened = 0;
+  const upd = () => $("#pcount").textContent = opened === CONFIG.promises.length ? "All yours, forever 💜" : `${opened} of ${CONFIG.promises.length} opened`;
+  upd();
+  box.querySelectorAll(".pc").forEach(c => c.addEventListener("click", e => {
+    e.stopPropagation();
+    if (c.classList.contains("flip")) return;
+    flipCard(c, e.clientX, e.clientY);
+  }));
+  flipCard = (c, x, y) => {
+    if (c.classList.contains("flip")) return;
+    c.classList.add("flip"); opened++; upd();
+    burst(x, y, 6);
+    showBtn(pg, true);
+    if (opened === CONFIG.promises.length) autoReady();
+  };
+  const h = pg.querySelector(".hand[data-text]");
+  h.textContent = "";
+  sleep(500).then(() => typeText(h, fill(h.dataset.text), id)).then(ok => { if (ok) autoFlip(id); });
+}
+let flipCard = () => {};
+async function autoFlip(id) {
+  if (!autoOn || cur !== 6) return;
+  await sleep(700);
+  for (const c of $$("#promises .pc")) {
+    if (id !== runId || !autoOn) return;
+    if (c.classList.contains("flip")) continue;
+    const r = c.getBoundingClientRect();
+    flipCard(c, r.left + r.width/2, r.top + r.height/2);
+    await sleep(1300);
+  }
+}
+
+/* ---------- 7 · forgive ---------- */
+const HP = heartPath(100, 100, 92);
+const CRACK = "100,0 92,44 110,74 90,104 108,134 100,190";
+$("#mend").innerHTML = svg("0 0 200 190", `
+  <defs>
+    <clipPath id="cl"><polygon points="-20,-20 100,-20 ${CRACK} 100,210 -20,210"/></clipPath>
+    <clipPath id="cr"><polygon points="220,-20 100,-20 ${CRACK} 100,210 220,210"/></clipPath>
+  </defs>
+  <g class="half" id="hl"><g clip-path="url(#cl)"><path d="${HP}" fill="#ff86b2" ${ST} stroke-width="5"/><ellipse cx="52" cy="52" rx="16" ry="9" fill="#fff" opacity=".6" transform="rotate(-35 52 52)"/><polyline points="${CRACK}" fill="none" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g></g>
+  <g class="half" id="hr"><g clip-path="url(#cr)"><path d="${HP}" fill="#f2679d" ${ST} stroke-width="5"/><polyline points="${CRACK}" fill="none" stroke="${O}" stroke-width="5" stroke-linejoin="round"/></g></g>
+  <g id="bandage" style="opacity:0;transition:opacity .5s .2s"><g transform="rotate(-28 100 92)"><rect x="66" y="80" width="68" height="24" rx="12" fill="#ffe3c2" ${ST} stroke-width="3.5"/><rect x="88" y="80" width="24" height="24" fill="#f5cfa5"/><circle cx="95" cy="88" r="1.8" fill="${O}"/><circle cx="105" cy="96" r="1.8" fill="${O}"/><circle cx="105" cy="88" r="1.8" fill="${O}"/><circle cx="95" cy="96" r="1.8" fill="${O}"/></g></g>
+`);
+const TAPS = 8;
+let mendN = 0, noTries = 0;
+function setMend() {
+  const gap = 20 * (1 - mendN / TAPS);
+  $("#hl").style.transform = `translate(${-gap}px, ${gap*0.25}px) rotate(${-gap*0.6}deg)`;
+  $("#hr").style.transform = `translate(${gap}px, ${gap*0.25}px) rotate(${gap*0.6}deg)`;
+  const pct = Math.round(mendN / TAPS * 100);
+  $("#mendPct").textContent = pct + "%";
+  $("#mendFill").style.width = pct + "%";
+}
+const MEND_LINES = ["Tap it to help it heal 🩹","There you go…","A little more 🥺","It's getting warmer…","Almost there…","Just a bit more 💜","So close…","One more tap…"];
+function enterForgive() {
+  mendN = 0; noTries = 0; setMend();
+  $("#mend").classList.remove("whole");
+  $("#bandage").style.opacity = 0;
+  $("#ask").classList.remove("show");
+  $("#meter").style.display = ""; $("#mend").style.display = "";
+  $("#mendKick").textContent = ascText("kick7");
+  $("#mendHand").textContent = MEND_LINES[0];
+  const no = $("#noBtn"); no.classList.remove("run"); no.style.cssText = ""; no.textContent = ascText("no7");
+  $("#yesBtn").style.transform = "";
+}
+$("#mend").addEventListener("click", async e => {
+  e.stopPropagation();
+  if (mendN >= TAPS) return;
+  mendN++; setMend();
+  const r = $("#app").getBoundingClientRect();
+  const pop = document.createElement("div");
+  pop.className = "pop"; pop.textContent = "+💜";
+  pop.style.left = (e.clientX - r.left) + "px"; pop.style.top = (e.clientY - r.top - 10) + "px";
+  $("#app").appendChild(pop); setTimeout(() => pop.remove(), 900);
+  $("#mendHand").textContent = MEND_LINES[Math.min(mendN, MEND_LINES.length - 1)];
+  if (navigator.vibrate) navigator.vibrate(15);
+  if (mendN === TAPS) {
+    const id = runId;
+    $("#bandage").style.opacity = 1;
+    $("#mend").classList.add("whole");
+    $("#mendKick").textContent = "heart mended";
+    $("#mendHand").textContent = "Thank you for staying 💜";
+    burst(e.clientX, e.clientY, 14);
+    await sleep(1300); if (id !== runId) return;
+    $("#meter").style.display = "none";
+    $("#ask").classList.add("show");
+  }
+});
+const NO_LINES = ["Are you sure? 🥺","Pretty please? 🙏","I'll get you momos 🥟","Ice cream too? 🍦","Okay okay… 🥹"];
+function dodge(e) {
+  e.preventDefault(); e.stopPropagation();
+  const no = $("#noBtn"), box = $("#choices");
+  if (noTries >= NO_LINES.length) { no.style.display = "none"; return; }
+  no.textContent = NO_LINES[noTries]; noTries++;
+  const bw = box.clientWidth, bh = box.clientHeight;
+  if (!no.classList.contains("run")) { no.classList.add("run"); no.style.left = (bw/2 - no.offsetWidth/2) + "px"; no.style.top = "70px"; }
+  requestAnimationFrame(() => {
+    const w = no.offsetWidth, h = no.offsetHeight;
+    no.style.left = Math.max(0, Math.random() * (bw - w)) + "px";
+    no.style.top  = (64 + Math.random() * Math.max(0, bh - h - 64)) + "px";
+  });
+  $("#yesBtn").style.transform = `scale(${1 + noTries * 0.06})`;
+}
+$("#noBtn").addEventListener("pointerdown", dodge);
+$("#noBtn").addEventListener("click", dodge);
+$("#yesBtn").addEventListener("click", e => { e.stopPropagation(); go(8); });
+
+/* ---------- 8 · final ---------- */
+const TAPES = ["", "lilac", "mint", "sun"];
+let order = [];
+function buildStack() {
+  const n = CONFIG.photos.length || 4;
+  order = Array.from({ length: n }, (_, i) => i);
+  $("#stack").innerHTML = order.map(i => {
+    const inner = CONFIG.photos[i]
+      ? `<img src="${escAttr(CONFIG.photos[i])}" alt="">`
+      : `<img class="st" src="${STK[["p1","p2","p3","p4"][i % 4]]}" alt="">`;
+    return `<div class="pcard" data-i="${i}"><span class="tape ${TAPES[i % 4]}"></span><div class="ph">${inner}</div><div class="cap"></div></div>`;
+  }).join("");
+  $$("#stack .pcard").forEach(c => c.querySelector(".cap").textContent = fill(CONFIG.captions[c.dataset.i % CONFIG.captions.length] || ""));
+  layoutStack();
+}
+function layoutStack() {
+  const cards = $$("#stack .pcard");
+  order.forEach((idx, pos) => {
+    const c = cards.find(x => +x.dataset.i === idx);
+    c.style.zIndex = 10 - pos;
+    const rot = [-3, 4, -6, 6, -2][pos % 5];
+    c.style.transform = `translate(${pos*4}px, ${pos*5}px) rotate(${pos === 0 ? -2 : rot}deg) scale(${1 - pos*0.03})`;
+  });
+  $("#sdots").innerHTML = order.map(() => `<i></i>`).join("") + `<span style="margin-left:6px">swipe for more</span>`;
+  $$("#sdots i").forEach((dt, i) => dt.classList.toggle("on", i === order[0]));
+}
+let swiping = false;
+function nextCard() {
+  if (swiping) return; swiping = true;
+  const top = $$("#stack .pcard").find(x => +x.dataset.i === order[0]);
+  top.classList.add("fly");
+  setTimeout(() => { order.push(order.shift()); top.classList.remove("fly"); layoutStack(); swiping = false; }, 380);
+}
+let sx = null;
+$("#stack").addEventListener("pointerdown", e => { sx = e.clientX; });
+$("#stack").addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 30 || Math.abs(dx) < 6) nextCard(); });
+function enterFinal() {
+  buildStack();
+  $("#quoteTxt").textContent = "“" + fill(CONFIG.quote) + "”";
+  setTimeout(confettiRain, 300);
+}
+$("#replay").addEventListener("click", e => { e.stopPropagation(); go(1); });
+
+/* ---------- effects ---------- */
+function burst(x, y, n) {
+  const app = $("#app").getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "pop";
+    s.textContent = ["💜","💗","✨","🤍"][i % 4];
+    s.style.left = (x - app.left + (Math.random()*80 - 40)) + "px";
+    s.style.top = (y - app.top + (Math.random()*30 - 15)) + "px";
+    s.style.animationDuration = (0.7 + Math.random()*0.6) + "s";
+    $("#app").appendChild(s); setTimeout(() => s.remove(), 1400);
+  }
+}
+function confettiRain() {
+  const cols = ["#ff7aa5","#b98cf0","#ffd166","#8ccaf7","#ff9cc2","#9256e6"];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const heart = i % 3 === 0;
+    const sz = heart ? 16 + Math.random()*10 : 8 + Math.random()*6;
+    c.innerHTML = heart
+      ? `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><path d="${heartPath(50,56,46)}" fill="${cols[i%cols.length]}"/></svg>`
+      : `<div style="width:${sz}px;height:${sz*0.5}px;border-radius:2px;background:${cols[i%cols.length]}"></div>`;
+    c.style.left = Math.random()*100 + "%";
+    c.style.setProperty("--dx", (Math.random()*120 - 60) + "px");
+    c.style.setProperty("--r", (Math.random()*720 - 360) + "deg");
+    c.style.animationDuration = (2.6 + Math.random()*2.4) + "s";
+    c.style.animationDelay = (Math.random()*1.2) + "s";
+    $("#app").appendChild(c); setTimeout(() => c.remove(), 6500);
+  }
+}
+
+
+/* ================= DilSeCraft host: soundtrack, their answer, live preview ================= */
+let hostMuted = false, userOff = false, yesSent = false;
+function setHostMute(m) { hostMuted = !!m; if (audioEl) audioEl.muted = hostMuted; if (master) master.gain.value = hostMuted ? 0 : 0.9; }
+function setSong(url) { url = hs(url); if (url === CONFIG.musicUrl) return; CONFIG.musicUrl = url; if (musicOn) startMusic(); }
+/* Browsers only start sound inside a real tap, and iPhone Safari does not count pointerdown,
+   so every tap tries again until the music is playing (unless they paused it). */
+["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(t => document.addEventListener(t, e => {
+  if (e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+  if (userOff) return;
+  if (CONFIG.musicUrl ? (!audioEl || audioEl.paused) : !musicOn) startMusic();
+}, { capture: true, passive: true }));
+$("#yesBtn").addEventListener("click", () => {
+  if (yesSent || window.__ASB_TOUR__) return; yesSent = true;
+  if (typeof notifyGiftReply === "function") notifyGiftReply("choice", $("#yesBtn").textContent.trim().slice(0, 60) || "I forgive you");
+}, true);
+function refreshPage() {
+  const pg = pages[cur];
+  const h = pg.querySelector(".hand[data-text]");
+  if (h && !h.classList.contains("typing") && h.textContent) h.textContent = fill(h.dataset.text);
+  if (cur === 5 && $("#lSig").classList.contains("show")) {
+    $("#lBody").innerHTML = ""; CONFIG.letter.forEach(t => { const p = document.createElement("p"); p.textContent = fill(t); $("#lBody").appendChild(p); });
+  }
+  if (cur === 6) $$("#promises .pc").forEach(c => { const pr = CONFIG.promises[c.dataset.i]; if (pr) c.querySelector(".bk div").textContent = fill(pr.text); });
+  if (cur === 7 && !$("#mend").classList.contains("whole")) $("#mendKick").textContent = ascText("kick7");
+  if (cur === 7 && !$("#noBtn").classList.contains("run")) $("#noBtn").textContent = ascText("no7");
+  if (cur === 8) { buildStack(); $("#quoteTxt").textContent = "“" + fill(CONFIG.quote) + "”"; }
+}
+window.__ASB = {
+  go: n => go(Math.max(0, Math.min(pages.length - 1, +n || 0))),
+  get cur() { return cur; },
+  stopAuto() { autoOn = false; paintAuto(); clearAuto(); },
+  update(c) { c = c || {}; if (Object.prototype.hasOwnProperty.call(c, "song_url")) setSong(c.song_url);
+    applyCfg(c); applyTexts(); refreshPage(); }
+};
+addEventListener("message", ev => { const d = ev.data || {};
+  if (d.type === "vault-live" && d.payload) window.__ASB.update(d.payload);
+  if (d.type === "vault-mute") setHostMute(!!d.muted); });
+try { parent.postMessage({ type: "vault-ready", variety: "scrapbook" }, "*"); } catch (e) {}
+enterDefault(pages[0], runId);
+</script>
+<script>
+/* Video tour — scripts/record-gift-video.mjs walks every page with this. */
+window.__giftVideoTour=async function(ctx){
+  var sleep=(ctx&&ctx.sleep)||function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+  var onStep=(ctx&&ctx.onStep)||function(){};
+  var api=window.__ASB; if(!api) return;
+  window.__ASB_TOUR__=true;   /* the tour's own "I forgive you" is never sent to the buyer as a reply */
+  api.stopAuto();
+  var N=9;
+  onStep(1,N); api.go(0); await sleep(3500);
+  for(var i=1;i<=4;i++){ onStep(i+1,N); api.go(i); await sleep(4800); }
+  onStep(6,N); api.go(5); await sleep(1200); document.getElementById('env').click(); await sleep(14000);
+  onStep(7,N); api.go(6); await sleep(3200);
+  var cards=document.querySelectorAll('#promises .pc'); for(var j=0;j<cards.length;j++){ cards[j].click(); await sleep(1200); }
+  onStep(8,N); api.go(7); await sleep(1500);
+  for(var k=0;k<8;k++){ document.getElementById('mend').click(); await sleep(380); }
+  await sleep(2600);
+  onStep(9,N); document.getElementById('yesBtn').click(); await sleep(6000);
+};
+</script>
+<div id="dscPreviewMark" aria-hidden="true" style="position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:rgba(255,253,248,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(46,39,41,.16);font:600 11px/1.2 'DM Sans',system-ui,sans-serif;color:#2E2729;white-space:nowrap;opacity:.92"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C98287" d="M12 21C5 16.5 2 12.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4-3 7.9-10 12.4z"/></svg>Sample · DilSeCraft</div><script>window.__DSC_GOTO__={"sel":".page","base":0,"map":[["names|cover|intro",0],["sorry pages",1],["letter|envelope",5],["coupon",6],["heart|forgive|question",7],["last page|photo|note",8]]};</script><script src="/assets/js/gift-goto.js?v=1792833123" defer></script></body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 225">
+  <defs>
+    <linearGradient id="paper" x2=".12" y2="1">
+      <stop stop-color="#fffbdc"/><stop offset=".7" stop-color="#ffde93"/><stop offset="1" stop-color="#f9ab56"/>
+    </linearGradient>
+    <linearGradient id="cover" x2="0" y2="1">
+      <stop stop-color="#fff1be"/><stop offset="1" stop-color="#ffc578"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx=".3" cy=".19" r=".83">
+      <stop stop-color="#ffb799"/><stop offset=".29" stop-color="#ff6b67"/><stop offset=".75" stop-color="#ea3451"/><stop offset="1" stop-color="#b4173b"/>
+    </radialGradient>
+    <path id="heart" d="M0-10C-20-39-60-3 0 31 60-3 20-39 0-10Z"/>
+    <g id="bloom">
+      <path d="M0-7C-15-26 15-26 0-7 17-28 30 0 7-1 31 5 13 28 3 7 6 31-21 25-7 5-28 20-34-9-9-3-34-15-10-31 0-7" fill="#fffefa"/>
+      <circle r="7" fill="#ffa526"/>
+    </g>
+  </defs>
+  <path d="M24 100 107 29q13-10 26 0l83 71v103H24Z" fill="#e79a56"/>
+  <path d="m32 98 80-62q8-7 16 0l80 62Z" fill="#f6b269"/>
+  <g transform="rotate(-13 118 102)">
+    <rect x="48" y="43" width="149" height="135" rx="6" fill="#dd8a4a"/>
+    <rect x="46" y="39" width="149" height="135" rx="6" fill="#fffbef"/>
+    <rect x="53" y="46" width="135" height="120" rx="3" fill="none" stroke="#e9b794" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M69 81h73m-73 13h63m-63 13h87m-87 13h37" stroke="#edb797" stroke-linecap="round" stroke-width="4"/>
+    <use href="#heart" transform="translate(163 71) scale(.48)" fill="#e14158"/>
+  </g>
+  <g transform="translate(192 65) rotate(13)">
+    <path d="M-3 66Q-9 10 2-13M-2 56Q6 25 26 15" fill="none" stroke="#618455" stroke-width="4"/>
+    <path d="M-6 35Q-29 21-28 3-6 11-6 35M7 35Q21 8 43 11 38 32 7 35" fill="#89ae7b"/>
+    <use href="#bloom" transform="translate(3 -6) rotate(20)"/>
+    <use href="#bloom" transform="translate(26 10) scale(.63)"/>
+  </g>
+  <path d="M24 96 120 150 216 96v100q0 11-11 11H35q-11 0-11-11Z" fill="url(#paper)"/>
+  <path d="m26 201 86-62q8-6 16 0l86 62Z" fill="#dc8841"/>
+  <path d="m26 201 86-56q8-6 16 0l86 56q-2 6-10 6H36q-8 0-10-6Z" fill="url(#cover)"/>
+  <path d="M34 114v80m172-80v80M45 198h151" stroke="#ce8341" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+  <use href="#heart" fill="#943249" opacity=".25" transform="translate(120 153)"/>
+  <use href="#heart" fill="url(#ruby)" transform="translate(120 148)"/>
+  <path d="M97 143q3-10 13-9" stroke="#ffd3b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <use href="#heart" fill="url(#ruby)" transform="translate(23 43) rotate(-23) scale(.6)"/>
+  <use href="#heart" fill="url(#ruby)" transform="translate(64 19) rotate(12) scale(.34)"/>
+</svg>

@@ -1,0 +1,364 @@
+/* Love Story Book — one stylesheet for the PDF (html.lb-mode--print, A5 pages)
+   and the reading page / builder sample (lb-mode--web / lb-mode--live).
+   Our own design; nothing here comes from the Love Letter gift. */
+
+@font-face{font-family:"LB Display";src:url(../../fonts/love-book/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"LB Display";src:url(../../fonts/love-book/bodoni-moda-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"LB Serif";src:url(../../fonts/love-book/eb-garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"LB Serif";src:url(../../fonts/love-book/eb-garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"LB Script";src:url(../../fonts/love-book/pinyon-script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Cinzel";src:url(../../fonts/love-book/cinzel-500.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"LB Cinzel";src:url(../../fonts/love-book/cinzel-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"LB Type";src:url(../../fonts/love-book/special-elite.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Mono";src:url(../../fonts/love-book/courier-prime.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Mono";font-style:italic;src:url(../../fonts/love-book/courier-prime-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Vibes";src:url(../../fonts/love-book/great-vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Label";src:url(../../fonts/love-book/jost.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+/* ── themes ── */
+.lb--ivory   {--paper:#FBF6EC;--paper2:#F3EADB;--ink:#2A211E;--soft:#7B6A60;--accent:#8C2F39;--gold:#B8935A;--line:#DCCDB6;--cv:#5E1F28;--cv2:#3E1218;--cvink:#F6E7CF;--cvgold:#D9B779}
+.lb--blush   {--paper:#FCF2EF;--paper2:#F6E1DC;--ink:#3A272C;--soft:#8A6B72;--accent:#B9506A;--gold:#C49A7A;--line:#EBCFCA;--cv:#E9B9B9;--cv2:#D79A9F;--cvink:#4A2630;--cvgold:#8F4E5E}
+.lb--midnight{--paper:#141A2E;--paper2:#1B2340;--ink:#ECE4D3;--soft:#A9A3B8;--accent:#D8B56A;--gold:#D8B56A;--line:#2F3A5E;--cv:#0B1022;--cv2:#050812;--cvink:#F3E7C8;--cvgold:#D8B56A}
+.lb--sage    {--paper:#F4F3EA;--paper2:#E8E8DA;--ink:#24302A;--soft:#6B776C;--accent:#4E6E52;--gold:#A88D52;--line:#D3D6C2;--cv:#33483B;--cv2:#1F2E25;--cvink:#F1EDDC;--cvgold:#E0CD98}
+
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:"LB Serif",Georgia,serif;font-size:12.8pt;line-height:1.64;-webkit-font-smoothing:antialiased;font-kerning:normal;font-variant-ligatures:common-ligatures oldstyle-nums}
+img{display:block;max-width:100%}
+p{margin:0}
+.lb-orn{display:block;width:150px;height:auto;margin:14px auto;color:var(--gold)}
+.lb-orn--heart{width:34px}
+.lb-orn--sprig{width:120px}
+
+/* ── shared type ── */
+.sec-kicker{font-family:"LB Label",sans-serif;font-size:7.2pt;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px}
+.sec-h{font-family:"LB Display",serif;font-weight:500;font-size:24pt;line-height:1.1;text-align:center;margin:0 0 18px}
+.pg-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.prose p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-indent:1.4em;orphans:3;widows:3}
+.prose p:first-child,.prose blockquote+p{text-indent:0}
+.prose--first>p:first-child::first-letter{font-family:"LB Display",serif;float:left;font-size:4.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--accent)}
+.pull{margin:1.1em .4em;padding:.6em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"LB Display",serif;font-style:italic;font-size:14.5pt;line-height:1.35;text-align:center;color:var(--accent);break-inside:avoid}
+.end-mark{text-align:center;color:var(--gold);font-size:16pt;margin-top:.6em}
+.sig{font-family:"LB Script",cursive;font-size:22pt;text-align:right;color:var(--accent);margin-top:.4em}
+
+/* cover */
+.pg-cover{background:radial-gradient(120% 80% at 50% 0%,var(--cv) 0%,var(--cv2) 100%);color:var(--cvink)}
+.cv-frame{position:absolute;inset:9mm;border:1px solid var(--cvgold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm 8mm}
+.cv-frame::before{content:"";position:absolute;inset:2.2mm;border:.5px solid var(--cvgold);opacity:.55;pointer-events:none}
+.cv-kicker{font-family:"LB Label",sans-serif;font-size:7.5pt;letter-spacing:.42em;text-transform:uppercase;color:var(--cvgold)}
+.cv-title{font-family:"LB Display",serif;font-weight:500;font-size:30pt;line-height:1.02;margin:5mm 0 7mm;letter-spacing:.01em;max-width:110mm;text-wrap:balance}
+.cv-window{width:64mm;height:80mm;border-radius:32mm 32mm 3mm 3mm;overflow:hidden;border:1.2mm solid var(--cvgold);box-shadow:0 0 0 .6mm var(--cv2),0 0 0 1mm var(--cvgold);background:var(--cv2)}
+.cv-window img{width:100%;height:100%;object-fit:cover}
+.cv-window--empty{display:flex;align-items:center;justify-content:center;color:var(--cvgold)}
+.cv-window--empty .lb-orn--heart{width:60px}
+.cv-for{font-family:"LB Script",cursive;font-size:26pt;line-height:1;margin-top:7mm;color:var(--cvgold)}
+.cv-by{font-family:"LB Label",sans-serif;font-size:7pt;letter-spacing:.26em;text-transform:uppercase;margin-top:3mm;opacity:.85}
+
+/* half title, dedication */
+.ht-title{font-family:"LB Display",serif;font-weight:500;font-size:26pt;line-height:1.05;margin:4px 0 8px;text-wrap:balance}
+.ht-sub{font-style:italic;color:var(--soft);max-width:95mm}
+.ht-names{font-family:"LB Script",cursive;font-size:24pt;color:var(--accent)}
+.ht-names em{font-family:"LB Display",serif;font-size:14pt;color:var(--gold)}
+.dd-label{font-family:"LB Label",sans-serif;font-size:7pt;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.dd-text{font-family:"LB Display",serif;font-style:italic;font-size:15pt;line-height:1.45;max-width:96mm;color:var(--ink)}
+
+/* contents */
+.toc{list-style:none;margin:4mm 0 0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:10px;padding:.9mm 0;font-size:10.2pt;line-height:1.3;border-bottom:.5px dotted var(--line)}
+.toc-n{font-family:"LB Display",serif;font-style:italic;color:var(--accent);width:18px;text-align:right;flex:none}
+.toc-t{font-size:12pt}
+
+/* the two of us */
+.us-names{display:flex;align-items:center;justify-content:center;gap:10px;margin:10mm 0 2mm;text-align:center}
+.us-name{display:flex;flex-direction:column;align-items:center}
+.us-big{font-family:"LB Script",cursive;font-size:30pt;line-height:1.1;color:var(--accent)}
+.us-name small{font-family:"LB Label",sans-serif;font-size:6.5pt;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.us-amp{font-family:"LB Display",serif;font-style:italic;font-size:22pt;color:var(--gold)}
+.us-facts{margin:6mm 0 0;display:grid;gap:0}
+.us-facts div{display:flex;justify-content:space-between;gap:12px;padding:3mm 0;border-bottom:.5px solid var(--line)}
+.us-facts dt{font-family:"LB Label",sans-serif;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.us-facts dd{margin:0;text-align:right;font-style:italic}
+
+/* chapter opener */
+.op-word{font-family:"LB Label",sans-serif;font-size:7.5pt;letter-spacing:.42em;text-transform:uppercase;color:var(--soft)}
+.op-num{font-family:"LB Display",serif;font-style:italic;font-weight:400;font-size:86pt;line-height:1;color:var(--accent);margin:2mm 0}
+.op-title{font-family:"LB Display",serif;font-weight:500;font-size:22pt;line-height:1.12;margin:0;max-width:100mm;text-wrap:balance}
+.op-epi{font-style:italic;color:var(--soft);max-width:90mm;font-size:12pt}
+
+/* photo page */
+.pg-photo{background:var(--paper2)}
+.ph-fig{position:absolute;inset:12mm 12mm 22mm;margin:0;display:flex;flex-direction:column}
+.ph-img{flex:1;min-height:0;background:#fff;padding:3.2mm 3.2mm 3.2mm;box-shadow:0 1.5mm 5mm rgba(40,20,10,.16);transform:rotate(-.6deg)}
+.pg-photo--b .ph-img{transform:rotate(.7deg)}
+.ph-img img{width:100%;height:100%;object-fit:cover}
+.ph-fig figcaption{text-align:center;padding-top:6mm}
+.ph-cap{display:block;font-family:"LB Script",cursive;font-size:20pt;line-height:1.1;color:var(--accent)}
+.ph-line{display:block;font-style:italic;color:var(--soft);font-size:11pt;margin-top:1.5mm}
+.ph-folio{position:absolute;left:0;right:0;bottom:9mm;text-align:center;font-family:"LB Label",sans-serif;font-size:6.5pt;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+
+/* firsts timeline */
+.tl{list-style:none;margin:4mm 0 0;padding:0 0 0 7mm;position:relative}
+.tl::before{content:"";position:absolute;left:1.6mm;top:2mm;bottom:2mm;width:.5px;background:var(--gold)}
+.tl li{position:relative;padding:0 0 5mm;break-inside:avoid}
+.tl-dot{position:absolute;left:-7mm;top:1.6mm;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--paper);border:1px solid var(--accent)}
+.tl-l{font-family:"LB Label",sans-serif;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.tl-t{font-size:12pt}
+
+/* reasons */
+.rc-num{font-family:"LB Display",serif;font-size:96pt;line-height:1;color:var(--accent)}
+.rc-title{font-family:"LB Display",serif;font-weight:500;font-size:24pt;margin:2mm 0}
+.rc-sub{font-style:italic;color:var(--soft)}
+.rs{list-style:none;margin:0;padding:0}
+.rs li{display:flex;gap:4mm;align-items:baseline;padding:2.4mm 0;border-bottom:.5px solid var(--line);break-inside:avoid}
+.rs-n{font-family:"LB Display",serif;font-style:italic;color:var(--accent);font-size:13pt;width:9mm;flex:none}
+.rs-t{font-size:12pt;line-height:1.45}
+
+/* promises, own words, letter, end */
+.pr{list-style:none;margin:4mm 0 0;padding:0;counter-reset:pr}
+.pr li{position:relative;padding:3mm 0 3mm 10mm;border-bottom:.5px solid var(--line);font-style:italic;break-inside:avoid}
+.pr li::before{content:"";position:absolute;left:1mm;top:4.6mm;width:4mm;height:4mm;border:1px solid var(--accent);transform:rotate(45deg)}
+.pr-sign,.own-sign{font-family:"LB Script",cursive;font-size:24pt;color:var(--accent);text-align:right;margin-top:6mm}
+.own{font-style:italic;font-size:13pt;line-height:1.7;padding:6mm 6mm;border:1px solid var(--line);background:var(--paper2);border-radius:2mm}
+.lt-greet{font-family:"LB Script",cursive;font-size:24pt;color:var(--accent);margin:2mm 0 4mm}
+.lt-sign{font-family:"LB Script",cursive;font-size:22pt;color:var(--accent);text-align:right;margin-top:6mm;line-height:1.25}
+.end-big{font-family:"LB Script",cursive;font-size:36pt;color:var(--accent);line-height:1.1}
+.end-text{font-style:italic;max-width:95mm;margin-top:6mm;color:var(--ink)}
+
+/* back cover */
+.pg-back{background:radial-gradient(120% 80% at 50% 100%,var(--cv) 0%,var(--cv2) 100%);color:var(--cvink)}
+.bk-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30mm 16mm 10mm}
+.bk-in .lb-orn{color:var(--cvgold)}
+.bk-title{font-family:"LB Display",serif;font-size:20pt;margin-top:3mm}
+.bk-names{font-family:"LB Label",sans-serif;font-size:7pt;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-top:2mm}
+.bk-qr{margin-top:12mm;background:#fff;padding:3mm;border-radius:2mm}
+.bk-qr img{width:28mm;height:28mm}
+.bk-qr p{font-family:"LB Label",sans-serif;font-size:5.5pt;letter-spacing:.14em;text-transform:uppercase;color:#333;margin-top:1.5mm}
+.bk-mark{margin-top:auto;padding-top:10mm;font-family:"LB Label",sans-serif;font-size:6pt;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+
+/* ═════════════ PRINT (A5) ═════════════ */
+@page{size:148mm 210mm;margin:19mm 17mm 21mm;
+  @bottom-center{content:counter(page);font-family:"LB Label",sans-serif;font-size:7pt;letter-spacing:.2em;color:#9a8b80}}
+@page bleed{margin:0;@bottom-center{content:none}}
+@page fixed{@bottom-center{content:none}}
+.lb-mode--print body{background:var(--paper)}
+.lb-mode--print .pg{break-before:page}
+.lb-mode--print .pg:first-child{break-before:auto}
+.lb-mode--print .pg--bleed{page:bleed;width:148mm;height:210mm;position:relative;overflow:hidden}
+.lb-mode--print .pg-fixed{height:166mm;position:relative}
+.lb-mode--print .pg-us,.lb-mode--print .pg-toc{height:auto}
+.lb-mode--print .pg-flow{page:auto}
+
+/* ═════════════ WEB / LIVE ═════════════ */
+.lb-mode--web,.lb-mode--live{background:#17110F}
+.lb-mode--web body,.lb-mode--live body{background:radial-gradient(90% 60% at 50% 0%,#2a1c18 0%,#120c0b 70%);min-height:100vh;padding:0 0 60px}
+.lb-mode--midnight body{background:#05070f}
+.lbw-bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:rgba(18,12,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3e6d3;transform:translateY(-110%);transition:transform .35s ease}
+.lbw-bar.is-in{transform:none}
+.lbw-bar__t{flex:1;min-width:0;font-family:"LB Display",serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbw-dl{display:inline-flex;align-items:center;gap:7px;flex:none;background:#E9C987;color:#2a1a10;text-decoration:none;font-family:"LB Label",sans-serif;font-weight:600;font-size:12.5px;padding:9px 14px;border-radius:999px}
+.lbw-dl svg{width:16px;height:16px}
+.lbw-dl[hidden]{display:none}
+.lbw-sample{font-family:"LB Label",sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#E9C987;border:1px solid rgba(233,201,135,.5);padding:5px 10px;border-radius:999px}
+.lbw-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#E9C987;transform-origin:0 50%;transform:scaleX(0)}
+.lb-mode--web .lb-book,.lb-mode--live .lb-book{max-width:560px;margin:0 auto;padding:0 14px}
+.lb-mode--web .pg,.lb-mode--live .pg{position:relative;background:var(--paper);margin:0 0 18px;border-radius:4px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03);padding:44px 30px 40px;overflow:hidden}
+.lb-mode--web .pg::after,.lb-mode--live .pg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:18px;background:linear-gradient(90deg,rgba(0,0,0,.09),transparent);pointer-events:none}
+.lb-mode--web .pg--bleed,.lb-mode--live .pg--bleed{aspect-ratio:148/210;padding:0}
+.lb-mode--web .pg-cover,.lb-mode--live .pg-cover{background:radial-gradient(120% 80% at 50% 0%,var(--cv) 0%,var(--cv2) 100%)}
+.lb-mode--web .pg-back,.lb-mode--live .pg-back{background:radial-gradient(120% 80% at 50% 100%,var(--cv) 0%,var(--cv2) 100%);min-height:0}
+.lb-mode--web .pg-photo,.lb-mode--live .pg-photo{background:var(--paper2)}
+.lb-mode--web .cv-frame,.lb-mode--live .cv-frame{inset:5.5%;padding:7% 6%}
+.lb-mode--web .cv-title,.lb-mode--live .cv-title{font-size:clamp(22px,7.4vw,40px);margin:3.5% 0 5%}
+.lb-mode--web .cv-for,.lb-mode--live .cv-for{font-size:clamp(22px,7vw,36px);margin-top:5%}
+.lb-mode--web .cv-kicker,.lb-mode--web .cv-by,.lb-mode--live .cv-kicker,.lb-mode--live .cv-by{font-size:clamp(8px,2.3vw,11px)}
+.lb-mode--web .ph-fig,.lb-mode--live .ph-fig{inset:6% 7% 11%}
+.lb-mode--web .ph-folio,.lb-mode--live .ph-folio{bottom:4.5%}
+.lb-mode--web .pg-fixed,.lb-mode--live .pg-fixed{min-height:min(78vh,700px);display:flex;flex-direction:column;justify-content:center}
+.lb-mode--web .pg-fixed>.pg-center,.lb-mode--live .pg-fixed>.pg-center{height:auto}
+.lb-mode--web .pg-us,.lb-mode--live .pg-us,.lb-mode--web .pg-toc,.lb-mode--live .pg-toc{min-height:0}
+.lb-mode--web .pg-cover,.lb-mode--live .pg-cover{margin-top:max(22px,env(safe-area-inset-top));animation:lbCover 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lbCover{from{opacity:0;transform:perspective(900px) rotateY(-14deg) scale(.94)}to{opacity:1;transform:none}}
+.lb-mode--web .pg.is-hid,.lb-mode--live .pg.is-hid{opacity:0;transform:translateY(24px)}
+.lb-mode--web .pg.is-seen,.lb-mode--live .pg.is-seen{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.lbw-open{text-align:center;color:#E9C987;margin:-4px 0 22px;font-family:"LB Label",sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.lbw-open svg{width:22px;height:22px;display:block;margin:4px auto 0;animation:lbBob 1.6s ease-in-out infinite}
+@keyframes lbBob{50%{transform:translateY(5px)}}
+.lbw-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);background:#2a1d18;color:#f3e6d3;font-family:"LB Label",sans-serif;font-size:13px;line-height:1.4;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:30;text-align:center}
+@media (max-width:420px){
+  .lb-mode--web .pg,.lb-mode--live .pg{padding:38px 22px 34px}
+  body{font-size:16.5px}
+  .lb-mode--web .pg--bleed,.lb-mode--live .pg--bleed{padding:0}
+  .op-num{font-size:84px}.rc-num{font-size:84px}
+}
+.lb-mode--web body,.lb-mode--live body{font-size:17px}
+.lb-mode--web .cv-window,.lb-mode--live .cv-window{width:52%;height:auto;aspect-ratio:64/80;flex:none;border-width:3px}
+@media (prefers-reduced-motion:reduce){.pg{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}}
+
+/* "being written" page (paid, AI still writing) */
+.lbw-wait{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(90% 60% at 50% 0%,#3a1f22 0%,#120c0b 75%);color:#F3E6D3;font-family:"LB Serif",Georgia,serif;text-align:center;padding:24px}
+.lbw-wait__in{max-width:380px}
+.lbw-quill{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:1px solid rgba(233,201,135,.5);position:relative;animation:lbBob 2s ease-in-out infinite}
+.lbw-quill::after{content:"";position:absolute;inset:16px;background:#E9C987;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2c-6 1-11 6-13 12l-2 6 2 1 2-5c4-1 8-4 10-8-2 1-4 1-6 1 3-1 5-3 7-7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2c-6 1-11 6-13 12l-2 6 2 1 2-5c4-1 8-4 10-8-2 1-4 1-6 1 3-1 5-3 7-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.lbw-wait__k{font-family:"LB Display",serif;font-size:24px;line-height:1.2;margin:0 0 10px}
+.lbw-wait__t{font-style:italic;color:#cdb9a3;line-height:1.5;margin:0 0 20px}
+.lbw-wait__bar{height:2px;background:rgba(233,201,135,.2);overflow:hidden;border-radius:2px}
+.lbw-wait__bar i{display:block;height:100%;width:40%;background:#E9C987;animation:lbSlide 1.8s ease-in-out infinite}
+@keyframes lbSlide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+
+/* ═════════════ FOUR DIFFERENT BOOKS (owner 2026-11-23: "sab alag design ke, ek jaisa nahi")
+   Keys stay ivory / blush / midnight / sage (stored in orders).
+   ivory    = Romantic Classic — framed wine cover, gold arch window, Bodoni numerals (the base styles above).
+   blush    = Dreamy Blush     — watercolour cover, round photo in a leaf wreath, calligraphy everywhere.
+   midnight = Midnight Stars   — full-bleed cover photo like a film poster, Cinzel capitals, outlined gold numerals, edge-to-edge photos.
+   sage     = Vintage Journal  — kraft-paper scrapbook: label-tape titles, taped polaroids, postmark stamp, typewriter type. */
+
+.cv-bleed,.cv-stars,.lb-wreath,.cv-stamp{display:none}
+.cv-photo{position:relative;display:flex;align-items:center;justify-content:center}
+.op-mark{position:relative;display:flex;align-items:center;justify-content:center}
+
+/* ───── Dreamy Blush ───── */
+.lb--blush{--paper:#FDF4F2;--paper2:#F9E4E1;--ink:#4A3036;--soft:#9A7880;--accent:#B5536C;--gold:#D49AA6;--line:#F0D3D2;--cv:#FBE6E3;--cv2:#F3C9CB;--cvink:#6E3445;--cvgold:#B5536C}
+.lb--blush .pg-cover{background:radial-gradient(60% 40% at 18% 14%,#FFD9D2 0,transparent 70%),radial-gradient(55% 45% at 85% 30%,#EBD3F0 0,transparent 70%),radial-gradient(70% 50% at 50% 100%,#F7C6CC 0,transparent 70%),#FCEDEA}
+.lb--blush .cv-frame{border:0;inset:8mm;padding:6mm 6mm}
+.lb--blush .cv-frame::before{display:none}
+.lb--blush .cv-photo{order:-1;width:92mm;height:92mm;margin-bottom:4mm}
+.lb--blush .lb-wreath{display:block;position:absolute;inset:0;width:100%;height:100%;color:#C98A93}
+.lb--blush .cv-window{width:64mm;height:64mm;border-radius:50%;border:2mm solid #fff;box-shadow:0 3mm 8mm rgba(181,83,108,.25)}
+.lb--blush .cv-kicker{font-family:"LB Label",sans-serif;color:#B5536C;letter-spacing:.5em}
+.lb--blush .cv-title{font-family:"LB Vibes",cursive;font-weight:400;font-size:40pt;line-height:1;margin:2mm 0 3mm;color:#7A3447}
+.lb--blush .cv-for{font-family:"LB Label",sans-serif;font-size:9pt;letter-spacing:.42em;text-transform:uppercase;color:#7A3447;margin-top:2mm}
+.lb--blush .cv-by{color:#9A7880}
+.lb--blush .ht-title,.lb--blush .sec-h,.lb--blush .rc-title,.lb--blush .op-title{font-family:"LB Vibes",cursive;font-weight:400;font-size:30pt;line-height:1.05;color:var(--accent)}
+.lb--blush .op-mark{width:62mm;height:62mm;margin:2mm 0 4mm}
+.lb--blush .op-mark .lb-wreath{display:block;position:absolute;inset:0;width:100%;height:100%;color:var(--gold)}
+.lb--blush .op-num{font-family:"LB Vibes",cursive;font-style:normal;font-size:70pt;margin:0}
+.lb--blush .op-word{letter-spacing:.5em;color:var(--accent)}
+.lb--blush .prose--first>p:first-child::first-letter{font-family:"LB Display",serif;font-style:italic;font-size:2.7em;line-height:1;width:1.05em;height:1.05em;margin:.05em .14em 0 0;padding:0;text-align:center;background:var(--paper2);color:var(--accent);border-radius:50%}
+.lb--blush .pull{border:0;background:var(--paper2);border-radius:6mm;padding:5mm 6mm;font-family:"LB Vibes",cursive;font-style:normal;font-size:19pt;line-height:1.2}
+.lb--blush .pg-photo{background:radial-gradient(60% 40% at 80% 10%,#FFE2DB 0,transparent 70%),radial-gradient(60% 40% at 10% 90%,#EED8F2 0,transparent 70%),#FCEDEA}
+.lb--blush .ph-img{border-radius:50% 50% 6mm 6mm;padding:3mm;transform:none!important;overflow:hidden}
+.lb--blush .ph-img img{border-radius:50% 50% 4mm 4mm}
+.lb--blush .ph-cap{font-family:"LB Vibes",cursive;font-size:24pt}
+.lb--blush .rs-n{font-family:"LB Label",sans-serif;font-style:normal;font-size:9pt;width:12mm;color:var(--accent)}
+.lb--blush .rs-n::before{content:"♡ "}
+.lb--blush .rs li{border-bottom-style:dotted}
+.lb--blush .pr li::before{border-radius:50%;transform:none;background:var(--paper2)}
+.lb--blush .lt-greet,.lb--blush .lt-sign,.lb--blush .pr-sign,.lb--blush .own-sign,.lb--blush .end-big,.lb--blush .sig,.lb--blush .ht-names,.lb--blush .us-big{font-family:"LB Vibes",cursive}
+.lb--blush .own{border-radius:6mm;border-color:var(--gold)}
+.lb--blush .toc-n{font-family:"LB Vibes",cursive;font-size:15pt}
+.lb--blush .pg-back{background:radial-gradient(70% 50% at 50% 0,#F7C6CC 0,transparent 70%),#FCEDEA;color:#7A3447}
+.lb--blush .bk-in .lb-orn,.lb--blush .bk-title{color:#B5536C}
+.lb--blush .bk-title{font-family:"LB Vibes",cursive;font-size:30pt}
+
+/* ───── Midnight Stars ───── */
+.lb--midnight .ht-title,.lb--midnight .sec-h,.lb--midnight .rc-title,.lb--midnight .op-title,.lb--midnight .bk-title{font-family:"LB Cinzel",serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:16pt;line-height:1.35}
+.lb--midnight .pg-cover{background:#05070f}
+.lb--midnight .cv-bleed{display:block;position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.lb--midnight .cv-bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.55) 0%,rgba(5,7,15,0) 28%,rgba(5,7,15,.25) 50%,rgba(5,7,15,.92) 78%,#05070f 100%)}
+.lb--midnight .cv-stars,.lb--midnight .pg-opener::before,.lb--midnight .pg-reasons-cover::before,.lb--midnight .pg-end::before{content:"";display:block;position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#f3e7c8 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#f3e7c8 50%,transparent 51%),radial-gradient(1.6px 1.6px at 64% 22%,#d8b56a 50%,transparent 51%),radial-gradient(1px 1px at 30% 8%,#f3e7c8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 88% 34%,#d8b56a 50%,transparent 51%),radial-gradient(1px 1px at 46% 4%,#f3e7c8 50%,transparent 51%),radial-gradient(1px 1px at 8% 40%,#d8b56a 50%,transparent 51%),radial-gradient(1px 1px at 56% 72%,#f3e7c8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 20% 86%,#d8b56a 50%,transparent 51%)}
+.lb--midnight .cv-frame{border:0;inset:0;padding:0 13mm 16mm;justify-content:flex-end;align-items:flex-start;text-align:left}
+.lb--midnight .cv-frame::before{display:none}
+.lb--midnight .cv-photo{display:none}
+.lb--midnight .cv-kicker{font-family:"LB Cinzel",serif;letter-spacing:.5em;font-size:7pt}
+.lb--midnight .cv-title{font-family:"LB Cinzel",serif;font-weight:700;text-transform:uppercase;font-size:27pt;line-height:1.08;letter-spacing:.04em;margin:3mm 0 4mm;padding-top:4mm;border-top:.4mm solid var(--cvgold);max-width:118mm;text-align:left}
+.lb--midnight .cv-for{font-family:"LB Vibes",cursive;font-size:30pt;margin:0}
+.lb--midnight .pg-opener{position:relative}
+.lb--midnight .op-mark{margin:0}
+.lb--midnight .op-num{font-family:"LB Cinzel",serif;font-style:normal;font-weight:500;font-size:120pt;line-height:1;color:transparent;-webkit-text-stroke:.35mm var(--gold);text-shadow:none;margin:0 0 2mm}
+.lb--midnight .op-word{font-family:"LB Cinzel",serif;letter-spacing:.6em;color:var(--gold)}
+.lb--midnight .sec-kicker,.lb--midnight .tl-l{font-family:"LB Cinzel",serif;color:var(--gold)}
+.lb--midnight .prose--first>p:first-child::first-letter{font-family:"LB Cinzel",serif;font-weight:700;color:var(--gold);font-size:3.4em}
+.lb--midnight .pull{font-family:"LB Display",serif;color:var(--gold);border-color:var(--line)}
+.lb--midnight .pull::before,.lb--midnight .pull::after{content:" ✦ ";font-style:normal;font-size:.7em}
+.lb--midnight .pg-photo{background:#05070f}
+.lb--midnight .ph-fig{inset:0}
+.lb--midnight .ph-img{padding:0;background:none;box-shadow:none;transform:none!important;border:0}
+.lb--midnight .ph-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:30mm 12mm 16mm;background:linear-gradient(180deg,transparent,rgba(5,7,15,.92));color:#f3e7c8}
+.lb--midnight .ph-cap{font-family:"LB Vibes",cursive;color:var(--gold);font-size:24pt}
+.lb--midnight .ph-line{color:#d9d1c0}
+.lb--midnight .ph-folio{top:10mm;bottom:auto;color:#f3e7c8;font-family:"LB Cinzel",serif;text-shadow:0 1px 4px #000}
+.lb--midnight .rs-n{font-family:"LB Cinzel",serif;font-style:normal;color:var(--gold);font-size:10pt}
+.lb--midnight .rs-n::before{content:"✦ ";font-size:.8em}
+.lb--midnight .rc-num{font-family:"LB Cinzel",serif;color:transparent;-webkit-text-stroke:.35mm var(--gold)}
+.lb--midnight .pr li::before{content:"✦";border:0;transform:none;color:var(--gold);top:2.6mm;width:auto;height:auto}
+.lb--midnight .lt-greet,.lb--midnight .lt-sign,.lb--midnight .pr-sign,.lb--midnight .own-sign,.lb--midnight .end-big,.lb--midnight .sig,.lb--midnight .us-big,.lb--midnight .ht-names{font-family:"LB Vibes",cursive;color:var(--gold)}
+.lb--midnight .own{background:var(--paper2);border-color:var(--line)}
+.lb--midnight .toc-n{font-family:"LB Cinzel",serif;color:var(--gold)}
+
+/* ───── Vintage Journal ───── */
+.lb--sage{--paper:#F4EDDD;--paper2:#E9DCC1;--ink:#2B241C;--soft:#6D6152;--accent:#3E5A43;--gold:#9C7B4B;--line:#D8C9AB;--cv:#C9A878;--cv2:#B48F5E;--cvink:#2B241C;--cvgold:#2B241C}
+.lb--sage .pg-cover,.lb--sage .pg-back,.lb--sage .pg-photo{background:repeating-linear-gradient(83deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),repeating-linear-gradient(-12deg,rgba(80,50,20,.05) 0 1px,transparent 1px 7px),radial-gradient(120% 90% at 50% 40%,#D2B386 0,#BE9A69 100%);color:#2B241C}
+.lb--sage .cv-frame{border:.35mm dashed rgba(43,36,28,.55);inset:7mm}
+.lb--sage .cv-frame::before{display:none}
+.lb--sage .cv-kicker{font-family:"LB Mono",monospace;color:#2B241C;letter-spacing:.3em}
+.lb--sage .cv-title{order:-1;font-family:"LB Type",monospace;font-weight:400;font-size:19pt;line-height:1.2;background:#1F1A17;color:#F4EDDD;padding:2.4mm 5mm;transform:rotate(-1.8deg);box-shadow:0 1mm 2mm rgba(0,0,0,.3);max-width:112mm;margin:0 0 7mm}
+.lb--sage .cv-kicker{order:-2;margin-bottom:4mm}
+.lb--sage .cv-window{width:70mm;height:84mm;border-radius:0;background:#fff;padding:3.5mm 3.5mm 13mm;border:0;box-shadow:0 2mm 6mm rgba(0,0,0,.35);transform:rotate(2.5deg);overflow:visible;position:relative}
+.lb--sage .cv-window img{height:100%}
+.lb--sage .cv-window::before,.lb--sage .ph-img::before{content:"";position:absolute;top:-3.5mm;left:50%;width:24mm;height:7.5mm;margin-left:-12mm;background:rgba(236,226,190,.82);box-shadow:0 .3mm .8mm rgba(0,0,0,.12);transform:rotate(-4deg);z-index:2}
+.lb--sage .cv-for{font-family:"LB Vibes",cursive;color:#2B241C;font-size:28pt;margin-top:6mm}
+.lb--sage .cv-by{font-family:"LB Mono",monospace;letter-spacing:.12em}
+.lb--sage .cv-stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;right:10mm;top:46%;width:27mm;height:27mm;border-radius:50%;border:.6mm double rgba(120,36,36,.75);color:rgba(120,36,36,.85);transform:rotate(-14deg);font-family:"LB Mono",monospace;text-transform:uppercase;font-size:5.5pt;letter-spacing:.12em;line-height:1.3;text-align:center;padding:2mm}
+.lb--sage .cv-stamp b{font-size:6.5pt;font-weight:700;margin:.6mm 0;letter-spacing:.04em}
+.lb--sage .ht-title,.lb--sage .sec-h,.lb--sage .rc-title,.lb--sage .bk-title{font-family:"LB Type",monospace;font-weight:400;letter-spacing:.02em;font-size:20pt}
+.lb--sage .op-title{display:inline-block;font-family:"LB Type",monospace;font-weight:400;font-size:15pt;background:#1F1A17;color:#F4EDDD;padding:2mm 4.5mm;transform:rotate(-1.2deg);max-width:110mm}
+.lb--sage .op-mark{margin:4mm 0 6mm}
+.lb--sage .op-num{display:inline-block;font-family:"LB Type",monospace;font-style:normal;font-weight:400;font-size:40pt;width:30mm;height:30mm;line-height:30mm;padding:0;border:.8mm double var(--accent);border-radius:50%;transform:rotate(-8deg);color:var(--accent)}
+.lb--sage .op-word,.lb--sage .sec-kicker,.lb--sage .ph-folio,.lb--sage .tl-l,.lb--sage .dd-label,.lb--sage .us-facts dt,.lb--sage .us-name small{font-family:"LB Mono",monospace;letter-spacing:.2em}
+.lb--sage .op-epi,.lb--sage .ph-line{font-family:"LB Mono",monospace;font-style:italic;font-size:9.5pt}
+.lb--sage .prose p{text-align:left;text-indent:0;margin:0 0 .65em;hyphens:none}
+.lb--sage .prose--first>p:first-child::first-letter{font-family:"LB Type",monospace;font-size:2.6em;line-height:1;border:.5mm solid var(--accent);padding:.1em .16em;margin:.06em .16em 0 0;color:var(--accent)}
+.lb--sage .pull{border:0;border-left:1mm solid var(--accent);text-align:left;padding:1mm 0 1mm 5mm;font-family:"LB Mono",monospace;font-style:italic;font-size:11.5pt;color:var(--accent)}
+.lb--sage .ph-img{position:relative;padding:3.5mm 3.5mm 15mm;transform:rotate(1.8deg);overflow:visible}
+.lb--sage .pg-photo--b .ph-img{transform:rotate(-2deg)}
+.lb--sage .ph-fig figcaption{position:relative;margin-top:0;padding-top:7mm;z-index:3}
+.lb--sage .ph-cap{font-family:"LB Vibes",cursive;font-size:20pt;color:#2B241C}
+.lb--sage .ph-line{margin-top:2mm;color:#2B241C;font-size:9pt}
+.lb--sage .rs-n{font-family:"LB Mono",monospace;font-style:normal;font-size:9.5pt;color:var(--accent);width:14mm}
+.lb--sage .rs-n::before{content:"No."}
+.lb--sage .rc-num{font-family:"LB Type",monospace;color:var(--accent)}
+.lb--sage .pr li{font-family:"LB Mono",monospace;font-style:normal;font-size:10.5pt}
+.lb--sage .pr li::before{content:"";border:.4mm solid var(--accent);transform:none;border-radius:0}
+.lb--sage .tl::before{background:none;border-left:.4mm dashed var(--accent)}
+.lb--sage .own{background:#fffdf3;border:.35mm dashed var(--soft);border-radius:0;font-family:"LB Vibes",cursive;font-style:normal;font-size:17pt;line-height:1.45;background-image:repeating-linear-gradient(transparent 0 8.6mm,rgba(62,90,67,.18) 8.6mm 8.8mm)}
+.lb--sage .lt-greet,.lb--sage .lt-sign,.lb--sage .pr-sign,.lb--sage .own-sign,.lb--sage .end-big,.lb--sage .sig,.lb--sage .us-big,.lb--sage .ht-names{font-family:"LB Vibes",cursive;color:#2B241C}
+.lb--sage .toc-n{font-family:"LB Mono",monospace;font-style:normal}
+.lb--sage .lb-orn{color:var(--accent)}
+
+/* web / live: the screen versions of the same looks */
+.lb-mode--web.lb--blush .pg-cover,.lb-mode--live.lb--blush .pg-cover{background:radial-gradient(60% 40% at 18% 14%,#FFD9D2 0,transparent 70%),radial-gradient(55% 45% at 85% 30%,#EBD3F0 0,transparent 70%),radial-gradient(70% 50% at 50% 100%,#F7C6CC 0,transparent 70%),#FCEDEA}
+.lb-mode--web.lb--blush .pg-photo,.lb-mode--live.lb--blush .pg-photo{background:radial-gradient(60% 40% at 80% 10%,#FFE2DB 0,transparent 70%),#FCEDEA}
+.lb-mode--web.lb--midnight .pg-cover,.lb-mode--live.lb--midnight .pg-cover,.lb-mode--web.lb--midnight .pg-photo,.lb-mode--live.lb--midnight .pg-photo{background:#05070f}
+.lb-mode--web.lb--sage .pg-cover,.lb-mode--live.lb--sage .pg-cover,.lb-mode--web.lb--sage .pg-photo,.lb-mode--live.lb--sage .pg-photo,.lb-mode--web.lb--sage .pg-back,.lb-mode--live.lb--sage .pg-back{background:radial-gradient(120% 90% at 50% 40%,#D2B386 0,#BE9A69 100%)}
+.lb-mode--web.lb--blush .cv-photo,.lb-mode--live.lb--blush .cv-photo{width:64%;height:auto;aspect-ratio:1}
+.lb-mode--web.lb--blush .cv-window,.lb-mode--live.lb--blush .cv-window{width:72%;height:auto;aspect-ratio:1;flex:none}
+.lb-mode--web.lb--blush .cv-window img,.lb-mode--live.lb--blush .cv-window img{aspect-ratio:1;height:100%}
+.lb-mode--web.lb--blush .cv-title,.lb-mode--live.lb--blush .cv-title{font-size:clamp(30px,10vw,54px)}
+.lb-mode--web.lb--midnight .cv-frame,.lb-mode--live.lb--midnight .cv-frame{inset:0;padding:0 9% 11%}
+.lb-mode--web.lb--midnight .cv-title,.lb-mode--live.lb--midnight .cv-title{font-size:clamp(22px,7vw,38px)}
+.lb-mode--web.lb--midnight .ph-fig,.lb-mode--live.lb--midnight .ph-fig{inset:0}
+.lb-mode--web.lb--sage .cv-title,.lb-mode--live.lb--sage .cv-title{font-size:clamp(15px,4.6vw,24px)}
+.lb-mode--web.lb--sage .cv-window,.lb-mode--live.lb--sage .cv-window{width:56%;height:auto;aspect-ratio:70/84;border-width:0;flex:none}
+.lb-mode--web.lb--sage .cv-stamp,.lb-mode--live.lb--sage .cv-stamp{width:22%;height:auto;aspect-ratio:1;right:7%;font-size:7px}
+.lb-mode--web.lb--midnight body,.lb-mode--live.lb--midnight body{background:#05070f}
+
+/* QA 2026-11-23: calligraphy flourishes rise above their line box; at the top of a page Chrome
+   painted that overflow at the bottom of the page before (a stray pink dash). Give them room. */
+.lb--blush .sec-h,.lb--blush .lt-greet{padding-top:6mm;line-height:1.35}
+.lb--blush .toc li{font-size:10.2pt}
+.lt-sign{break-before:avoid}
+.pg-letter .prose p:last-child{break-after:avoid}
+.sig,.pr-sign,.own-sign{break-before:avoid}
+.pg-flow>.prose>p:last-child{orphans:2;widows:2}
+.lb--sage .ph-fig{inset:14mm 14mm 26mm}
+.keep{break-inside:avoid}
+.prose .keep p:first-child{text-indent:1.4em}
+.prose .keep .sig,.prose .keep .lt-sign{text-indent:0;text-align:right}
+.lb--sage .prose .keep p:first-child{text-indent:0}
+.lb--blush .pg-toc .toc li{padding:.55mm 0;font-size:9.8pt}
+.lb--blush .pg-toc .sec-h{padding-top:5mm;margin-bottom:8px}
+.lb--blush .pg-toc .sec-h{font-size:24pt;padding-top:4mm}
+/* the chapter's end mark rides on its last line (a separate ❦ got a page to itself in QA) */
+.ch-last::after{content:"\00a0\00a0❦";color:var(--gold);font-size:.95em}
+.lb--midnight .ch-last::after{content:"\00a0\00a0✦"}

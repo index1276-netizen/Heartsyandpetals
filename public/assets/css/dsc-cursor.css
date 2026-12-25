@@ -1,0 +1,43 @@
+/* DilSeCraft cursor (owner 2026-12-17: "cursor ka design and click unique rakho").
+   Computers with a mouse only. Ink arrow with a little rose heart; anything clickable gets a rose arrow (owner 12-17: keep it cursor-shaped)
+   turns into a rose heart that squeezes while pressed; a click lets out a few hearts. */
+@media (hover: hover) and (pointer: fine) {
+  html.dsc-cur, html.dsc-cur body {
+    cursor: url(../images/cursor/arrow.svg?v=1) 4 3, auto;
+  }
+  html.dsc-cur :is(a[href], button, [role="button"], [role="tab"], [role="link"], [role="option"], summary, select,
+    label[for], input[type="submit"], input[type="button"], input[type="reset"], input[type="checkbox"],
+    input[type="radio"], input[type="file"], input[type="range"], [data-dcur]):not(:disabled):not([aria-disabled="true"]) {
+    cursor: url(../images/cursor/link.svg?v=2) 4 3, pointer !important;
+  }
+  html.dsc-cur :is(a[href], button, [role="button"], [role="tab"], [role="link"], [role="option"], summary, select,
+    label[for], input[type="submit"], input[type="button"], input[type="reset"], input[type="checkbox"],
+    input[type="radio"], input[type="file"], input[type="range"], [data-dcur]):not(:disabled):not([aria-disabled="true"]):active {
+    cursor: url(../images/cursor/link-press.svg?v=3) 4 3, pointer !important;
+  }
+  html.dsc-cur :is(input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"],
+    input[type="password"], input[type="number"], input[type="url"], input[type="date"], textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+/* click: a soft ring and six small hearts */
+.dcur-burst { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2147483646; }
+.dcur-ring {
+  position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid #C98287; opacity: 0; animation: dcurRing .5s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.dcur-h {
+  position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s);
+  background: var(--c); opacity: 0;
+  -webkit-mask: url(../images/cursor/mini-heart.svg?v=1) center / contain no-repeat;
+          mask: url(../images/cursor/mini-heart.svg?v=1) center / contain no-repeat;
+  animation: dcurFly .65s cubic-bezier(.15,.75,.35,1) forwards;
+}
+@keyframes dcurRing { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes dcurFly {
+  0%   { transform: rotate(var(--a)) translateY(-4px) rotate(calc(var(--a) * -1)) scale(.35); opacity: 1; }
+  65%  { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(calc(var(--a) * -1 + var(--r))) scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dcur-burst { display: none; } }

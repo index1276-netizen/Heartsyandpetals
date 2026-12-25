@@ -1,0 +1,8 @@
+/* Self-hosted marketing fonts — font-display: swap */
+@font-face{font-family:Gabarito;font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/gabarito-latin-500.woff2') format('woff2')}
+@font-face{font-family:Gabarito;font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/gabarito-latin-700.woff2') format('woff2')}
+@font-face{font-family:Gabarito;font-style:normal;font-weight:900;font-display:swap;src:url('../fonts/gabarito-latin-900.woff2') format('woff2')}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/hanken-grotesk-latin-400.woff2') format('woff2')}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/hanken-grotesk-latin-500.woff2') format('woff2')}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/hanken-grotesk-latin-600.woff2') format('woff2')}
+@font-face{font-family:Kalam;font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/kalam-latin-400.woff2') format('woff2')}

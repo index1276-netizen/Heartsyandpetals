@@ -1,0 +1,251 @@
+/* Video storefront only. Keep the editor and the site's shared navigation independent. */
+@font-face {
+    font-family:StoryItalic;
+    src:url('../gifts/our-little-world/assets/fonts/Fraunces-italic-300-700.woff2') format('woff2');
+    font-style:italic; font-weight:300 700; font-display:swap;
+}
+.gift-main:has(#vsApp) { overflow:clip; padding-bottom:0; background:var(--gift-cream) }
+#vsApp {
+    --vs-ink:#302329; --vs-muted:#705e62; --vs-berry:#ae2949; --vs-border:#eaded6;
+    --vs-head:Gabarito,"DM Sans",sans-serif; --vs-ease:cubic-bezier(.2,.8,.25,1);
+    color:var(--vs-ink); font:400 16px/1.55 "DM Sans","Hanken Grotesk",sans-serif;
+}
+#vsApp [hidden],#vsApp[data-state="pick"] .vs-list,#vsApp[data-state="list"] .vs-pick { display:none }
+#vsApp :is(h1,h2,h3,p,ol) { margin:0; color:inherit }
+#vsApp :is(h1,h2,h3) { font-family:var(--vs-head); letter-spacing:-.04em; line-height:1.08; font-weight:700; text-wrap:balance }
+#vsApp h2 { font-size:clamp(28px,3vw,42px) }
+#vsApp h3 { font-size:21px; letter-spacing:-.025em }
+#vsApp a { text-decoration:none; color:inherit }
+#vsApp button { font:inherit; color:inherit; border:none; background:none; padding:0; cursor:pointer }
+#vsApp :is(button,a) { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+#vsApp :is(a,button):focus-visible,.vs-tools label:focus-within { outline:3px solid var(--vs-berry); outline-offset:3px }
+#vsApp .bi { line-height:1; display:inline-flex; flex:none }
+#vsApp .gift-price-now { color:var(--vs-ink); font-weight:700 }
+#vsApp .gift-price-was { color:var(--vs-muted); font-size:.86em; font-weight:400 }
+#vsApp em { font:500 1.04em/1 StoryItalic,Georgia,serif; font-style:italic; color:var(--vs-berry); letter-spacing:-.055em }
+.vs-wrap { width:min(1180px,91%); margin-inline:auto }
+
+/* Featured reels */
+.vs-hero {
+    overflow:hidden; isolation:isolate; position:relative;
+    background:radial-gradient(ellipse 38% 85% at 75% 48%,#ffd2a88f,transparent),
+        radial-gradient(ellipse 44% 90% at 100% 28%,#ffd5db,transparent),
+        linear-gradient(105deg,#fffaf0,#fff3ea 55%,#fff3ee);
+    border-bottom:1px solid var(--vs-border);
+}
+.vs-hero::after {
+    content:""; position:absolute; inset:0; z-index:-1; opacity:.32;
+    background-image:radial-gradient(#b775644a 1px,transparent 1.2px);
+    background-size:16px 16px; mask-image:linear-gradient(90deg,transparent 22%,black);
+}
+.vs-intro { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center; padding:46px 0 38px }
+.vs-copy { min-width:0; padding-left:4%; animation:vs-rise .65s var(--vs-ease) }
+#vsApp .vs-kicker { display:flex; align-items:center; gap:9px; color:var(--vs-berry); font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:13px }
+.vs-kicker i { font-size:20px; rotate:-10deg }
+#vsApp #vsH1 { margin:20px 0 22px; font-size:clamp(60px,6.5vw,92px); line-height:1; letter-spacing:-.045em }
+#vsApp #vsH1 em { display:inline-block; position:relative; letter-spacing:-.05em }
+#vsH1 em::after {
+    content:""; position:absolute; left:-3%; right:-3%; bottom:-.11em; height:.18em; z-index:-1;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M4 15 Q155 -3 396 9 Q204 8 124 17' stroke='%23efb752' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/100% 100%;
+    animation:vs-line .85s .3s var(--vs-ease) backwards;
+}
+#vsApp .vs-lead { max-width:465px; color:var(--vs-muted); font-size:clamp(16px,1.34vw,18px); text-wrap:pretty }
+.vs-actions { display:flex; flex-wrap:wrap; align-items:center; gap:21px; margin-top:26px }
+#vsApp .vs-primary,#vsApp .vs-browse {
+    display:inline-flex; justify-content:center; align-items:center; gap:14px; border-radius:100px;
+    padding:0 23px; min-height:54px; font-weight:700; background:var(--vs-ink); color:white;
+    box-shadow:0 7px 16px -8px #351b24a6; transition:transform .25s,background .25s;
+}
+#vsApp :is(.vs-primary,.vs-browse):hover { transform:translateY(-3px); background:var(--vs-berry) }
+.vs-primary i { color:#ffd79a; font-size:18px }
+#vsApp .vs-actions p { font-size:15px; font-weight:700; line-height:1.45 }
+.vs-actions p>span { display:block; color:var(--vs-muted); font-size:14px; font-weight:400 }
+.vs-showcase { position:relative; width:min(100%,540px); justify-self:center; animation:vs-rise .75s .1s var(--vs-ease) backwards }
+.vs-stack { aspect-ratio:1.42; position:relative; isolation:isolate }
+.vs-doodle { position:absolute; inset:-2% -3%; width:106%; height:104%; overflow:visible; pointer-events:none; z-index:3 }
+.vs-doodle path:last-child { transform-box:fill-box; transform-origin:center; animation:vs-twinkle 4s ease-in-out infinite }
+.vs-play { overflow:hidden; position:relative; isolation:isolate; background:#493036 }
+.vs-play :is(img,video) { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:opacity .35s,transform .6s var(--vs-ease) }
+.vs-play video { opacity:0 }
+.vs-play.is-playing video { opacity:1 }
+.vs-slide {
+    display:block; position:absolute; top:0; height:100%; aspect-ratio:9/16; left:50%; border:5px solid #fffdf9; border-radius:23px;
+    box-shadow:0 18px 34px -12px #58202266,0 3px 6px #46283320;
+    transform:translateX(-50%); transition:transform .56s var(--vs-ease),opacity .32s,visibility .45s;
+}
+.vs-slide[data-pos="away"] { visibility:hidden; transform:translateX(-50%) scale(.55); opacity:0 }
+.vs-slide[data-pos="prev"] { transform:translate(-113%,1%) rotate(-12deg) scale(.82) }
+.vs-slide[data-pos="next"] { transform:translate(13%,1%) rotate(12deg) scale(.82) }
+.vs-slide[data-pos="front"] { z-index:2 }
+.vs-slide[data-pos="front"]:hover :is(img,video) { transform:scale(1.04) }
+.vs-use {
+    position:absolute; bottom:12px; left:50%; transform:translateX(-50%); white-space:nowrap; display:flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; color:var(--vs-ink); background:#fffdf9f5; border-radius:30px; padding:9px 13px; transition:opacity .2s;
+}
+.vs-slide:not([data-pos="front"]) .vs-use { opacity:0 }
+.vs-controls { position:relative; display:flex; justify-content:center; align-items:center; gap:8px; margin-top:14px; font-size:15px; font-weight:600; text-align:center }
+#vsCurrent { width:min(48%,230px); line-height:1.2; text-wrap:balance }
+#vsApp .vs-controls button,#vsApp .vs-motion { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; border-radius:50px; transition:background .25s,transform .25s }
+#vsApp .vs-controls button { font-size:18px }
+#vsApp .vs-controls button:hover { background:#ffffffa8; transform:scale(1.1) }
+#vsApp .vs-showcase .vs-motion { position:absolute; top:12px; left:calc(68% - 52px); z-index:4; background:#21151cc7; color:white; border:1px solid #ffffff70; font-size:21px }
+
+/* Occasion shelf */
+.vs-choose { padding-top:48px; text-align:center }
+.vs-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; margin-bottom:24px }
+#vsPickH { scroll-margin-top:110px }
+#vsApp .vs-heading a,#vsApp #vsBack { display:inline-flex; align-items:center; gap:9px; min-height:44px; color:var(--vs-berry); font-weight:700; white-space:nowrap }
+#vsApp :is(.vs-heading a,#vsBack):hover { text-decoration:underline; text-underline-offset:4px }
+.vs-occs,.vs-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px }
+#vsApp .vs-occ {
+    display:flex; aspect-ratio:3/4; text-align:left; align-items:end; justify-content:space-between; border-radius:22px;
+    color:white; padding:18px; box-shadow:0 8px 20px -12px #3d222b66;
+    animation:vs-rise .58s var(--delay) var(--vs-ease) backwards;
+    transition:transform .3s var(--vs-ease),box-shadow .3s;
+}
+.vs-occ::before,.vs-media::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(transparent 34%,#12091430 50%,#140914c9 82%,#140914eb);
+}
+.vs-occ-copy { display:grid; gap:4px }
+.vs-occ-copy strong { font:700 clamp(20px,1.9vw,28px)/1.05 var(--vs-head); letter-spacing:-.035em }
+.vs-occ-copy small { font-size:14px; color:#fffc }
+.vs-icon { position:absolute; top:14px; left:14px; display:grid; place-items:center; width:36px; height:36px; color:var(--vs-ink); border-radius:50%; background:#fffdf9ed; font-size:17px }
+.vs-arrow { margin-bottom:4px; font-size:19px; transition:transform .35s var(--vs-ease) }
+#vsApp .vs-browse { margin-top:28px; min-height:48px; background:transparent; color:var(--vs-ink); border:1px solid #d5c3ba; box-shadow:none }
+#vsApp .vs-browse:hover { color:white }
+@media(hover:hover) {
+    #vsApp .vs-occ:hover { transform:translateY(-5px); box-shadow:0 15px 26px -10px #3d222b4f }
+    .vs-occ:hover .vs-arrow { transform:translate(3px,-3px) }
+    #vsApp :is(.vs-card,.vs-occ):hover :is(img,video) { transform:scale(1.045) }
+}
+
+/* Template list */
+.vs-list { padding-top:24px; --nav-height:70px }
+.vs-list-top,.vs-tools,.vs-foot { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#vsApp .vs-list .vs-motion { gap:6px; padding:0 12px; font-weight:600; font-size:14px; background:#f5ede6 }
+.vs-list .vs-motion i { font-size:19px }
+#vsApp #vsListH { font-size:clamp(34px,4.2vw,60px); margin:14px 0 10px; animation:vs-rise .42s var(--vs-ease) }
+#vsApp .vs-list>p { color:var(--vs-muted) }
+.vs-switch { position:sticky; top:var(--nav-height); margin-top:12px; padding:10px 0; z-index:5; background:var(--gift-cream); border-bottom:1px solid var(--vs-border) }
+.vs-chips { display:flex; gap:7px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:#ddcfc4 transparent; padding:5px }
+#vsApp .vs-chip { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 11px; min-height:44px; font-size:14px; font-weight:600; flex:none; white-space:nowrap; border-radius:30px; background:white; border:1px solid var(--vs-border); transition:background .24s,border-color .24s }
+#vsApp .vs-chip:hover { border-color:var(--vs-berry) }
+#vsApp .vs-chip[aria-current] { background:var(--vs-ink); border-color:var(--vs-ink); color:white }
+.vs-tools { margin:20px 0; font-weight:600 }
+.vs-tools label { display:flex; align-items:center; gap:10px; color:var(--vs-muted); width:min(62%,320px); padding:0 14px; background:#fff; border:1px solid #d5c3ba; border-radius:14px }
+.vs-tools input { width:100%; min-width:0; height:44px; color:var(--vs-ink); background:none; border:none; outline:0; font:400 16px var(--gift-body) }
+.vs-tools input::placeholder { color:var(--vs-muted) }
+#vsEmpty { padding:60px 0; text-align:center }
+#vsApp #vsEmpty button { color:var(--vs-berry); text-decoration:underline; min-height:44px; font-weight:600 }
+.vs-grid { row-gap:38px }
+.vs-card { min-width:0; display:flex; flex-direction:column; border-radius:18px; scroll-margin-top:calc(var(--nav-height) + 98px); animation:vs-rise .4s var(--vs-ease) backwards }
+.vs-media { width:100%; aspect-ratio:9/16; border-radius:18px; margin-bottom:14px; box-shadow:0 5px 14px #522b2d14; display:flex; align-items:end; justify-content:space-between; padding:12px }
+.vs-media::before { background:linear-gradient(transparent 74%,#160d1abf) }
+.vs-media span { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:white }
+.vs-time i { font-size:18px; margin-left:-4px }
+#vsApp .vs-card h3 { font-size:20px }
+#vsApp .vs-card p { margin-top:7px; color:var(--vs-muted); font-size:14px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.45 }
+.vs-foot { margin-top:auto; padding-top:14px; flex-wrap:wrap }
+.vs-foot span:last-child:not(.gift-price-now) { display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--vs-berry); font-weight:700 }
+.vs-card:hover .vs-foot>span:last-child { text-decoration:underline; text-underline-offset:4px }
+.vs-how { margin-block:72px; padding:52px 42px; border-radius:32px; background:linear-gradient(115deg,#faece6,#fff1da); text-align:center }
+.vs-how .vs-kicker { justify-content:center }
+#vsApp .vs-how h2 { margin-top:12px }
+#vsApp .vs-how ol { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:42px }
+.vs-how li i { color:var(--vs-berry); font-size:29px; margin-bottom:14px }
+#vsApp .vs-how li p { margin:9px auto 0; max-width:300px; font-size:15px; color:var(--vs-muted) }
+
+/* Keep the fixed site buttons clear of the gallery's lower row. */
+@media(max-width:1599px) {
+    body:has(#vsApp.vs-at-edge) .sw-fab__tag { display:none }
+}
+@media(max-width:1380px) {
+    body:has(#vsApp.vs-at-edge) :is(.sw-fab,.dsb:not(.is-open)) { visibility:hidden; pointer-events:none }
+}
+@media(max-width:1080px) {
+    .vs-occs,.vs-grid { gap:16px; row-gap:24px }
+    .vs-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .vs-copy { padding:0 }
+    .vs-intro { gap:2% }
+    .vs-actions { gap:14px }
+    #vsApp .vs-occ { padding:14px }
+}
+@media(max-width:940px) {
+    .vs-occs,.vs-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .vs-occ-copy strong { font-size:25px }
+    #vsApp #vsH1 { font-size:6.7vw }
+    .vs-actions { margin-top:18px }
+    #vsApp .vs-primary { padding:0 16px; min-height:48px; font-size:14px; gap:8px }
+    .vs-actions p>span { font-size:13px }
+    .vs-slide { border-radius:18px; border-width:4px }
+    .vs-use { font-size:12px; padding:7px 9px; gap:5px }
+    #vsApp .vs-how ol { gap:24px }
+    .vs-list { --nav-height:74px }
+}
+@media(max-width:740px) {
+    .vs-wrap { width:calc(100% - 32px) }
+    .vs-hero { background:radial-gradient(ellipse 72% 40% at 90% 60%,#ffd6ce,transparent),linear-gradient(#fff9f0,#ffefdf) }
+    .vs-intro { display:flex; flex-direction:column; gap:23px; padding:32px 0 16px }
+    .vs-copy { text-align:center; width:100% }
+    .vs-copy .vs-kicker { justify-content:center; font-size:12px }
+    #vsApp #vsH1 { font-size:clamp(32px,9.4vw,58px); margin:12px 0 14px; text-wrap:balance }
+    #vsH1 br { display:none }
+    #vsApp #vsH1 em { white-space:nowrap }
+    #vsApp .vs-lead { margin:auto; max-width:440px; font-size:15px; line-height:1.45; text-wrap:balance }
+    .vs-actions { justify-content:center; margin-top:12px }
+    #vsApp .vs-actions p { font-size:14px }
+    .vs-actions p>span { display:inline; font-size:14px }
+    .vs-actions p>span::before { content:"·"; margin-inline:4px }
+    #vsApp .vs-primary { display:none }
+    .vs-showcase { width:min(94%,380px) }
+    .vs-controls { margin-top:6px; font-size:14px }
+    #vsCurrent { width:56% }
+    .vs-doodle { width:104%; left:-2% }
+    #vsApp .vs-showcase .vs-motion { top:6px; left:calc(68% - 45px); background:none; border:none; font-size:18px }
+    .vs-motion i { position:relative; z-index:1 }
+    .vs-showcase .vs-motion::before { content:""; position:absolute; inset:5px; background:#21151cc7; border-radius:50% }
+    .vs-use { bottom:8px }
+    .vs-choose { padding-top:24px }
+    .vs-heading { margin-bottom:14px; gap:6px }
+    #vsApp .vs-heading h2 { font-size:clamp(21px,5.85vw,31px) }
+    #vsApp .vs-heading a { font-size:13px; gap:5px }
+    .vs-occs,.vs-grid { gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .vs-grid { row-gap:26px }
+    .vs-occ-copy strong { font-size:clamp(20px,5.2vw,26px) }
+    .vs-occ-copy small { font-size:12px }
+    .vs-icon { width:31px; height:31px; top:10px; left:10px; font-size:15px }
+    #vsApp .vs-occ { padding:12px; border-radius:17px }
+    .vs-arrow { font-size:15px }
+    .vs-list { padding-top:18px; font-size:15px }
+    .vs-list-top { font-size:14px }
+    .vs-switch { margin-inline:-16px; padding:6px 0 }
+    .vs-chips { padding-inline:16px; scrollbar-width:none }
+    .vs-tools { margin:14px 0 18px }
+    .vs-tools input { font-size:16px }
+    #vsApp .vs-card h3 { font-size:17px }
+    #vsApp .vs-card p { font-size:13px }
+    .vs-media { margin-bottom:11px; padding:10px; border-radius:15px }
+    .vs-media span { font-size:12px }
+    .vs-foot { padding-top:9px; gap:4px }
+    .vs-foot span:last-child:not(.gift-price-now) { gap:4px; font-size:13px }
+    .vs-how { margin:48px auto; padding:34px 20px; border-radius:24px }
+    #vsApp .vs-how ol { grid-template-columns:1fr; gap:24px; margin-top:28px; text-align:left }
+    .vs-how li { position:relative; padding-left:45px }
+    .vs-how li i { position:absolute; top:2px; left:0; font-size:25px }
+    #vsApp .vs-how li p { max-width:none; margin-top:5px; font-size:14px }
+}
+@media(max-width:380px) {
+    #vsApp .vs-occ { padding:10px }
+    #vsApp .vs-arrow { display:none }
+    .vs-foot .gift-price-was { display:none }
+    .vs-tools label { padding:0 9px; gap:6px }
+    .vs-use { font-size:11px }
+}
+@keyframes vs-line { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+@keyframes vs-rise { from { opacity:0; transform:translateY(14px) } }
+@keyframes vs-twinkle { 50% { transform:scale(.78) rotate(9deg) } }
+#vsApp.vs-still *,#vsApp.vs-still *::after { animation:none; transition:none }
+@media(prefers-reduced-motion:reduce) {
+    #vsApp *,#vsApp *::after { animation:none!important; transition:none!important }
+}

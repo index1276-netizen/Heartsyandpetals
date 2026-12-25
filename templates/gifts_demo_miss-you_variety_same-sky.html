@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.__GIFT_CFG__={"to":"Riya","from":"Aarav","variety":"same-sky","theme":"dawn","msky_payload":[],"song":"","photos":[],"gift_product":"miss-you","advanced":true,"song_custom":"","song_custom_name":"","song_uploaded":false,"song_url":"\/assets\/gifts\/miss-you\/audio\/song.mp3?v=1789137950"};window.__GIFT_SOUNDS__="\/assets\/gifts\/sounds\/";window.__GIFT_DEMO__=true;window.__GIFT_PREVIEW__=true;window.__GIFT_TOKEN__=null;window.notifyGiftReply=function(kind,text){var t=window.__GIFT_TOKEN__;if(!t||window.__GIFT_DEMO__||window.__GIFT_PREVIEW__||window.__GIFT_REPLY_SENT__)return;window.__GIFT_REPLY_SENT__=true;try{var b=new URLSearchParams();b.set("kind",String(kind||"choice"));b.set("text",String(text||"").slice(0,180));fetch(location.origin+"/g/"+encodeURIComponent(t)+"/reply",{method:"POST",headers:{"Accept":"application/json","X-Requested-With":"XMLHttpRequest","Content-Type":"application/x-www-form-urlencoded"},body:b.toString(),keepalive:true}).catch(function(){})}catch(e){}};if(window.__GIFT_PREVIEW__||window.__GIFT_TOKEN__||window.__GIFT_DEMO__)document.documentElement.dataset.built="1";</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Private preview</title>
+<meta name="description" content="Builder preview — not for sharing.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="googlebot-image" content="noindex">
+<meta property="og:title" content="Private preview">
+<meta property="og:description" content="Builder preview — not for sharing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="/gifts/demo/miss-you">
+<meta property="og:site_name" content="DilSeCraft">
+<meta property="og:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:secure_url" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Builder preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Private preview">
+<meta name="twitter:description" content="Builder preview — not for sharing.">
+<meta name="twitter:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta name="twitter:image:alt" content="Builder preview">
+
+  <meta name="theme-color" content="#FFF5EE">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><mask id='m'><rect width='64' height='64' fill='%23000'/><circle cx='30' cy='34' r='24' fill='%23fff'/><circle cx='41' cy='27' r='21' fill='%23000'/></mask><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fffaf0'/><stop offset='1' stop-color='%23e8dcbc'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='%230b1033'/><rect width='64' height='64' fill='url(%23g)' mask='url(%23m)'/><path transform='translate(33 24) scale(.95)' d='M12 20.5s-7.4-4.5-9.4-9C1.2 8.4 2.9 4.6 6.5 4.6c2.1 0 3.5 1.1 4.5 2.6 1-1.5 2.4-2.6 4.5-2.6 3.6 0 5.3 3.8 3.9 6.9-2 4.5-9.4 9-7.4 9z' fill='%23f4bfd0'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="/local-fonts/c427c4df4de600.css" rel="stylesheet">
+
+  <style>
+/* =========================================================
+   DilSeCraft — "I Miss You" gift
+   Theme: late night · stars · moonlight · distance
+   ========================================================= */
+
+:root {
+  --bg-0: #060818;
+  --bg-1: #0a0f2c;
+  --bg-2: #141a48;
+  --indigo: #2b2f78;
+  --violet: #4a3d8c;
+  --purple: #6b5aa6;
+  --lavender: #c9c3f5;
+  --lavender-2: #a9a2e8;
+  --cream: #f7efd9;
+  --white: #f1f0ff;
+  --muted: #bdbae3;
+  --pink: #f4bfd0;
+  --gold: #f2d48c;
+  --ink: #241f4a;
+
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);
+  --reveal: 1s;
+
+  /* moon position (changes per step) */
+  --mx: 74%;
+  --my: 13%;
+  --ms: clamp(78px, 20vw, 132px);
+  --mo: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg-0);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--white);
+  background: var(--bg-0);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p, h1, h2, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+h1:focus, h2:focus { outline: none; }
+
+/* =========================================================
+   NIGHT SKY
+   ========================================================= */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 70% at 85% -5%, rgba(58, 64, 160, .45) 0%, transparent 60%),
+    radial-gradient(90% 60% at -10% 105%, rgba(92, 62, 150, .40) 0%, transparent 62%),
+    linear-gradient(180deg, #070a20 0%, #0b1033 42%, #151549 78%, #1f1850 100%);
+  transition: filter 2s var(--ease-soft);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* soft drifting clouds — layered radial gradients, no blur filter */
+.cloud {
+  position: absolute;
+  width: 520px;
+  height: 160px;
+  opacity: .5;
+  background:
+    radial-gradient(closest-side at 30% 60%, rgba(160, 150, 230, .16), transparent),
+    radial-gradient(closest-side at 55% 45%, rgba(170, 160, 240, .14), transparent),
+    radial-gradient(closest-side at 78% 62%, rgba(150, 140, 220, .12), transparent);
+  animation: drift 120s linear infinite;
+  will-change: transform;
+}
+.cloud-1 { top: 22%; left: -560px; }
+.cloud-2 { top: 58%; left: -560px; width: 680px; height: 200px; opacity: .38; animation-duration: 170s; animation-delay: -70s; }
+.cloud-3 { top: 82%; left: -560px; width: 420px; opacity: .3; animation-duration: 140s; animation-delay: -110s; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 1200px)); }
+}
+
+/* moon */
+.moon {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: var(--ms);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  opacity: var(--mo);
+  background:
+    radial-gradient(circle at 36% 40%, rgba(205, 190, 158, .32) 0, transparent 11%),
+    radial-gradient(circle at 62% 66%, rgba(205, 190, 158, .26) 0, transparent 13%),
+    radial-gradient(circle at 66% 30%, rgba(205, 190, 158, .22) 0, transparent 8%),
+    radial-gradient(circle at 36% 34%, #fffbf1 0%, #f6edd5 48%, #e4d7b6 100%);
+  box-shadow:
+    0 0 30px 6px rgba(247, 239, 217, .28),
+    0 0 110px 34px rgba(170, 160, 255, .16);
+  transition:
+    left 2.4s var(--ease), top 2.4s var(--ease), width 2.4s var(--ease),
+    opacity 2s var(--ease-soft);
+}
+.moon-halo {
+  position: absolute;
+  inset: -60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 239, 217, .22) 0%, rgba(190, 180, 255, .08) 40%, transparent 68%);
+  animation: halo 7s ease-in-out infinite;
+  transition: transform 1.6s var(--ease), opacity 1.6s var(--ease);
+}
+@keyframes halo {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+.moon.burst .moon-halo {
+  animation: none;
+  transform: scale(5);
+  opacity: 0;
+}
+
+.moonlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--bx, 74%) var(--by, 18%), rgba(247, 239, 217, .30) 0%, rgba(190, 180, 255, .12) 30%, transparent 65%);
+}
+.moonlight.on { animation: moonlight 1.9s var(--ease-soft) forwards; }
+@keyframes moonlight {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* film grain */
+.grain {
+  position: absolute;
+  inset: -50%;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* moon position per step */
+body[data-step="1"] { --mx: 74%; --my: 13%; --ms: clamp(78px, 20vw, 132px); --mo: 1; }
+/* steps 2–5: the moon rests in a quiet band under the top bar, never over headings */
+body[data-step="2"] { --mx: 84%; --my: calc(60px + env(safe-area-inset-top)); --ms: 38px; --mo: .9; }
+body[data-step="3"] { --mx: 16%; --my: calc(60px + env(safe-area-inset-top)); --ms: 34px; --mo: .8; }
+body[data-step="4"] { --mx: 16%; --my: calc(60px + env(safe-area-inset-top)); --ms: 30px; --mo: .4; }
+body[data-step="5"] { --mx: 50%; --my: calc(60px + env(safe-area-inset-top)); --ms: 36px; --mo: .85; }
+body[data-step="6"] { --mx: 50%; --my: 14%; --ms: 120px; --mo: 0; }
+
+body.stars-on .sky { filter: brightness(1.12) saturate(1.05); }
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+  background: linear-gradient(180deg, rgba(6, 8, 24, .72), rgba(6, 8, 24, 0));
+  transition: opacity 1.2s var(--ease-soft);
+}
+body[data-step="1"] .topbar { opacity: .55; }
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lavender);
+  cursor: pointer;
+  transition: background .3s var(--ease-soft), transform .2s var(--ease-soft), opacity .4s;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover { background: rgba(201, 195, 245, .1); }
+.icon-btn:active { transform: scale(.92); }
+.back-btn[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.progress {
+  justify-self: center;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.progress i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(201, 195, 245, .22);
+  transition: background .8s var(--ease-soft), box-shadow .8s var(--ease-soft), transform .8s var(--ease);
+}
+.progress i.done { background: rgba(201, 195, 245, .6); }
+.progress i.current {
+  background: var(--cream);
+  transform: scale(1.35);
+  box-shadow: 0 0 10px 2px rgba(247, 239, 217, .55);
+}
+
+.topbar-right {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+.count {
+  position: absolute;
+  right: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: opacity .4s, transform .4s var(--ease);
+}
+/* when music is on, the count moves left of the music button */
+.music-on .count { right: 48px; }
+
+.music-toggle { position: relative; }
+.music-toggle .play-icon { display: none; width: 18px; height: 18px; }
+.music-toggle[aria-pressed="false"] .eq { display: none; }
+.music-toggle[aria-pressed="false"] .play-icon { display: block; }
+.eq { display: flex; gap: 3px; align-items: flex-end; height: 16px; }
+.eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--lavender);
+  transform-origin: bottom;
+  animation: eq 1.1s ease-in-out infinite;
+}
+.eq i:nth-child(2) { animation-delay: -.4s; }
+.eq i:nth-child(3) { animation-delay: -.75s; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* =========================================================
+   STEPS
+   ========================================================= */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.step {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(112px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom));
+  text-align: center;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.step[hidden] { display: none; }
+.step.is-active { animation: stepIn 1.1s var(--ease) both; }
+.step.is-leaving { animation: stepOut .7s var(--ease-soft) both; }
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes stepOut {
+  from { opacity: 1; transform: none; filter: blur(0); }
+  to   { opacity: 0; transform: translateY(-14px); filter: blur(6px); }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.wrap-wide { max-width: 1040px; }
+
+/* reveal system — elements with [data-r] wait for .in */
+[data-r] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  filter: blur(5px);
+  transition:
+    opacity var(--reveal) var(--ease),
+    transform var(--reveal) var(--ease),
+    filter var(--reveal) var(--ease),
+    visibility 0s linear var(--reveal);
+}
+[data-r].in {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity var(--reveal) var(--ease),
+    transform var(--reveal) var(--ease),
+    filter var(--reveal) var(--ease),
+    visibility 0s;
+}
+
+/* typography */
+.h-display {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 8.4vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.lead {
+  font-size: clamp(1.15rem, 4.6vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--white);
+  text-wrap: balance;
+}
+.serif-italic { font-family: var(--serif); font-style: italic; color: var(--cream); }
+.soft {
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.whisper {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--lavender-2);
+}
+
+/* buttons */
+.actions {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform .35s var(--ease), box-shadow .5s var(--ease-soft), background .5s var(--ease-soft), opacity .4s;
+  touch-action: manipulation;
+}
+.btn:active { transform: scale(.96); }
+.btn:disabled { cursor: default; opacity: .6; }
+
+.btn-primary {
+  color: var(--ink);
+  background: linear-gradient(135deg, #fbf5e6 0%, #ece6ff 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .35) inset,
+    0 10px 30px -10px rgba(201, 195, 245, .55),
+    0 0 28px -6px rgba(247, 239, 217, .45);
+}
+.btn-ghost {
+  min-height: 48px;
+  padding: 12px 24px;
+  color: var(--lavender);
+  background: rgba(201, 195, 245, .05);
+  box-shadow: 0 0 0 1px rgba(201, 195, 245, .32) inset;
+  font-weight: 500;
+}
+.btn-soft {
+  color: var(--ink);
+  background: linear-gradient(135deg, #f9d6e1, #f1c3d2);
+  box-shadow: 0 10px 26px -10px rgba(244, 191, 208, .7);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, .45) inset,
+      0 16px 36px -10px rgba(201, 195, 245, .7),
+      0 0 40px -4px rgba(247, 239, 217, .55);
+  }
+  .btn-ghost:hover { background: rgba(201, 195, 245, .12); }
+  .btn-soft:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(244, 191, 208, .85); }
+}
+
+/* =========================================================
+   STEP 1 — HEY…
+   ========================================================= */
+.step-1 .wrap { padding-top: 6vh; }
+.hey {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 3.2rem);
+  color: var(--lavender);
+  --reveal: 1.8s;
+}
+.miss-big {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 13vw, 5.2rem);
+  line-height: 1.05;
+  color: var(--cream);
+  text-shadow: 0 0 40px rgba(247, 239, 217, .25);
+  --reveal: 2s;
+}
+.step-1 .soft { margin-top: 18px; font-size: 1.05rem; --reveal: 1.6s; }
+.step-1 .actions { margin-top: 52px; --reveal: 1.4s; }
+
+/* =========================================================
+   STEP 2 — CHAT BUBBLES
+   ========================================================= */
+.bubbles {
+  margin: 34px auto 0;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bubble {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 12px 18px 10px;
+  text-align: left;
+  border-radius: 22px 22px 22px 6px;
+  background: linear-gradient(135deg, rgba(201, 195, 245, .17), rgba(120, 105, 205, .10));
+  box-shadow:
+    0 0 0 1px rgba(201, 195, 245, .2) inset,
+    0 12px 28px -16px rgba(0, 0, 0, .6);
+  opacity: 0;
+  transform: translateY(12px) scale(.96);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.bubble:nth-child(even) {
+  align-self: flex-end;
+  border-radius: 22px 22px 6px 22px;
+  background: linear-gradient(135deg, rgba(244, 191, 208, .14), rgba(150, 120, 210, .10));
+}
+.bubble:nth-child(3n) { margin-left: 8%; }
+.bubble.in {
+  opacity: 1;
+  transform: none;
+  animation: float 6s ease-in-out infinite;
+}
+.bubble:nth-child(2).in { animation-delay: -1.5s; }
+.bubble:nth-child(3).in { animation-delay: -3s; }
+.bubble:nth-child(4).in { animation-delay: -4.5s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+.bubble-text { display: block; font-size: 1.02rem; color: var(--white); }
+.bubble-time {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: rgba(201, 195, 245, .6);
+  text-align: right;
+}
+
+.typing {
+  display: none;
+  gap: 5px;
+  width: 64px;
+  margin: 12px auto 0 0;
+  padding: 14px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: rgba(201, 195, 245, .1);
+  box-shadow: 0 0 0 1px rgba(201, 195, 245, .15) inset;
+}
+.step-2 .wrap { max-width: 440px; }
+.typing.on { display: flex; }
+.typing i {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--lavender);
+  opacity: .4;
+  animation: typing 1.2s ease-in-out infinite;
+}
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: .35; }
+  30% { transform: translateY(-4px); opacity: .9; }
+}
+
+.after-bubbles { margin-top: 40px; display: grid; gap: 6px; }
+
+/* =========================================================
+   STEP 3 — POLAROIDS
+   ========================================================= */
+.memories {
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+.memory { width: min(268px, 76vw); }
+.polaroid {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  background: linear-gradient(180deg, #fbf7ec 0%, #f2ebdb 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .7) inset,
+    0 24px 40px -18px rgba(0, 0, 0, .7),
+    0 0 40px -14px rgba(201, 195, 245, .35);
+  transform: rotate(var(--rot, -3deg));
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease);
+}
+.memory:nth-child(1) .polaroid { --rot: -3.5deg; }
+.memory:nth-child(2) .polaroid { --rot: 2.5deg; }
+.memory:nth-child(3) .polaroid { --rot: -1.5deg; }
+
+.memory { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+.memory.in { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+  .polaroid:hover { transform: rotate(0deg) scale(1.03); }
+}
+.polaroid.zoomed {
+  z-index: 3;
+  transform: rotate(0deg) scale(1.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .7) inset,
+    0 34px 60px -18px rgba(0, 0, 0, .8),
+    0 0 60px -10px rgba(247, 239, 217, .45);
+}
+
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(201, 195, 245, .55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  mix-blend-mode: normal;
+}
+.memory:nth-child(2) .tape { transform: translateX(-50%) rotate(4deg); background: rgba(244, 191, 208, .55); }
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(160deg, #2a2f78 0%, #1a1c50 55%, #3a2c6e 100%);
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s var(--ease-soft), transform 1.2s var(--ease);
+}
+.photo img.loaded { opacity: 1; }
+.polaroid.zoomed .photo img { transform: scale(1.05); }
+
+.photo-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(247, 239, 217, .22), transparent 40%),
+    radial-gradient(circle at 20% 90%, rgba(244, 191, 208, .18), transparent 45%);
+}
+.photo-ph svg { width: 42%; height: auto; color: var(--cream); opacity: .85; }
+
+.caption { display: block; padding: 14px 4px 0; }
+.cap-title {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.cap-desc {
+  display: block;
+  margin-top: 6px;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #5d5880;
+}
+
+/* =========================================================
+   STEP 4 — WINDOW SCENE
+   ========================================================= */
+.split { display: flex; flex-direction: column; gap: 30px; }
+.scene {
+  width: min(360px, 88vw);
+  margin: 0 auto;
+  --reveal: 1.6s;
+}
+.window-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px rgba(201, 195, 245, .14),
+    0 40px 80px -30px rgba(0, 0, 0, .8),
+    0 0 80px -20px rgba(246, 184, 120, .25);
+}
+.lamp-glow { animation: lamp 6s ease-in-out infinite; transform-origin: 70px 190px; }
+@keyframes lamp {
+  0%, 100% { opacity: .85; }
+  50%      { opacity: 1; }
+}
+.win-stars circle { animation: twinkle 4s ease-in-out infinite; }
+.win-stars circle:nth-child(2n) { animation-delay: -1.3s; }
+.win-stars circle:nth-child(3n) { animation-delay: -2.6s; }
+@keyframes twinkle {
+  0%, 100% { opacity: .9; }
+  50%      { opacity: .25; }
+}
+.win-clouds { animation: winClouds 26s ease-in-out infinite alternate; }
+@keyframes winClouds {
+  from { transform: translateX(-30px); }
+  to   { transform: translateX(34px); }
+}
+.steam { animation: steam 3.6s ease-in-out infinite; }
+.steam.s2 { animation-delay: -1.8s; }
+@keyframes steam {
+  0%   { opacity: 0; transform: translateY(4px); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.split-text .lines { margin-top: 26px; display: grid; gap: 8px; }
+.line {
+  font-size: clamp(1.08rem, 4.4vw, 1.25rem);
+  color: var(--white);
+}
+.line.pause { margin-top: 12px; color: var(--lavender-2); font-style: italic; font-family: var(--serif); }
+.line.strong { font-family: var(--serif); font-size: clamp(1.25rem, 5vw, 1.5rem); color: var(--cream); }
+.lines.distance { margin-top: 34px; }
+.lines.distance .line {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--lavender);
+}
+.lines.distance .line:last-child {
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 5.6vw, 1.75rem);
+  color: var(--cream);
+  text-shadow: 0 0 30px rgba(247, 239, 217, .25);
+}
+
+/* =========================================================
+   STEP 5 — ENVELOPE + LETTER
+   ========================================================= */
+.envelope-stage {
+  margin: 44px auto 0;
+  width: min(300px, 78vw);
+  transition: opacity .8s var(--ease-soft), transform .8s var(--ease), max-height .8s var(--ease-soft), margin .8s var(--ease-soft);
+  max-height: 260px;
+}
+.envelope-stage.opening { margin-top: 144px; }
+.envelope-stage.done {
+  opacity: 0;
+  transform: translateY(20px) scale(.92);
+  max-height: 0;
+  margin-top: 0;
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  animation: envFloat 5s ease-in-out infinite;
+}
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: -16% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201, 195, 245, .32), transparent);
+  animation: envGlow 4s ease-in-out infinite;
+}
+@keyframes envFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes envGlow {
+  0%, 100% { opacity: .6; transform: scale(.96); }
+  50%      { opacity: 1; transform: scale(1.04); }
+}
+.envelope > span { position: absolute; display: block; }
+.env-back {
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #d9d2fb 0%, #b9b0ee 100%);
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .75);
+}
+.env-letter {
+  left: 7%; right: 7%; top: 8%; bottom: 8%;
+  z-index: 1;
+  padding: 16% 12% 0;
+  border-radius: 6px;
+  background: #fbf6ea;
+  transition: transform 1s var(--ease) .9s;
+}
+.env-letter i {
+  display: block;
+  height: 5px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: rgba(36, 31, 74, .12);
+}
+.env-letter i:nth-child(2) { width: 80%; }
+.env-letter i:nth-child(3) { width: 55%; }
+.env-front {
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #cfc7f8 0%, #aea4e8 100%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  left: 0; right: 0; top: 0;
+  height: 60%;
+  z-index: 3;
+  background: linear-gradient(180deg, #e6e0ff 0%, #c4bbf3 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 10px 10px 0 0;
+  transform-origin: top center;
+  transition: transform .9s var(--ease) .25s, z-index 0s linear .7s;
+}
+.env-seal {
+  left: 50%;
+  top: 60%;
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  display: grid !important;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f8c9d6, #e48ea8);
+  box-shadow: 0 4px 12px rgba(120, 40, 80, .35), 0 0 0 3px rgba(255, 255, 255, .25) inset;
+  transition: opacity .4s var(--ease-soft), transform .4s var(--ease-soft);
+}
+.env-seal svg { width: 22px; height: 22px; fill: #fff7f9; }
+
+.envelope.open { animation: none; cursor: default; }
+.envelope.open .env-seal { opacity: 0; transform: scale(.6); }
+.envelope.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+.envelope.open .env-letter { transform: translateY(-46%); }
+
+.open-actions { margin-top: 34px; }
+.open-actions.gone { display: none; }
+
+.letter {
+  position: relative;
+  margin: 40px auto 0;
+  max-width: 460px;
+  padding: 34px 26px 30px;
+  text-align: left;
+  border-radius: 14px;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(201, 195, 245, .22), transparent 60%),
+    linear-gradient(180deg, #fdf9ef 0%, #f5eedd 100%);
+  box-shadow:
+    0 40px 70px -30px rgba(0, 0, 0, .8),
+    0 0 70px -20px rgba(201, 195, 245, .45);
+  animation: unfold 1.2s var(--ease) both;
+  transform-origin: top center;
+}
+.letter[hidden] { display: none; }
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(30px) scaleY(.82); }
+  to   { opacity: 1; transform: none; }
+}
+.letter-greeting {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+.letter-body { margin-top: 14px; display: grid; gap: 10px; }
+.letter-body p { font-size: 1.04rem; line-height: 1.65; color: #3a3560; }
+.letter-body p.pause { font-family: var(--serif); font-style: italic; color: #6a5f9c; }
+.letter-miss {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.8rem;
+  color: #2b2456;
+}
+.hug-wrap {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hug-done {
+  min-height: 1.6em;
+  font-size: 1rem;
+  color: #6a5f9c;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.hug-done.in { opacity: 1; transform: none; }
+
+/* hug hearts */
+.hearts-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fly-heart {
+  position: absolute;
+  left: 0; top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  will-change: transform, opacity;
+}
+.fly-heart svg { width: 100%; height: 100%; fill: var(--pink); filter: drop-shadow(0 0 8px rgba(244, 191, 208, .7)); }
+.fly-heart.cream svg { fill: var(--cream); }
+.fly-heart.lav svg { fill: var(--lavender); }
+.big-hug {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  opacity: 0;
+}
+.big-hug svg { width: 100%; height: 100%; fill: rgba(244, 191, 208, .55); filter: drop-shadow(0 0 30px rgba(244, 191, 208, .8)); }
+
+/* =========================================================
+   STEP 6 — UNTIL WE MEET AGAIN
+   ========================================================= */
+.moonheart {
+  position: relative;
+  width: clamp(150px, 44vw, 210px);
+  margin: 0 auto 26px;
+  --reveal: 2s;
+}
+.moonheart > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mh-glow { animation: mhGlow 5s ease-in-out infinite; transform-origin: 100px 100px; }
+@keyframes mhGlow {
+  0%, 100% { opacity: .75; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.06); }
+}
+.mh-heart { animation: pulse 2.6s ease-in-out infinite; transform-origin: 129px 102px; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.08); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.05); }
+}
+
+.secret-star {
+  position: absolute;
+  top: -2%;
+  right: -8%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.secret-star svg {
+  width: 11px;
+  height: 11px;
+  fill: var(--gold);
+  opacity: .55;
+  filter: drop-shadow(0 0 4px rgba(242, 212, 140, .8));
+  animation: twinkle 3.2s ease-in-out infinite;
+  transition: transform .4s var(--ease);
+}
+.secret-star.t1 svg { transform: scale(1.4); opacity: .8; }
+.secret-star.t2 svg { transform: scale(1.8) rotate(20deg); opacity: 1; }
+
+.promises { margin-top: 22px; display: grid; gap: 6px; }
+.ending {
+  margin-top: 46px;
+  display: grid;
+  gap: 6px;
+}
+.to-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--lavender);
+}
+.ending .lines { display: grid; gap: 6px; }
+.final-big {
+  margin-top: 26px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 12vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  color: var(--cream);
+  text-shadow: 0 0 40px rgba(247, 239, 217, .35), 0 0 90px rgba(201, 195, 245, .3);
+  --reveal: 1.6s;
+}
+.signature {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--lavender);
+}
+
+.sky-reveal { margin-top: 30px; display: grid; justify-items: center; gap: 10px; }
+.sky-reveal[hidden] { display: none; }
+.constellation { width: min(240px, 66vw); height: auto; overflow: visible; }
+.c-line {
+  fill: none;
+  stroke: rgba(247, 239, 217, .55);
+  stroke-width: .8;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.c-stars circle {
+  fill: #fff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9));
+}
+.c-stars circle.gold { fill: var(--gold); filter: drop-shadow(0 0 6px rgba(242, 212, 140, 1)); }
+.constellation.draw .c-line { animation: drawLine 3.6s var(--ease-soft) .6s forwards; }
+.constellation.draw .c-stars circle { animation: starIn 1s var(--ease) forwards, twinkleSoft 3.5s ease-in-out 1.4s infinite; }
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+@keyframes starIn {
+  from { opacity: 0; transform: scale(.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes twinkleSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+.same-sky {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 5.4vw, 1.7rem);
+  color: var(--cream);
+  --reveal: 1.8s;
+}
+.goodnight {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  color: var(--white);
+  --reveal: 2s;
+}
+
+.brand {
+  margin-top: 70px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: .85rem;
+  color: rgba(189, 186, 227, .7);
+  --reveal: 1.6s;
+}
+.brand-link {
+  display: inline-block;
+  padding: 8px 6px;
+  color: rgba(201, 195, 245, .6);
+  font-size: .8rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .3s, border-color .3s;
+}
+.brand-link:hover { color: var(--lavender); border-bottom-color: rgba(201, 195, 245, .4); }
+.replay {
+  margin-top: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: rgba(189, 186, 227, .55);
+  font-size: .8rem;
+  cursor: pointer;
+}
+.replay:hover { color: var(--lavender); }
+
+/* secret P.S. note */
+.ps-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 30;
+  width: min(360px, calc(100vw - 32px));
+  padding: 18px 46px 18px 20px;
+  border-radius: 18px;
+  text-align: left;
+  color: var(--ink);
+  background: linear-gradient(135deg, #fdf8ec, #efe9ff);
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, .7), 0 0 40px -10px rgba(242, 212, 140, .5);
+  transform: translate(-50%, 0);
+  animation: psIn .9s var(--ease) both;
+}
+.ps-note[hidden] { display: none; }
+.ps-note p { font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.45; }
+.ps-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #6a5f9c;
+  cursor: pointer;
+}
+@keyframes psIn {
+  from { opacity: 0; transform: translate(-50%, 24px) scale(.96); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.noscript {
+  position: relative;
+  z-index: 5;
+  padding: 40vh 24px 0;
+  text-align: center;
+  color: var(--cream);
+}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+@media (min-width: 760px) {
+  .topbar { padding: 18px 28px; grid-template-columns: 56px 1fr 56px; }
+  .step { padding: 120px 40px 80px; }
+
+  .memories {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 34px;
+    margin-top: 56px;
+  }
+  .memory { width: 280px; }
+  .photo { aspect-ratio: 4 / 5; }
+  .memory:nth-child(2) { margin-top: 34px; }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: center;
+    gap: 64px;
+    text-align: left;
+  }
+  .split .scene { order: 2; width: 100%; max-width: 440px; }
+  .split-text { order: 1; }
+  .split-text .actions { align-items: flex-start; }
+
+  .letter { padding: 44px 44px 38px; }
+}
+
+@media (min-width: 1100px) {
+  .h-display { font-size: 3.6rem; }
+  .memory { width: 300px; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  :root { --reveal: .35s; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .cloud, .moon-halo, .bubble.in, .envelope, .envelope::before,
+  .win-clouds, .lamp-glow, .win-stars circle, .steam, .mh-glow, .mh-heart, .eq i, .secret-star svg {
+    animation: none !important;
+  }
+  [data-r] { filter: none; transform: none; }
+  .moon { transition-duration: .4s; }
+  .step.is-active, .step.is-leaving { animation: none; }
+  .envelope .env-flap, .envelope .env-letter { transition-duration: .3s; transition-delay: 0s; }
+  .constellation.draw .c-line { stroke-dashoffset: 0; animation: none; }
+  .constellation.draw .c-stars circle { opacity: 1; animation: none; }
+  .letter { animation: none; }
+}
+
+/* DilSeCraft themes (scripts/build-miss-you-sky-template.py) */
+html[data-theme="dawn"]{--bg-0:#FFF5EE;--cream:#8B3A58;--white:#4A3442;--muted:#8C6E7F;--lavender:#C65F7B;--lavender-2:#B2647C;--pink:#C65F7B;--gold:#DE9F3F;--ink:#3E2A37;--acc:#C65F7B;--acc-deep:#8B3A58;--acc-soft:#F2B5C3;--acc-rgb:198, 95, 123;--deep-rgb:139, 58, 88;--soft-rgb:242, 181, 195;--bg-rgb:255, 245, 238;--bg-top:#FFF5EE;--bg-mid:#FCE6E4;--bg-bot:#F3DDEE;--moon-1:#F7D3DB;--moon-2:#DE8EA3;--env-back-1:#F5C8D2;--env-back-2:#F2B5C3;--env-front-1:#F7D3DB;--env-front-2:#EDABBA;--env-flap-1:#FAE3E8;--env-flap-2:#F4C0CC;--letter-text:#4A3442;--letter-soft:#C65F7B;--letter-big:#8B3A58;--sc-wall-1:#F6CBD2;--sc-wall-2:#F2BFCE;--sc-floor:#DB9AAB;--sc-sky-1:#8B3A58;--sc-sky-2:#BA5874;--sc-sky-3:#DA869B;--sc-frame:#B1526F;--sc-curtain-1:#E397AA;--sc-curtain-2:#EBA8B8;--sc-seat-1:#CB869A;--sc-seat-2:#DD9CAE;--sc-person:#682C42;--sc-stand:#A84C6A;}
+html[data-theme="lilac"]{--bg-0:#F8F5FF;--cream:#4E3994;--white:#3A3257;--muted:#7A7099;--lavender:#7C62C6;--lavender-2:#7B67B6;--pink:#7C62C6;--gold:#D9A13E;--ink:#2D2546;--acc:#7C62C6;--acc-deep:#4E3994;--acc-soft:#C7B8F0;--acc-rgb:124, 98, 198;--deep-rgb:78, 57, 148;--soft-rgb:199, 184, 240;--bg-rgb:248, 245, 255;--bg-top:#F8F5FF;--bg-mid:#EEE7FC;--bg-bot:#E3DBF6;--moon-1:#DDD4F6;--moon-2:#A591DD;--env-back-1:#D5CAF4;--env-back-2:#C7B8F0;--env-front-1:#DDD4F6;--env-front-2:#BEAEEB;--env-flap-1:#EAE4F9;--env-flap-2:#CFC3F2;--letter-text:#3A3257;--letter-soft:#7C62C6;--letter-big:#4E3994;--sc-wall-1:#D9CDF5;--sc-wall-2:#CEC1F2;--sc-floor:#AC9CDC;--sc-sky-1:#4E3994;--sc-sky-2:#735ABC;--sc-sky-3:#9E89D9;--sc-frame:#6C54B4;--sc-curtain-1:#AD9AE1;--sc-curtain-2:#BCABEA;--sc-seat-1:#9988CD;--sc-seat-2:#AF9FDE;--sc-person:#3A2B6F;--sc-stand:#654EAD;}
+html[data-theme="ocean"]{--bg-0:#F3F9FF;--cream:#234E8A;--white:#2A3A52;--muted:#6A7E97;--lavender:#3C78C4;--lavender-2:#4C7AB4;--pink:#3C78C4;--gold:#D99A35;--ink:#1E2C40;--acc:#3C78C4;--acc-deep:#234E8A;--acc-soft:#A8C8EE;--acc-rgb:60, 120, 196;--deep-rgb:35, 78, 138;--soft-rgb:168, 200, 238;--bg-rgb:243, 249, 255;--bg-top:#F3F9FF;--bg-mid:#E2EFFC;--bg-bot:#D6E5F7;--moon-1:#CBDEF5;--moon-2:#77A4DB;--env-back-1:#BED6F2;--env-back-2:#A8C8EE;--env-front-1:#CBDEF5;--env-front-2:#9BBEE9;--env-flap-1:#DEEAF9;--env-flap-2:#B5D0F1;--letter-text:#2A3A52;--letter-soft:#3C78C4;--letter-big:#234E8A;--sc-wall-1:#C2DAF4;--sc-wall-2:#B4CFF0;--sc-floor:#8BADD8;--sc-sky-1:#234E8A;--sc-sky-2:#3770B8;--sc-sky-3:#6D9CD7;--sc-frame:#3369B0;--sc-curtain-1:#82ACDF;--sc-curtain-2:#98BCE8;--sc-seat-1:#759AC8;--sc-seat-2:#8DB0DA;--sc-person:#1A3A68;--sc-stand:#3063A7;}
+html[data-theme="sage"]{--bg-0:#F4FAF5;--cream:#24614B;--white:#2A433B;--muted:#6A887C;--lavender:#3D8B6E;--lavender-2:#4D8A73;--pink:#3D8B6E;--gold:#D19A38;--ink:#203530;--acc:#3D8B6E;--acc-deep:#24614B;--acc-soft:#A6D5C0;--acc-rgb:61, 139, 110;--deep-rgb:36, 97, 75;--soft-rgb:166, 213, 192;--bg-rgb:244, 250, 245;--bg-top:#F4FAF5;--bg-mid:#E4F2E9;--bg-bot:#D8ECE4;--moon-1:#CAE6D9;--moon-2:#77B49B;--env-back-1:#BCE0D0;--env-back-2:#A6D5C0;--env-front-1:#CAE6D9;--env-front-2:#99CCB6;--env-flap-1:#DDEFE7;--env-flap-2:#B3DBC9;--letter-text:#2A433B;--letter-soft:#3D8B6E;--letter-big:#24614B;--sc-wall-1:#C2E2D2;--sc-wall-2:#B2DBC9;--sc-floor:#89BBA6;--sc-sky-1:#24614B;--sc-sky-2:#388367;--sc-sky-3:#6CAC93;--sc-frame:#347C62;--sc-curtain-1:#81BBA3;--sc-curtain-2:#96CAB4;--sc-seat-1:#75A994;--sc-seat-2:#8CBEA9;--sc-person:#1B4938;--sc-stand:#30765C;}
+html[data-theme="golden"]{--bg-0:#FFF8EC;--cream:#954A1C;--white:#4B3324;--muted:#8D705B;--lavender:#CF773A;--lavender-2:#B87546;--pink:#CF773A;--gold:#C98A22;--ink:#3F2A1B;--acc:#CF773A;--acc-deep:#954A1C;--acc-soft:#F3BF8E;--acc-rgb:207, 119, 58;--deep-rgb:149, 74, 28;--soft-rgb:243, 191, 142;--bg-rgb:255, 248, 236;--bg-top:#FFF8EC;--bg-mid:#FDEBD4;--bg-bot:#F9DCCC;--moon-1:#F8D9BB;--moon-2:#E39F68;--env-back-1:#F6CFAA;--env-back-2:#F3BF8E;--env-front-1:#F8D9BB;--env-front-2:#EFB684;--env-flap-1:#FAE7D4;--env-flap-2:#F5C99F;--letter-text:#4B3324;--letter-soft:#CF773A;--letter-big:#954A1C;--sc-wall-1:#F8D3AE;--sc-wall-2:#F4C69E;--sc-floor:#DEA575;--sc-sky-1:#954A1C;--sc-sky-2:#C36E34;--sc-sky-3:#DF9760;--sc-frame:#BB6730;--sc-curtain-1:#E6A671;--sc-curtain-2:#EEB481;--sc-seat-1:#CF9363;--sc-seat-2:#E0A877;--sc-person:#703815;--sc-stand:#B2602B;}
+
+html[data-theme]:not([data-theme="midnight"]), html[data-theme]:not([data-theme="midnight"]) body { background: var(--bg-top); }
+html[data-theme]:not([data-theme="midnight"]) .sky {
+  background:
+    radial-gradient(110% 70% at 85% -5%, rgba(var(--soft-rgb), .55) 0%, transparent 60%),
+    radial-gradient(90% 60% at -10% 105%, rgba(var(--acc-rgb), .14) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+}
+html[data-theme]:not([data-theme="midnight"]) .cloud {
+  opacity: .95;
+  background:
+    radial-gradient(closest-side at 30% 60%, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(closest-side at 55% 45%, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(closest-side at 78% 62%, rgba(255, 255, 255, .6), transparent);
+}
+html[data-theme]:not([data-theme="midnight"]) .cloud-2 { opacity: .75; }
+html[data-theme]:not([data-theme="midnight"]) .cloud-3 { opacity: .65; }
+html[data-theme]:not([data-theme="midnight"]) .moon {
+  background:
+    radial-gradient(circle at 36% 40%, rgba(var(--acc-rgb), .10) 0, transparent 11%),
+    radial-gradient(circle at 62% 66%, rgba(var(--acc-rgb), .08) 0, transparent 13%),
+    radial-gradient(circle at 66% 30%, rgba(var(--acc-rgb), .07) 0, transparent 8%),
+    radial-gradient(circle at 36% 34%, #FFFFFF 0%, var(--moon-1) 50%, var(--moon-2) 100%);
+  box-shadow: 0 0 30px 6px rgba(255, 255, 255, .85), 0 0 110px 34px rgba(var(--soft-rgb), .5);
+}
+html[data-theme]:not([data-theme="midnight"]) .moon-halo { background: radial-gradient(circle, rgba(255, 255, 255, .75) 0%, rgba(var(--soft-rgb), .25) 40%, transparent 68%); }
+html[data-theme]:not([data-theme="midnight"]) .moonlight { background: radial-gradient(circle at var(--bx, 74%) var(--by, 18%), rgba(255, 255, 255, .8) 0%, rgba(var(--soft-rgb), .35) 30%, transparent 65%); }
+html[data-theme]:not([data-theme="midnight"]) .grain { opacity: .035; }
+html[data-theme]:not([data-theme="midnight"]) body.stars-on .sky { filter: saturate(1.15) brightness(1.02); }
+
+html[data-theme]:not([data-theme="midnight"]) .topbar { background: linear-gradient(180deg, rgba(var(--bg-rgb), .9), rgba(var(--bg-rgb), 0)); }
+html[data-theme]:not([data-theme="midnight"]) .icon-btn:hover { background: rgba(var(--acc-rgb), .1); }
+html[data-theme]:not([data-theme="midnight"]) .progress i { background: rgba(var(--acc-rgb), .22); }
+html[data-theme]:not([data-theme="midnight"]) .progress i.done { background: rgba(var(--acc-rgb), .55); }
+html[data-theme]:not([data-theme="midnight"]) .progress i.current { background: var(--acc); box-shadow: 0 0 10px 2px rgba(var(--acc-rgb), .35); }
+
+html[data-theme]:not([data-theme="midnight"]) .btn-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--acc) 0%, var(--acc-deep) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22) inset, 0 12px 30px -10px rgba(var(--acc-rgb), .6);
+}
+html[data-theme]:not([data-theme="midnight"]) .btn-ghost { color: var(--acc-deep); background: rgba(var(--acc-rgb), .06); box-shadow: 0 0 0 1px rgba(var(--acc-rgb), .35) inset; }
+html[data-theme]:not([data-theme="midnight"]) .btn-soft { color: #FFFFFF; background: linear-gradient(135deg, var(--acc-soft), var(--acc)); box-shadow: 0 10px 26px -10px rgba(var(--acc-rgb), .6); }
+@media (hover: hover) {
+  html[data-theme]:not([data-theme="midnight"]) .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 16px 36px -10px rgba(var(--acc-rgb), .7); }
+  html[data-theme]:not([data-theme="midnight"]) .btn-ghost:hover { background: rgba(var(--acc-rgb), .12); }
+  html[data-theme]:not([data-theme="midnight"]) .btn-soft:hover { box-shadow: 0 14px 30px -10px rgba(var(--acc-rgb), .75); }
+}
+html[data-theme]:not([data-theme="midnight"]) .miss-big { text-shadow: 0 0 40px rgba(var(--acc-rgb), .18); }
+
+html[data-theme]:not([data-theme="midnight"]) .bubble {
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 0 0 1px rgba(var(--acc-rgb), .16) inset, 0 12px 28px -16px rgba(var(--deep-rgb), .35);
+}
+html[data-theme]:not([data-theme="midnight"]) .bubble:nth-child(even) { background: linear-gradient(135deg, rgba(var(--soft-rgb), .55), rgba(255, 255, 255, .78)); }
+html[data-theme]:not([data-theme="midnight"]) .bubble-time { color: rgba(var(--acc-rgb), .75); }
+html[data-theme]:not([data-theme="midnight"]) .typing { background: rgba(255, 255, 255, .75); box-shadow: 0 0 0 1px rgba(var(--acc-rgb), .15) inset; }
+
+html[data-theme]:not([data-theme="midnight"]) .polaroid {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EE 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 40px -20px rgba(var(--deep-rgb), .4), 0 0 40px -14px rgba(var(--soft-rgb), .6);
+}
+html[data-theme]:not([data-theme="midnight"]) .polaroid.zoomed { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 34px 60px -18px rgba(var(--deep-rgb), .5), 0 0 60px -10px rgba(var(--soft-rgb), .8); }
+html[data-theme]:not([data-theme="midnight"]) .tape { background: rgba(var(--soft-rgb), .7); box-shadow: 0 2px 6px rgba(var(--deep-rgb), .12); }
+html[data-theme]:not([data-theme="midnight"]) .memory:nth-child(2) .tape { background: rgba(var(--acc-rgb), .32); }
+html[data-theme]:not([data-theme="midnight"]) .photo { background: linear-gradient(160deg, var(--acc-soft) 0%, var(--acc) 100%); }
+html[data-theme]:not([data-theme="midnight"]) .photo-ph { background: radial-gradient(circle at 70% 25%, rgba(255, 255, 255, .45), transparent 40%), radial-gradient(circle at 20% 90%, rgba(var(--deep-rgb), .18), transparent 45%); }
+html[data-theme]:not([data-theme="midnight"]) .photo-ph svg { color: #FFFFFF; }
+html[data-theme]:not([data-theme="midnight"]) .cap-desc { color: var(--muted); }
+
+html[data-theme]:not([data-theme="midnight"]) .window-scene { box-shadow: 0 0 0 1px rgba(var(--acc-rgb), .14), 0 40px 80px -30px rgba(var(--deep-rgb), .45), 0 0 80px -20px rgba(246, 184, 120, .3); }
+html[data-theme]:not([data-theme="midnight"]) #wall stop:nth-child(1) { stop-color: var(--sc-wall-1); }
+html[data-theme]:not([data-theme="midnight"]) #wall stop:nth-child(2) { stop-color: var(--sc-wall-2); }
+html[data-theme]:not([data-theme="midnight"]) #nightSky stop:nth-child(1) { stop-color: var(--sc-sky-1); }
+html[data-theme]:not([data-theme="midnight"]) #nightSky stop:nth-child(2) { stop-color: var(--sc-sky-2); }
+html[data-theme]:not([data-theme="midnight"]) #nightSky stop:nth-child(3) { stop-color: var(--sc-sky-3); }
+html[data-theme]:not([data-theme="midnight"]) #curtain stop:nth-child(1) { stop-color: var(--sc-curtain-1); }
+html[data-theme]:not([data-theme="midnight"]) #curtain stop:nth-child(2) { stop-color: var(--sc-curtain-2); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene rect[fill="#100d26"] { fill: var(--sc-floor); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene [stroke="#2f2a63"] { stroke: var(--sc-frame); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene rect[fill="#2f2a63"] { fill: var(--sc-frame); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene rect[fill="#3b336f"] { fill: var(--sc-seat-1); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene rect[fill="#211c45"] { fill: var(--sc-seat-2); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene .person { fill: var(--sc-person); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene .person [stroke] { stroke: var(--sc-person); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene rect[fill="#2b2650"], html[data-theme]:not([data-theme="midnight"]) .window-scene ellipse[fill="#2b2650"] { fill: var(--sc-stand); }
+html[data-theme]:not([data-theme="midnight"]) .window-scene .mug rect { fill: #FFFFFF; }
+html[data-theme]:not([data-theme="midnight"]) .window-scene .mug path:not(.steam) { stroke: #FFFFFF; }
+html[data-theme]:not([data-theme="midnight"]) .win-clouds { fill: #FFFFFF; }
+
+html[data-theme]:not([data-theme="midnight"]) .lines.distance .line:last-child { text-shadow: 0 0 30px rgba(var(--acc-rgb), .15); }
+
+html[data-theme]:not([data-theme="midnight"]) .envelope::before { background: radial-gradient(closest-side, rgba(var(--soft-rgb), .6), transparent); }
+html[data-theme]:not([data-theme="midnight"]) .env-back { background: linear-gradient(160deg, var(--env-back-1) 0%, var(--env-back-2) 100%); box-shadow: 0 30px 50px -24px rgba(var(--deep-rgb), .45); }
+html[data-theme]:not([data-theme="midnight"]) .env-front { background: linear-gradient(170deg, var(--env-front-1) 0%, var(--env-front-2) 100%); }
+html[data-theme]:not([data-theme="midnight"]) .env-flap { background: linear-gradient(180deg, var(--env-flap-1) 0%, var(--env-flap-2) 100%); }
+html[data-theme]:not([data-theme="midnight"]) .env-seal { background: radial-gradient(circle at 35% 30%, var(--acc-soft), var(--acc)); box-shadow: 0 4px 12px rgba(var(--deep-rgb), .35), 0 0 0 3px rgba(255, 255, 255, .3) inset; }
+html[data-theme]:not([data-theme="midnight"]) .env-letter i { background: rgba(var(--deep-rgb), .12); }
+
+html[data-theme]:not([data-theme="midnight"]) .letter {
+  background: radial-gradient(120% 60% at 0% 0%, rgba(var(--soft-rgb), .3), transparent 60%), linear-gradient(180deg, #FFFDF8 0%, #FBF5EA 100%);
+  box-shadow: 0 40px 70px -30px rgba(var(--deep-rgb), .35), 0 0 70px -20px rgba(var(--soft-rgb), .7);
+}
+html[data-theme]:not([data-theme="midnight"]) .letter-body p { color: var(--letter-text); }
+html[data-theme]:not([data-theme="midnight"]) .letter-body p.pause { color: var(--letter-soft); }
+html[data-theme]:not([data-theme="midnight"]) .letter-miss { color: var(--letter-big); }
+html[data-theme]:not([data-theme="midnight"]) .hug-done { color: var(--letter-soft); }
+
+html[data-theme]:not([data-theme="midnight"]) .fly-heart svg { filter: drop-shadow(0 0 8px rgba(var(--soft-rgb), .9)); }
+html[data-theme]:not([data-theme="midnight"]) .fly-heart.cream svg { fill: var(--acc-soft); }
+html[data-theme]:not([data-theme="midnight"]) .fly-heart.lav svg { fill: var(--acc-deep); }
+html[data-theme]:not([data-theme="midnight"]) .big-hug svg { fill: rgba(var(--acc-rgb), .45); filter: drop-shadow(0 0 30px rgba(var(--soft-rgb), .9)); }
+
+html[data-theme]:not([data-theme="midnight"]) #mhGlow stop:nth-child(1) { stop-color: #FFFFFF; stop-opacity: .8; }
+html[data-theme]:not([data-theme="midnight"]) #mhGlow stop:nth-child(2), html[data-theme]:not([data-theme="midnight"]) #mhGlow stop:nth-child(3) { stop-color: var(--acc-soft); }
+html[data-theme]:not([data-theme="midnight"]) #mhMoon stop:nth-child(1) { stop-color: var(--moon-1); }
+html[data-theme]:not([data-theme="midnight"]) #mhMoon stop:nth-child(2) { stop-color: var(--moon-2); }
+html[data-theme]:not([data-theme="midnight"]) #mhHeart stop:nth-child(1) { stop-color: var(--acc); }
+html[data-theme]:not([data-theme="midnight"]) #mhHeart stop:nth-child(2) { stop-color: var(--acc-deep); }
+html[data-theme]:not([data-theme="midnight"]) .secret-star svg { opacity: .8; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9)); }
+
+html[data-theme]:not([data-theme="midnight"]) .c-line { stroke: rgba(var(--acc-rgb), .55); }
+html[data-theme]:not([data-theme="midnight"]) .c-stars circle { fill: var(--acc); filter: drop-shadow(0 0 4px rgba(var(--soft-rgb), 1)); }
+html[data-theme]:not([data-theme="midnight"]) .c-stars circle.gold { fill: var(--gold); }
+html[data-theme]:not([data-theme="midnight"]) .final-big { text-shadow: 0 0 40px rgba(var(--soft-rgb), .6), 0 0 90px rgba(var(--acc-rgb), .18); }
+
+html[data-theme]:not([data-theme="midnight"]) .brand { color: var(--muted); }
+html[data-theme]:not([data-theme="midnight"]) .brand-link { color: rgba(var(--acc-rgb), .8); }
+html[data-theme]:not([data-theme="midnight"]) .brand-link:hover { color: var(--acc-deep); border-bottom-color: rgba(var(--acc-rgb), .4); }
+html[data-theme]:not([data-theme="midnight"]) .replay { color: var(--muted); }
+html[data-theme]:not([data-theme="midnight"]) .replay:hover { color: var(--acc); }
+html[data-theme]:not([data-theme="midnight"]) .ps-note { background: linear-gradient(135deg, #FFFFFF, rgba(var(--soft-rgb), .45)); box-shadow: 0 24px 50px -16px rgba(var(--deep-rgb), .35), 0 0 40px -10px rgba(var(--soft-rgb), .7); }
+html[data-theme]:not([data-theme="midnight"]) .ps-close { color: var(--acc); }
+
+
+</style>
+<script>
+/* ==========================================================
+   DilSeCraft host bridge (built by scripts/build-miss-you-sky-template.py)
+   ========================================================== */
+(function () {
+  var THEMES = ["dawn", "lilac", "ocean", "sage", "golden", "midnight"];
+  var META = {"dawn": "#FFF5EE", "lilac": "#F8F5FF", "ocean": "#F3F9FF", "sage": "#F4FAF5", "golden": "#FFF8EC", "midnight": "#070a20"};
+  var PALETTES = {"dawn": {"star": "#DA869B", "gold": "#DE9F3F", "parts": ["#F2B5C3", "#C65F7B", "#FFFFFF"]}, "lilac": {"star": "#9E89D9", "gold": "#D9A13E", "parts": ["#C7B8F0", "#7C62C6", "#FFFFFF"]}, "ocean": {"star": "#6D9CD7", "gold": "#D99A35", "parts": ["#A8C8EE", "#3C78C4", "#FFFFFF"]}, "sage": {"star": "#6CAC93", "gold": "#D19A38", "parts": ["#A6D5C0", "#3D8B6E", "#FFFFFF"]}, "golden": {"star": "#DF9760", "gold": "#C98A22", "parts": ["#F3BF8E", "#CF773A", "#FFFFFF"]}};
+  var DEFAULT_THEME = "dawn";
+  window.__mskyTheme = function (t) {
+    t = THEMES.indexOf(t) > -1 ? t : DEFAULT_THEME;
+    document.documentElement.setAttribute('data-theme', t);
+    window.__mynPalette = PALETTES[t] || null;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m && META[t]) m.setAttribute('content', META[t]);
+  };
+
+  var hosted = !!(window.__GIFT_TOKEN__ || window.__GIFT_PREVIEW__ || window.__GIFT_DEMO__);
+  window.__MSKY_HOSTED__ = hosted;
+  window.__mskyTheme(hosted ? String((window.__GIFT_CFG__ || {}).theme || '') : DEFAULT_THEME);
+  if (!hosted) return;
+
+  var DEMO_PHOTOS = [1, 2, 3].map(function (n) {
+    return '/assets/gifts/miss-you-sky/memories/memory-' + n + '.webp';
+  });
+  function str(v) { return typeof v === 'string' ? v.trim() : ''; }
+  function list(v) {
+    if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } }
+    return Array.isArray(v) ? v : [];
+  }
+  function lines(v) { return list(v).map(str).filter(Boolean); }
+
+  /* The saved gift as giftData overrides. Blank values are left out so the
+     file keeps its own wording. */
+  function presetFrom(c) {
+    c = c || {};
+    var p = c.msky_payload;
+    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
+    if (!p || typeof p !== 'object' || Array.isArray(p)) p = {};
+
+    var out = { step2: {}, step4: {}, step5: {}, step6: {} };
+    if (str(c.to)) out.recipientName = str(c.to);
+    if (str(c.from)) out.senderName = str(c.from);
+    if (str(p.intro)) out.introMessage = str(p.intro);
+    if (str(p.finalMessage)) out.finalMessage = str(p.finalMessage);
+    if (lines(p.bubbles).length) out.step2.bubbles = lines(p.bubbles);
+    if (lines(p.hereLines).length) out.step4.lines = lines(p.hereLines);
+    if (lines(p.distance).length) out.step4.distance = lines(p.distance);
+    if (lines(p.letter).length) out.step5.letter = lines(p.letter);
+    if (lines(p.promises).length) out.step6.promises = lines(p.promises);
+    if (str(p.secret)) out.step6.secret = str(p.secret);
+
+    /* polaroids: words from the payload, pictures from the photo grid; with
+       no photo at all they wear DilSeCraft's demo pictures */
+    var words = list(p.memories);
+    var photos = list(c.photos).map(function (u) {
+      return typeof u === 'string' ? u : (u && u.src) || '';
+    }).filter(Boolean);
+    var demo = !photos.length;
+    out.__memories = [0, 1, 2].map(function (i) {
+      var w = words[i] || {};
+      return { title: str(w.title), description: str(w.description), image: demo ? DEMO_PHOTOS[i] : (photos[i] || '') };
+    });
+
+    out.music = str(c.song_url);
+    return out;
+  }
+
+  window.__MSKY_PRESET__ = presetFrom(window.__GIFT_CFG__ || {});
+
+  /* the builder repaints the theme at once; words reload the preview */
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (d.type === 'vault-live' && d.payload && typeof d.payload.theme === 'string') {
+      window.__mskyTheme(d.payload.theme);
+    }
+  });
+})();
+</script>
+</head>
+<body data-step="1">
+
+  <!-- ============ NIGHT SKY BACKGROUND ============ -->
+  <div class="sky" aria-hidden="true">
+    <canvas class="stars" id="stars"></canvas>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="moon" id="moon"><span class="moon-halo"></span></div>
+    <div class="moonlight" id="moonlight"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ============ TOP BAR / PROGRESS ============ -->
+  <header class="topbar">
+    <button class="icon-btn back-btn" id="backBtn" type="button" aria-label="Go back to the previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="progress" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="topbar-right">
+      <p class="count" id="count" aria-live="polite"><span class="visually-hidden">Page </span><span id="countNow">01</span> / 06</p>
+      <button class="icon-btn music-toggle" id="musicToggle" type="button" aria-label="Pause music" aria-pressed="true" hidden>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="gift">
+
+    <!-- ============ STEP 1 — HEY… ============ -->
+    <section class="step step-1 is-active" data-step="1" aria-labelledby="h1">
+      <div class="wrap">
+        <h1 id="h1" class="hey" tabindex="-1" data-r data-text="step1.hey"></h1>
+        <p class="miss-big" data-r data-text="step1.missYou"></p>
+        <p class="soft" data-r data-text="introMessage"></p>
+        <div class="actions" data-r>
+          <button class="btn btn-primary" type="button" id="comeCloser" data-text="step1.button"></button>
+          <button class="btn btn-ghost" type="button" id="musicStart" data-text="step1.musicButton" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 2 — YOU KNOW WHAT? ============ -->
+    <section class="step step-2" data-step="2" aria-labelledby="h2" hidden>
+      <div class="wrap">
+        <h2 id="h2" class="h-display" tabindex="-1" data-r data-text="step2.heading"></h2>
+        <ul class="bubbles" id="bubbles" aria-live="polite"></ul>
+        <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="after-bubbles">
+          <p class="whisper" data-r data-text="step2.honestly"></p>
+          <p class="lead serif-italic" data-r data-text="step2.littleThings"></p>
+        </div>
+        <div class="actions" data-r>
+          <button class="btn btn-primary" type="button" data-goto="3" data-text="step2.button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 3 — THE LITTLE THINGS ============ -->
+    <section class="step step-3" data-step="3" aria-labelledby="h3" hidden>
+      <div class="wrap wrap-wide">
+        <h2 id="h3" class="h-display" tabindex="-1" data-r data-text="step3.heading"></h2>
+        <p class="soft" data-r data-text="step3.subtitle"></p>
+        <ul class="memories" id="memories"></ul>
+        <div class="actions" data-r>
+          <button class="btn btn-primary" type="button" data-goto="4" data-text="step3.button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 4 — IF YOU WERE HERE… ============ -->
+    <section class="step step-4" data-step="4" aria-labelledby="h4" hidden>
+      <div class="wrap wrap-wide split">
+        <div class="scene" data-r>
+          <svg class="window-scene" viewBox="0 0 400 420" role="img" aria-label="Someone sitting by a window at night, looking at the moon, with a warm lamp glowing in the room">
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1c1a44"/>
+                <stop offset="1" stop-color="#14112f"/>
+              </linearGradient>
+              <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b1236"/>
+                <stop offset="0.6" stop-color="#232a6e"/>
+                <stop offset="1" stop-color="#3b3384"/>
+              </linearGradient>
+              <radialGradient id="moonGlowS" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#fff6dc" stop-opacity="0.65"/>
+                <stop offset="1" stop-color="#fff6dc" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffd59a" stop-opacity="0.55"/>
+                <stop offset="0.45" stop-color="#f6b878" stop-opacity="0.18"/>
+                <stop offset="1" stop-color="#f6b878" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e9e4ff" stop-opacity="0.16"/>
+                <stop offset="1" stop-color="#e9e4ff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3a3270"/>
+                <stop offset="1" stop-color="#4c4290"/>
+              </linearGradient>
+              <clipPath id="windowClip"><path d="M140 280 V144 A100 100 0 0 1 340 144 V280 Z"/></clipPath>
+            </defs>
+
+            <!-- room -->
+            <rect width="400" height="420" fill="url(#wall)"/>
+            <rect y="338" width="400" height="82" fill="#100d26"/>
+
+            <!-- lamp glow -->
+            <circle class="lamp-glow" cx="70" cy="190" r="150" fill="url(#lampGlow)"/>
+
+            <!-- window: night outside -->
+            <g clip-path="url(#windowClip)">
+              <rect x="140" y="44" width="200" height="236" fill="url(#nightSky)"/>
+              <circle cx="292" cy="104" r="64" fill="url(#moonGlowS)"/>
+              <circle cx="292" cy="104" r="22" fill="#fbf3dd"/>
+              <circle cx="285" cy="98" r="4" fill="#ece0bf" opacity="0.6"/>
+              <circle cx="298" cy="112" r="3" fill="#ece0bf" opacity="0.5"/>
+              <g class="win-stars" fill="#fff">
+                <circle cx="170" cy="86" r="1.2"/><circle cx="210" cy="70" r="0.9"/><circle cx="238" cy="120" r="1.1"/>
+                <circle cx="186" cy="140" r="0.8"/><circle cx="320" cy="160" r="1"/><circle cx="252" cy="78" r="0.8"/>
+                <circle cx="166" cy="190" r="0.9"/><circle cx="324" cy="62" r="0.8"/>
+                <circle cx="230" cy="170" r="1.3" fill="#f2d48c"/>
+              </g>
+              <g class="win-clouds" fill="#c9c3f5">
+                <g opacity="0.22"><ellipse cx="190" cy="214" rx="44" ry="12"/><ellipse cx="214" cy="204" rx="26" ry="12"/></g>
+                <g opacity="0.16"><ellipse cx="300" cy="244" rx="50" ry="11"/><ellipse cx="282" cy="236" rx="24" ry="10"/></g>
+              </g>
+            </g>
+            <!-- window frame -->
+            <path d="M140 280 V144 A100 100 0 0 1 340 144 V280 Z" fill="none" stroke="#2f2a63" stroke-width="10" stroke-linejoin="round"/>
+            <line x1="240" y1="44" x2="240" y2="280" stroke="#2f2a63" stroke-width="5"/>
+            <line x1="140" y1="168" x2="340" y2="168" stroke="#2f2a63" stroke-width="5"/>
+
+            <!-- moonlight beam on floor -->
+            <polygon points="150,290 330,290 380,420 110,420" fill="url(#beam)"/>
+
+            <!-- curtain -->
+            <path d="M344 30 C 352 120, 334 220, 352 330 L 382 330 C 372 220, 384 110, 378 30 Z" fill="url(#curtain)" opacity="0.9"/>
+            <rect x="120" y="26" width="270" height="6" rx="3" fill="#2f2a63"/>
+
+            <!-- window seat -->
+            <rect x="112" y="282" width="256" height="18" rx="7" fill="#3b336f"/>
+            <rect x="120" y="298" width="240" height="44" rx="4" fill="#211c45"/>
+
+            <!-- person, sitting, hugging knees, looking at the moon -->
+            <g class="person" fill="#0c0a1f">
+              <path d="M166 244 C 150 254 146 276 150 286 L 200 286 C 197 270 190 256 182 246 Z"/>
+              <path d="M176 286 L 214 248 Q 225 240 231 251 L 242 286 Z"/>
+              <path d="M181 250 Q 198 268 224 258" fill="none" stroke="#0c0a1f" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="178" cy="228" r="17"/>
+              <circle cx="166" cy="215" r="8"/>
+            </g>
+            <!-- moon rim light on the person -->
+            <path d="M193 222 Q 196 232 190 241" fill="none" stroke="#e6e1ff" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
+
+            <!-- mug with steam -->
+            <g class="mug">
+              <rect x="300" y="266" width="18" height="17" rx="3" fill="#c9c3f5" opacity="0.85"/>
+              <path d="M318 270 q 7 0 7 6 q 0 6 -7 6" fill="none" stroke="#c9c3f5" stroke-opacity="0.85" stroke-width="2.4"/>
+              <path class="steam s1" d="M305 260 q -4 -6 0 -12 q 4 -6 0 -12" fill="none" stroke="#e9e4ff" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="steam s2" d="M313 260 q -4 -6 0 -12 q 4 -6 0 -12" fill="none" stroke="#e9e4ff" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+
+            <!-- floor lamp -->
+            <rect x="68" y="190" width="3" height="150" fill="#2b2650"/>
+            <ellipse cx="70" cy="340" rx="20" ry="4" fill="#2b2650"/>
+            <path d="M48 186 L 92 186 L 82 152 L 58 152 Z" fill="#f6c98a"/>
+            <path d="M48 186 L 92 186" stroke="#ffe3b5" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="split-text">
+          <h2 id="h4" class="h-display" tabindex="-1" data-r data-text="step4.heading"></h2>
+          <div class="lines" id="wereHereLines"></div>
+          <div class="lines distance" id="distanceLines"></div>
+          <div class="actions" data-r>
+            <button class="btn btn-primary" type="button" data-goto="5" data-text="step4.button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 5 — SEND A LITTLE LOVE ============ -->
+    <section class="step step-5" data-step="5" aria-labelledby="h5" hidden>
+      <div class="wrap">
+        <h2 id="h5" class="h-display" tabindex="-1" data-r data-text="step5.heading"></h2>
+        <p class="soft" data-r data-text="step5.subtitle"></p>
+
+        <div class="envelope-stage" id="envelopeStage" data-r>
+          <button class="envelope" id="envelope" type="button" aria-label="Open the letter">
+            <span class="env-back"></span>
+            <span class="env-letter" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.4-4.5-9.4-9C1.2 8.4 2.9 4.6 6.5 4.6c2.1 0 3.5 1.1 4.5 2.6 1-1.5 2.4-2.6 4.5-2.6 3.6 0 5.3 3.8 3.9 6.9-2 4.5-9.4 9-7.4 9z"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="actions open-actions" data-r>
+          <button class="btn btn-primary" type="button" id="openLetter" data-text="step5.openButton"></button>
+        </div>
+
+        <article class="letter" id="letter" hidden>
+          <p class="letter-greeting" data-r id="letterGreeting"></p>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="letter-miss" data-r data-text="step5.missYou"></p>
+          <div class="hug-wrap" data-r>
+            <button class="btn btn-soft" type="button" id="hugBtn" data-text="step5.hugButton"></button>
+            <p class="hug-done" id="hugDone" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <div class="actions" id="toStep6" data-r>
+          <button class="btn btn-primary" type="button" data-goto="6" data-text="step5.nextButton"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 6 — UNTIL WE MEET AGAIN ============ -->
+    <section class="step step-6" data-step="6" aria-labelledby="h6" hidden>
+      <div class="wrap">
+        <div class="moonheart" data-r>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <mask id="crescent">
+                <rect width="200" height="200" fill="#000"/>
+                <circle cx="96" cy="104" r="66" fill="#fff"/>
+                <circle cx="126" cy="86" r="58" fill="#000"/>
+              </mask>
+              <radialGradient id="mhGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#f7efd9" stop-opacity="0.45"/>
+                <stop offset="0.5" stop-color="#b9b0ff" stop-opacity="0.12"/>
+                <stop offset="1" stop-color="#b9b0ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mhMoon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffaf0"/>
+                <stop offset="1" stop-color="#e8dcbc"/>
+              </linearGradient>
+              <linearGradient id="mhHeart" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8c9d6"/>
+                <stop offset="1" stop-color="#f3a9be"/>
+              </linearGradient>
+            </defs>
+            <circle class="mh-glow" cx="100" cy="100" r="100" fill="url(#mhGlow)"/>
+            <rect width="200" height="200" fill="url(#mhMoon)" mask="url(#crescent)"/>
+            <g class="mh-heart">
+              <path transform="translate(104 78) scale(2.1)" d="M12 20.5s-7.4-4.5-9.4-9C1.2 8.4 2.9 4.6 6.5 4.6c2.1 0 3.5 1.1 4.5 2.6 1-1.5 2.4-2.6 4.5-2.6 3.6 0 5.3 3.8 3.9 6.9-2 4.5-9.4 9-7.4 9z" fill="url(#mhHeart)"/>
+            </g>
+          </svg>
+          <!-- Secret: tap this tiny star 3 times -->
+          <button class="secret-star" id="secretStar" type="button" aria-label="A tiny star">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg>
+          </button>
+        </div>
+
+        <h2 id="h6" class="h-display" tabindex="-1" data-r data-text="step6.heading"></h2>
+        <div class="lines promises" id="promiseLines"></div>
+
+        <div class="ending">
+          <p class="to-line" data-r id="toLine"></p>
+          <div class="lines" id="endingLines"></div>
+          <p class="final-big" data-r data-text="step6.big"></p>
+          <p class="signature" data-r id="signature"></p>
+        </div>
+
+        <div class="actions" id="starsActions" data-r>
+          <button class="btn btn-primary" type="button" id="lookStars" data-text="step6.starsButton"></button>
+        </div>
+
+        <div class="sky-reveal" id="skyReveal" hidden>
+          <svg class="constellation" id="constellation" viewBox="0 0 200 180" aria-hidden="true">
+            <polyline class="c-line" pathLength="1" points="100,62 82,40 58,36 40,52 40,80 62,112 100,150 138,112 160,80 160,52 142,36 118,40 100,62"/>
+            <g class="c-stars">
+              <circle cx="100" cy="62" r="2.4"/><circle cx="82" cy="40" r="1.8"/><circle cx="58" cy="36" r="2.2"/>
+              <circle cx="40" cy="52" r="1.7"/><circle cx="40" cy="80" r="2"/><circle cx="62" cy="112" r="1.8"/>
+              <circle cx="100" cy="150" r="2.8" class="gold"/><circle cx="138" cy="112" r="1.8"/><circle cx="160" cy="80" r="2"/>
+              <circle cx="160" cy="52" r="1.7"/><circle cx="142" cy="36" r="2.2"/><circle cx="118" cy="40" r="1.8"/>
+            </g>
+          </svg>
+          <p class="same-sky" data-r data-text="step6.sameSky"></p>
+          <p class="goodnight" data-r data-text="step6.goodnight"></p>
+        </div>
+
+        <footer class="brand" id="brand" data-r>
+          <p data-text="step6.madeWith"></p>
+          <a class="brand-link" id="brandLink" href="" target="_blank" rel="noopener" data-text="step6.createOwn"></a>
+          <button class="replay" type="button" id="replay" data-text="step6.replay"></button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Secret P.S. note -->
+  <div class="ps-note" id="psNote" role="status" hidden>
+    <p id="psText"></p>
+    <button class="ps-close" id="psClose" type="button" aria-label="Close note">×</button>
+  </div>
+
+  <!-- Hug hearts layer -->
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  
+
+<script>
+/* =========================================================
+   ✏️  PERSONALIZE YOUR GIFT HERE
+   ---------------------------------------------------------
+   Only change the text between the quotes "like this".
+   {name}   → becomes the recipient's name
+   {sender} → becomes your name
+   Lines that end with "…" get a tiny pause before them.
+   ========================================================= */
+
+const giftData = {
+
+  recipientName: "Your Person",
+
+  senderName: "Your Name",
+
+  // Small line under "I miss you." on the first page
+  introMessage: "More than I probably say.",
+
+  memory1: {
+    title: "Your smile",
+    description: "I still remember how easily you could make my day.",
+    image: ""
+  },
+
+  memory2: {
+    title: "Our random conversations",
+    description: "I could talk to you for hours about absolutely nothing.",
+    image: ""
+  },
+
+  memory3: {
+    title: "That one moment",
+    description: "Some memories just refuse to fade.",
+    image: ""
+  },
+
+  // Last line of the ending on the final page
+  finalMessage: "But it doesn't change how much you mean to me.",
+
+  // Background music (leave "" to turn music off completely)
+  music: "",
+
+  // Where "Create your own gift" goes
+  brandUrl: "/gifts/miss-you",
+
+
+  /* ---------- Everything else on the page (optional to edit) ---------- */
+
+  step1: {
+    hey: "Hey…",
+    missYou: "I miss you.",
+    button: "Come closer 🌙",
+    musicButton: "Play this while you read 🎵"
+  },
+
+  step2: {
+    heading: "You know what I miss?",
+    bubbles: [
+      "Your random texts.",
+      "Your voice.",
+      "Your stupid jokes.",
+      "Talking to you about absolutely nothing.",
+      "Having you around."
+    ],
+    honestly: "Honestly…",
+    littleThings: "I miss the little things the most.",
+    button: "There's more…"
+  },
+
+  step3: {
+    heading: "It's the little things…",
+    subtitle: "Tap a photo to look a little closer.",
+    button: "Keep going →"
+  },
+
+  step4: {
+    heading: "If you were here…",
+    lines: [
+      "I'd probably annoy you.",
+      "We'd talk about random things.",
+      "We'd laugh at something stupid.",
+      "And somehow…",
+      "The night would feel a lot less lonely."
+    ],
+    distance: [
+      "Distance is weird.",
+      "You can be miles away…",
+      "And still be the closest person to my heart."
+    ],
+    button: "Almost there →"
+  },
+
+  step5: {
+    heading: "Since I can't be there…",
+    subtitle: "I'll send you a little piece of my heart instead.",
+    openButton: "Open it 💌",
+    greeting: "Hey {name}…",
+    letter: [
+      "I don't know if you realize how often you cross my mind.",
+      "Sometimes I see something funny and instinctively want to send it to you.",
+      "Sometimes I hear a song and think of you.",
+      "And sometimes…",
+      "I just wish you were here."
+    ],
+    missYou: "I miss you. ❤️",
+    hugButton: "Send a hug 🫂",
+    hugAgainButton: "Send another 🫂",
+    hugDone: "Hug delivered. Hopefully. 🥹",
+    nextButton: "One last thing →"
+  },
+
+  step6: {
+    heading: "Until I see you again…",
+    promises: [
+      "I'll keep missing you.",
+      "I'll keep saving little stories to tell you.",
+      "I'll keep looking forward to the next time we're together."
+    ],
+    to: "To {name},",
+    ending: [
+      "Distance may keep us apart for a while…"
+      // finalMessage is added after this automatically
+    ],
+    big: "I MISS YOU. ❤️",
+    signature: "— {sender}",
+    starsButton: "Look at the stars ✨",
+    sameSky: "Maybe we're looking at the same sky.",
+    goodnight: "Goodnight. ❤️",
+    secret: "P.S. I wish you were here right now. 🥺❤️",
+    madeWith: "Made with love on DilSeCraft ❤️",
+    createOwn: "Create your own gift → DilSeCraft",
+    replay: "Read it again ↺"
+  }
+};
+
+/* DilSeCraft: the saved gift over the defaults above */
+(function () {
+  if (!window.__MSKY_HOSTED__) return;
+  var p = window.__MSKY_PRESET__ || {};
+  Object.keys(p).forEach(function (k) {
+    if (k === '__memories') return;
+    if (/^step\d$/.test(k)) { Object.assign(giftData[k], p[k]); return; }
+    giftData[k] = p[k];
+  });
+  (p.__memories || []).forEach(function (m, i) {
+    var d = giftData['memory' + (i + 1)];
+    if (!d) return;
+    if (m.title) d.title = m.title;
+    if (m.description) d.description = m.description;
+    d.image = m.image || '';
+  });
+  giftData.brandUrl = '/gifts/miss-you';
+})();
+
+
+/* =========================================================
+   You don't need to edit anything below this line.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = reduced ? 0.2 : 1;
+  const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.4-4.5-9.4-9C1.2 8.4 2.9 4.6 6.5 4.6c2.1 0 3.5 1.1 4.5 2.6 1-1.5 2.4-2.6 4.5-2.6 3.6 0 5.3 3.8 3.9 6.9-2 4.5-9.4 9-7.4 9z"/></svg>';
+
+  const body = document.body;
+  const sections = $$(".step");
+  let current = 1;
+  let busy = false;
+  const visited = new Set();
+
+  /* ---------- text helpers ---------- */
+  const fmt = (str) =>
+    String(str == null ? "" : str)
+      .replace(/\{name\}/g, giftData.recipientName || "")
+      .replace(/\{sender\}/g, giftData.senderName || "");
+
+  const resolve = (path) =>
+    path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), giftData);
+
+  const isPause = (line) => /(…|\.\.\.)\s*$/.test(line);
+
+  function fillTexts() {
+    $$("[data-text]").forEach((el) => {
+      const val = resolve(el.dataset.text);
+      if (typeof val === "string") el.textContent = fmt(val);
+    });
+    if (giftData.recipientName) document.title = fmt("Hey {name}… 🌙");
+    $("#brandLink").href = giftData.brandUrl || "";
+    $("#letterGreeting").textContent = fmt(giftData.step5.greeting);
+    $("#toLine").textContent = fmt(giftData.step6.to);
+    $("#signature").textContent = fmt(giftData.step6.signature);
+    $("#psText").textContent = fmt(giftData.step6.secret);
+  }
+
+  function renderLines(container, lines, tag = "p", cls = "line") {
+    container.textContent = "";
+    (lines || []).forEach((txt) => {
+      const el = document.createElement(tag);
+      el.className = cls + (isPause(txt) ? " pause" : "");
+      el.setAttribute("data-r", "");
+      el.textContent = fmt(txt);
+      container.appendChild(el);
+    });
+  }
+
+  /* ---------- timers (cleared when page changes) ---------- */
+  let timers = [];
+  const later = (fn, ms) => {
+    const id = setTimeout(fn, ms * SPEED);
+    timers.push(id);
+    return id;
+  };
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+  const show = (el) => el && el.classList.add("in");
+
+  // run [element, waitBeforeIt] pairs one after another
+  function sequence(items, start = 0) {
+    let t = start;
+    items.forEach(([el, wait, fn]) => {
+      t += wait;
+      later(() => { show(el); if (fn) fn(); }, t);
+    });
+    return t;
+  }
+
+  /* =========================================================
+     STARRY SKY (canvas)
+     ========================================================= */
+  const Sky = (function () {
+    const canvas = $("#stars");
+    const ctx = canvas.getContext("2d");
+    const TAU = Math.PI * 2;
+    let w = 0, h = 0, lastW = 0;
+    let stars = [], parts = [];
+    let bright = 1, brightT = 1, drift = 0, driftT = 0;
+    let raf = null, last = 0;
+    const NIGHT = { star: "#ffffff", gold: "#f2d48c", parts: ["#c9c3f5", "#f4bfd0", "#f7efd9"] };
+    const PAL = () => window.__mynPalette || NIGHT;
+
+    function newPart(initial) {
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : h + 10,
+        vy: -(5 + Math.random() * 9),
+        sway: Math.random() * TAU,
+        r: 0.8 + Math.random() * 1.3,
+        a: 0.12 + Math.random() * 0.22,
+        ci: (Math.random() * 3) | 0
+      };
+    }
+
+    function build() {
+      const count = Math.min(240, Math.round((w * h) / 5200));
+      stars = Array.from({ length: count }, () => {
+        const big = Math.random() > 0.86;
+        return {
+          x: Math.random(),
+          y: Math.random(),
+          r: big ? 1 + Math.random() * 0.7 : 0.35 + Math.random() * 0.65,
+          a: 0.35 + Math.random() * 0.55,
+          sp: 0.35 + Math.random() * 1.3,
+          ph: Math.random() * TAU,
+          gold: Math.random() < 0.06,
+          depth: 0.3 + Math.random() * 0.7
+        };
+      });
+      parts = reduced ? [] : Array.from({ length: w < 700 ? 10 : 16 }, () => newPart(true));
+    }
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!stars.length || Math.abs(w - lastW) > 80) build();
+      lastW = w;
+      if (reduced) draw(0, 1);
+    }
+
+    function draw(t, dt) {
+      bright += (brightT - bright) * Math.min(1, dt * 0.8);
+      drift += (driftT - drift) * Math.min(1, dt * 1.1);
+      ctx.clearRect(0, 0, w, h);
+      const P = PAL();
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const tw = reduced ? 1 : 0.6 + 0.4 * Math.sin(t * s.sp + s.ph);
+        const alpha = Math.min(1, s.a * tw * bright);
+        const x = s.x * w;
+        const y = s.y * h + drift * s.depth;
+        const r = s.r * (1 + (bright - 1) * 0.45);
+        ctx.fillStyle = s.gold ? P.gold : P.star;
+        if (s.r > 1 || bright > 1.4) {
+          ctx.globalAlpha = alpha * 0.16;
+          ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, TAU); ctx.fill();
+        }
+        ctx.globalAlpha = alpha;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      }
+
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        p.y += p.vy * dt;
+        p.x += Math.sin(t * 0.5 + p.sway) * 0.12;
+        if (p.y < -12) parts[i] = newPart(false);
+        ctx.fillStyle = P.parts[p.ci % P.parts.length];
+        ctx.globalAlpha = p.a * 0.25;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, TAU); ctx.fill();
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(ts) {
+      const t = ts / 1000;
+      const dt = last ? Math.min(0.05, t - last) : 0.016;
+      last = t;
+      draw(t, dt);
+      raf = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      if (reduced) return;
+      raf = requestAnimationFrame(loop);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+        else if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
+      });
+    }
+
+    return {
+      start,
+      brighten(v) {
+        brightT = v;
+        if (reduced) { bright = v; draw(0, 1); }
+      },
+      driftTo(v) {
+        driftT = v;
+        if (reduced) { drift = v; draw(0, 1); }
+      }
+    };
+  })();
+
+  /* =========================================================
+     PROGRESS + NAVIGATION
+     ========================================================= */
+  const dots = $$(".progress i");
+  const countNow = $("#countNow");
+  const backBtn = $("#backBtn");
+
+  function updateProgress() {
+    dots.forEach((d, i) => {
+      d.classList.toggle("done", i < current - 1);
+      d.classList.toggle("current", i === current - 1);
+    });
+    countNow.textContent = String(current).padStart(2, "0");
+    const first = current === 1;
+    backBtn.setAttribute("aria-hidden", first ? "true" : "false");
+    backBtn.tabIndex = first ? -1 : 0;
+  }
+
+  function revealAll(section) {
+    $$("[data-r]", section).forEach(show);
+    $$(".bubble", section).forEach((b) => { b.hidden = false; show(b); });
+    $$(".memory", section).forEach(show);
+  }
+
+  ;window.__dscNav=function(a){return go(a)};function go(n) {
+    if (busy || n === current || n < 1 || n > 6) return;
+    busy = true;
+    clearTimers();
+    const from = sections[current - 1];
+    const to = sections[n - 1];
+    from.classList.remove("is-active");
+    from.classList.add("is-leaving");
+
+    setTimeout(() => {
+      from.hidden = true;
+      from.classList.remove("is-leaving");
+      current = n;
+      body.dataset.step = String(n);
+      updateProgress();
+      to.hidden = false;
+      to.classList.add("is-active");
+      window.scrollTo(0, 0);
+      const heading = $("h1, h2", to);
+      if (heading) heading.focus({ preventScroll: true });
+      enter(n);
+      busy = false;
+      reportStep();
+    }, reduced ? 60 : 650);
+  }
+
+  function enter(n) {
+    const section = sections[n - 1];
+    if (visited.has(n)) { revealAll(section); return; }
+    visited.add(n);
+    (enterStep[n] || (() => revealAll(section)))(section);
+  }
+
+  $$("[data-goto]").forEach((btn) =>
+    btn.addEventListener("click", () => go(Number(btn.dataset.goto)))
+  );
+  backBtn.addEventListener("click", () => go(current - 1));
+
+  /* =========================================================
+     STEP SEQUENCES
+     ========================================================= */
+  const enterStep = {};
+
+  // STEP 1 — Hey…
+  enterStep[1] = (s) => {
+    const [hey, miss, soft, actions] = $$("[data-r]", s);
+    sequence([[hey, 500], [miss, 1900], [soft, 1300], [actions, 1100]]);
+  };
+
+  const moon = $("#moon");
+  const moonlight = $("#moonlight");
+  $("#comeCloser").addEventListener("click", (e) => {
+    if (busy) return;
+    e.currentTarget.disabled = true;
+    const r = moon.getBoundingClientRect();
+    moonlight.style.setProperty("--bx", ((r.left + r.width / 2) / window.innerWidth) * 100 + "%");
+    moonlight.style.setProperty("--by", ((r.top + r.height / 2) / window.innerHeight) * 100 + "%");
+    moonlight.classList.remove("on");
+    void moonlight.offsetWidth;
+    moonlight.classList.add("on");
+    moon.classList.add("burst");
+    Sky.driftTo(-36);
+    Sky.brighten(1.25);
+    setTimeout(() => go(2), reduced ? 50 : 950);
+    setTimeout(() => {
+      moon.classList.remove("burst");
+      moonlight.classList.remove("on");
+      Sky.brighten(1);
+    }, reduced ? 200 : 2400);
+  });
+
+  // STEP 2 — chat bubbles
+  const bubbleList = $("#bubbles");
+  const typing = $("#typing");
+  (function buildBubbles() {
+    giftData.step2.bubbles.forEach((txt, i) => {
+      const li = document.createElement("li");
+      li.className = "bubble";
+      li.hidden = true;
+      const text = document.createElement("span");
+      text.className = "bubble-text";
+      text.textContent = fmt(txt);
+      const time = document.createElement("span");
+      time.className = "bubble-time";
+      time.textContent = "1:" + String(7 + Math.floor(i * 1.4)).padStart(2, "0") + " am";
+      li.append(text, time);
+      bubbleList.appendChild(li);
+    });
+  })();
+
+  enterStep[2] = (s) => {
+    const heading = $("h2", s);
+    const after = $$(".after-bubbles [data-r]", s);
+    const actions = $(".actions", s);
+    let t = 300;
+    later(() => show(heading), t);
+    t += 900;
+    $$(".bubble", s).forEach((b) => {
+      later(() => typing.classList.add("on"), t);
+      t += reduced ? 200 : 950;
+      later(() => {
+        typing.classList.remove("on");
+        b.hidden = false;
+        void b.offsetWidth;
+        show(b);
+      }, t);
+      t += 650;
+    });
+    sequence([[after[0], 900], [after[1], 1100], [actions, 1100]], t);
+  };
+
+  // STEP 3 — polaroids
+  const ICONS = [
+    // smile
+    '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><path d="M22 37c3 5 7 7 10 7s7-2 10-7"/><path d="M24 26v2M40 26v2"/></svg>',
+    // conversation
+    '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16h30a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H24l-8 7v-7h-6a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z"/><path d="M46 26h8a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-2v6l-7-6h-9"/><path d="M16 28h18M16 34h11"/></svg>',
+    // sparkle
+    '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M32 8l4.5 19.5L56 32l-19.5 4.5L32 56l-4.5-19.5L8 32l19.5-4.5z"/><path d="M50 10l1.5 4.5L56 16l-4.5 1.5L50 22l-1.5-4.5L44 16l4.5-1.5z"/></svg>'
+  ];
+
+  (function buildMemories() {
+    const list = $("#memories");
+    [giftData.memory1, giftData.memory2, giftData.memory3].forEach((m, i) => {
+      if (!m) return;
+      const li = document.createElement("li");
+      li.className = "memory";
+      li.innerHTML =
+        '<button class="polaroid" type="button" aria-pressed="false">' +
+        '<span class="tape" aria-hidden="true"></span>' +
+        '<span class="photo"><span class="photo-ph" aria-hidden="true">' + ICONS[i % 3] + "</span></span>" +
+        '<span class="caption"><span class="cap-title"></span><span class="cap-desc"></span></span>' +
+        "</button>";
+      $(".cap-title", li).textContent = fmt(m.title);
+      $(".cap-desc", li).textContent = fmt(m.description);
+
+      if (m.image) {
+        const img = new Image();
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.alt = "Photo: " + fmt(m.title);
+        img.addEventListener("load", () => img.classList.add("loaded"));
+        img.addEventListener("error", () => img.remove());
+        img.src = m.image;
+        $(".photo", li).appendChild(img);
+      }
+
+      const card = $(".polaroid", li);
+      card.addEventListener("click", () => {
+        const on = !card.classList.contains("zoomed");
+        $$(".polaroid.zoomed").forEach((c) => {
+          c.classList.remove("zoomed");
+          c.setAttribute("aria-pressed", "false");
+        });
+        card.classList.toggle("zoomed", on);
+        card.setAttribute("aria-pressed", String(on));
+      });
+      list.appendChild(li);
+    });
+  })();
+
+  enterStep[3] = (s) => {
+    const [heading, sub] = $$(":scope > .wrap > [data-r]", s);
+    const items = [[heading, 300], [sub, 700]];
+    $$(".memory", s).forEach((m, i) => items.push([m, i === 0 ? 700 : 450]));
+    items.push([$(".actions", s), 1100]);
+    sequence(items);
+  };
+
+  // STEP 4 — if you were here
+  renderLines($("#wereHereLines"), giftData.step4.lines);
+  renderLines($("#distanceLines"), giftData.step4.distance);
+
+  enterStep[4] = (s) => {
+    const items = [[$(".scene", s), 100], [$("h2", s), 500]];
+    $$("#wereHereLines .line", s).forEach((l, i) =>
+      items.push([l, (i === 0 ? 1200 : 1000) + (l.classList.contains("pause") ? 500 : 0)])
+    );
+    $$("#distanceLines .line", s).forEach((l, i) => items.push([l, i === 0 ? 1900 : 1300]));
+    items.push([$(".actions", s), 1300]);
+    sequence(items);
+  };
+
+  // STEP 5 — envelope + letter + hug
+  renderLines($("#letterBody"), giftData.step5.letter, "p", "");
+  const envelope = $("#envelope");
+  const openBtn = $("#openLetter");
+  const toStep6 = $("#toStep6");
+  let letterOpened = false;
+
+  enterStep[5] = (s) => {
+    const [heading, sub] = $$(":scope > .wrap > [data-r]", s);
+    sequence([[heading, 300], [sub, 900], [$("#envelopeStage"), 900], [$(".open-actions", s), 800]]);
+  };
+
+  function openLetter() {
+    if (letterOpened) return;
+    letterOpened = true;
+    openBtn.disabled = true;
+    envelope.disabled = true;
+    envelope.classList.add("open");
+    $("#envelopeStage").classList.add("opening");
+    envelope.setAttribute("aria-label", "Letter opened");
+
+    later(() => {
+      $("#envelopeStage").classList.add("done");
+      $(".open-actions").classList.add("gone");
+      const letter = $("#letter");
+      letter.hidden = false;
+      const items = [[$("#letterGreeting"), 500]];
+      $$("#letterBody p").forEach((p, i) =>
+        items.push([p, (i === 0 ? 900 : 1100) + (p.classList.contains("pause") ? 400 : 0)])
+      );
+      items.push([$(".letter-miss"), 1400]);
+      items.push([$(".hug-wrap"), 1100, () => {
+        $("#hugBtn").focus({ preventScroll: true });
+        // the next button appears on its own if the hug isn't sent
+        later(() => show(toStep6), 7000);
+      }]);
+      sequence(items);
+    }, 2000);
+  }
+  envelope.addEventListener("click", openLetter);
+  openBtn.addEventListener("click", openLetter);
+
+  const hugBtn = $("#hugBtn");
+  const hugDone = $("#hugDone");
+  const heartsLayer = $("#heartsLayer");
+  let hugging = false;
+
+  function flyHeart(x0, y0, i) {
+    const el = document.createElement("span");
+    el.className = "fly-heart " + ["", "cream", "lav"][i % 3];
+    el.innerHTML = HEART;
+    heartsLayer.appendChild(el);
+    const W = window.innerWidth, H = window.innerHeight;
+    const x1 = W / 2 + (Math.random() - 0.5) * W * 0.55;
+    const y1 = H * (0.28 + Math.random() * 0.3);
+    const mx = x0 + (x1 - x0) * 0.5 + (Math.random() - 0.5) * 90;
+    const my = y0 + (y1 - y0) * 0.5;
+    const anim = el.animate(
+      [
+        { transform: `translate(${x0}px, ${y0}px) scale(.3)`, opacity: 0 },
+        { transform: `translate(${mx}px, ${my}px) scale(1)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(${x1}px, ${y1}px) scale(${2.4 + Math.random() * 1.6})`, opacity: 0 }
+      ],
+      { duration: 1800 + Math.random() * 700, delay: i * 110, easing: "cubic-bezier(.22,.61,.36,1)", fill: "both" }
+    );
+    anim.onfinish = () => el.remove();
+  }
+
+  function bigHug() {
+    const el = document.createElement("span");
+    el.className = "big-hug";
+    el.innerHTML = HEART;
+    heartsLayer.appendChild(el);
+    const anim = el.animate(
+      reduced
+        ? [{ opacity: 0 }, { opacity: 0.8 }, { opacity: 0 }]
+        : [
+            { transform: "scale(.3)", opacity: 0 },
+            { transform: "scale(1)", opacity: 0.85, offset: 0.35 },
+            { transform: "scale(2.6)", opacity: 0 }
+          ],
+      { duration: reduced ? 900 : 2400, delay: reduced ? 0 : 500, easing: "ease-out", fill: "both" }
+    );
+    anim.onfinish = () => el.remove();
+  }
+
+  hugBtn.addEventListener("click", () => {
+    if (hugging) return;
+    hugging = true;
+    hugDone.classList.remove("in");
+    if (!reduced) {
+      const r = hugBtn.getBoundingClientRect();
+      const x0 = r.left + r.width / 2;
+      const y0 = r.top + r.height / 2;
+      for (let i = 0; i < 10; i++) flyHeart(x0, y0, i);
+    }
+    bigHug();
+    setTimeout(() => {
+      hugDone.textContent = fmt(giftData.step5.hugDone);
+      hugDone.classList.add("in");
+      hugBtn.textContent = fmt(giftData.step5.hugAgainButton);
+      hugging = false;
+      if (current === 5) setTimeout(() => show(toStep6), reduced ? 100 : 1100);
+    }, reduced ? 500 : 1900);
+  });
+
+  // STEP 6 — until we meet again
+  renderLines($("#promiseLines"), giftData.step6.promises);
+  renderLines($("#endingLines"), (giftData.step6.ending || []).concat(giftData.finalMessage ? [giftData.finalMessage] : []));
+
+  enterStep[6] = (s) => {
+    const items = [[$(".moonheart", s), 200], [$("h2", s), 1100]];
+    $$("#promiseLines .line", s).forEach((l, i) => items.push([l, i === 0 ? 1300 : 1200]));
+    items.push([$("#toLine"), 1800]);
+    $$("#endingLines .line", s).forEach((l) => items.push([l, 1200]));
+    items.push([$(".final-big", s), 1500]);
+    items.push([$("#signature"), 1200]);
+    items.push([$("#starsActions"), 1300]);
+    sequence(items);
+  };
+
+  $("#lookStars").addEventListener("click", (e) => {
+    e.currentTarget.disabled = true;
+    const actions = $("#starsActions");
+    actions.classList.remove("in");
+    setTimeout(() => { actions.hidden = true; }, reduced ? 50 : 900);
+
+    body.classList.add("stars-on");
+    Sky.brighten(2.1);
+
+    const reveal = $("#skyReveal");
+    reveal.hidden = false;
+    const constellation = $("#constellation");
+    requestAnimationFrame(() => {
+      constellation.classList.add("draw");
+      reveal.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    });
+    $$(".c-stars circle", constellation).forEach((c, i) => { c.style.animationDelay = i * 0.22 + "s, " + (1.4 + i * 0.22) + "s"; });
+
+    sequence([[$(".same-sky"), 4200], [$(".goodnight"), 2600], [$("#brand"), 2400]]);
+  });
+
+  // Secret star — tap 3 times
+  const secretStar = $("#secretStar");
+  const psNote = $("#psNote");
+  let taps = 0;
+  secretStar.addEventListener("click", () => {
+    taps += 1;
+    secretStar.classList.toggle("t1", taps === 1);
+    secretStar.classList.toggle("t2", taps === 2);
+    if (taps >= 3) {
+      taps = 0;
+      secretStar.classList.remove("t1", "t2");
+      psNote.hidden = false;
+    }
+  });
+  $("#psClose").addEventListener("click", () => { psNote.hidden = true; });
+
+  $("#replay").addEventListener("click", () => {
+    window.scrollTo(0, 0);
+    window.location.reload();
+  });
+
+  /* =========================================================
+     MUSIC (never autoplays)
+     ========================================================= */
+  const musicStart = $("#musicStart");
+  const musicToggle = $("#musicToggle");
+  const topRight = $(".topbar-right");
+  let audio = null;
+
+  function hideMusic() {
+    musicStart.hidden = true;
+    musicToggle.hidden = true;
+    topRight.classList.remove("music-on");
+  }
+
+  function setPlaying(on) {
+    musicToggle.setAttribute("aria-pressed", String(on));
+    musicToggle.setAttribute("aria-label", on ? "Pause music" : "Play music");
+  }
+
+  function fadeIn(target) {
+    let v = 0;
+    try { audio.volume = 0; } catch (e) { /* iOS ignores volume */ }
+    const id = setInterval(() => {
+      v = Math.min(target, v + 0.03);
+      try { audio.volume = v; } catch (e) { clearInterval(id); }
+      if (v >= target) clearInterval(id);
+    }, 80);
+  }
+
+  if (giftData.music) {
+    audio = new Audio();
+    audio.preload = "metadata";
+    audio.loop = true;
+    audio.addEventListener("error", hideMusic);
+    audio.src = giftData.music;
+    musicStart.hidden = false;
+
+    musicStart.addEventListener("click", () => {
+      audio.play().then(() => {
+        fadeIn(0.6);
+        musicStart.hidden = true;
+        musicToggle.hidden = false;
+        topRight.classList.add("music-on");
+        setPlaying(true);
+      }).catch(hideMusic);
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => setPlaying(true)).catch(hideMusic);
+      } else {
+        audio.pause();
+        setPlaying(false);
+      }
+    });
+  } else {
+    hideMusic();
+  }
+
+
+  /* DilSeCraft: jump straight to a page (preview reloads, video tour) */
+  function jump(n) {
+    if (n < 1 || n > 6 || n === current) return;
+    clearTimers();
+    busy = false;
+    sections.forEach((s, i) => {
+      s.hidden = i !== n - 1;
+      s.classList.toggle("is-active", i === n - 1);
+      s.classList.remove("is-leaving");
+    });
+    current = n;
+    body.dataset.step = String(n);
+    updateProgress();
+    for (let i = 1; i <= n; i++) { visited.add(i); revealAll(sections[i - 1]); }
+    reportStep();
+  }
+  function reportStep() {
+    try { if (window.parent !== window) window.parent.postMessage({ type: "msky-step", step: current }, "*"); } catch (e) { /* ignore */ }
+  }
+  window.__MSKY = { go: (n) => go(n), jump, get current() { return current; } };
+
+  /* =========================================================
+     START
+     ========================================================= */
+  fillTexts();
+  Sky.start();
+  updateProgress();
+  visited.add(1);
+  enterStep[1](sections[0]);
+
+  /* DilSeCraft: a preview reload comes back on the same page */
+  if (window.__MSKY_HOSTED__) {
+    const m = /(?:^|[#&])step=(\d)/.exec(location.hash || "");
+    if (m && Number(m[1]) > 1) jump(Number(m[1]));
+    try { if (window.parent !== window) window.parent.postMessage({ type: "vault-ready", variety: "same-sky" }, "*"); } catch (e) { /* ignore */ }
+  }
+})();
+
+</script>
+<script>
+/* Video tour — scripts/record-gift-video.mjs walks all six pages with this. */
+window.__giftVideoTour = async function (ctx) {
+  var sleep = (ctx && ctx.sleep) || function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var onStep = (ctx && ctx.onStep) || function () {};
+  var api = window.__MSKY;
+  if (!api) return;
+  function click(id) { try { var el = document.getElementById(id); if (el) el.click(); } catch (e) {} }
+  var TOTAL = 6;
+
+  onStep(1, TOTAL);
+  await sleep(5200);
+  click('comeCloser');
+  await sleep(1400);
+
+  onStep(2, TOTAL);
+  await sleep(9000);
+
+  onStep(3, TOTAL);
+  api.go(3);
+  await sleep(4600);
+
+  onStep(4, TOTAL);
+  api.go(4);
+  await sleep(7000);
+
+  onStep(5, TOTAL);
+  api.go(5);
+  await sleep(3200);
+  click('openLetter');
+  await sleep(8000);
+  click('hugBtn');
+  await sleep(2600);
+
+  onStep(6, TOTAL);
+  api.go(6);
+  await sleep(7600);
+  click('lookStars');
+  await sleep(5200);
+};
+</script>
+<div id="dscPreviewMark" aria-hidden="true" style="position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:rgba(255,253,248,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(46,39,41,.16);font:600 11px/1.2 'DM Sans',system-ui,sans-serif;color:#2E2729;white-space:nowrap;opacity:.92"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C98287" d="M12 21C5 16.5 2 12.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4-3 7.9-10 12.4z"/></svg>Sample · DilSeCraft</div><script>window.__DSC_GOTO__={"sel":".step","base":1};</script><script src="/assets/js/gift-goto.js?v=1792833123" defer></script></body>
+</html>

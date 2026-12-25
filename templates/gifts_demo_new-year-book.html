@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.__GIFT_CFG__={"to":"Aanya","from":"Kabir","photos":[],"gift_product":"new-year-book","advanced":true,"song_custom":"","song_custom_name":"","song_uploaded":false,"ks":{"relation":"couple","cover_sign":"Here\u0027s to new beginnings and endless happiness…","cover_line":"New Year… New Dreams…\nSame Us… Forever…","box_open":"Hello, 2027! All yours","letter":["2026 had its plot twists, and you were the best part of mine.","May 2027 bring you more love, more smiles, more success and slow, happy mornings.","Whatever you chase this year, I\u0027m in your corner. Front row, loudest clap."],"sign_off":"Yours always,","memories":"A year full of beautiful moments…","gift":"A year that hugs you back, a teddy to squeeze, and all my love inside.","wishes":["Be happy, always","Achieve big dreams","Stay healthy","Grow together","And never let go"],"special":"May this New Year bring a million reasons to smile… because you deserve all the happiness in the world.","promises":["To listen first, always","To make you laugh every single day","To be your safe place","To make 2027 our best year yet"],"signs":["New Dreams…","New Memories…","Together Forever…"],"forever":"Forever \u0026 Always","closing":"with all my love,"},"song_url":"/keepsake.mp3"};window.__GIFT_SOUNDS__="\/assets\/gifts\/sounds\/";window.__GIFT_DEMO__=true;window.__GIFT_PREVIEW__=true;window.__GIFT_TOKEN__=null;window.notifyGiftReply=function(kind,text){var t=window.__GIFT_TOKEN__;if(!t||window.__GIFT_DEMO__||window.__GIFT_PREVIEW__||window.__GIFT_REPLY_SENT__)return;window.__GIFT_REPLY_SENT__=true;try{var b=new URLSearchParams();b.set("kind",String(kind||"choice"));b.set("text",String(text||"").slice(0,180));fetch(location.origin+"/g/"+encodeURIComponent(t)+"/reply",{method:"POST",headers:{"Accept":"application/json","X-Requested-With":"XMLHttpRequest","Content-Type":"application/x-www-form-urlencoded"},body:b.toString(),keepalive:true}).catch(function(){})}catch(e){}};if(window.__GIFT_PREVIEW__||window.__GIFT_TOKEN__||window.__GIFT_DEMO__)document.documentElement.dataset.built="1";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Private preview</title>
+<meta name="description" content="Builder preview — not for sharing.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="googlebot-image" content="noindex">
+<meta property="og:title" content="Private preview">
+<meta property="og:description" content="Builder preview — not for sharing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="/gifts/demo/new-year-book">
+<meta property="og:site_name" content="DilSeCraft">
+<meta property="og:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:secure_url" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Builder preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Private preview">
+<meta name="twitter:description" content="Builder preview — not for sharing.">
+<meta name="twitter:image" content="/assets/gifts/og-vault-share.png?v=1790837205">
+<meta name="twitter:image:alt" content="Builder preview">
+
+<!--
+  DilSeCraft keepsake `new-year-book` (New Year Pop-Up Book, owner's "Happy-New-Year-2027-white.html" upload 2026-12-21).
+  Source: storage/gifts/src/new-year-book.html (untouched upload: new-year-book-original.html).
+  Build: runuser -u www -- python3 -I scripts/build-new-year-book.py -> storage/gifts/ks-new-year-book.html.
+  Host contract (storage/docs/keepsake-contract.md): reads window.__GIFT_CFG__ {to, from, photos, ks, song_url};
+  repaints on {type:'ks-live'}; window.__ksStep(n) = book page n; posts ks-ready / ks-step;
+  "Send New Year wishes back" on the last page -> notifyGiftReply.
+  Text: cfg.ks (config/keepsake/new-year-book.php, resolved); PRESETS = the same file's four presets.
+  three.js r128 is self-hosted (the gift CSP allows no CDN). No emoji: hearts and the note are CSS masks.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="/local-fonts/4b6053e608fc56.css" rel="stylesheet">
+<style>
+/* Plan: a storybook set on a New Year night. Every page is a night sky with string lights and fireworks;
+   words sit on torn cream paper, wooden boards and pink ribbons; real-time 3D toys (teddy, gifts, hearts, bows,
+   pearls, roses) are lit and shadowed on top. One visual world, so single theme by choice. */
+:root{--night:#07061c;--night2:#17134a;--ink:#4a2a45;--cream:#fff3e2;--pink:#ff6fae;--pink2:#c2186b;--yellow:#ffd23f;--wood:#b9743a;
+--script:"Pacifico","Brush Script MT",cursive;--display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--hand:"Patrick Hand","Comic Sans MS",cursive;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;font-family:var(--display);color:#fff;
+background:radial-gradient(1.6px 1.6px at 22% 30%,#fff 50%,transparent 52%) 0 0/170px 170px,radial-gradient(1.2px 1.2px at 70% 64%,#ffd98a 50%,transparent 52%) 0 0/230px 230px,radial-gradient(circle at 50% 0,var(--night2),var(--night) 70%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hr{display:inline-block;width:.82em;height:.74em;vertical-align:-.04em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat}
+.nt{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18.5a3 3 0 1 1-2-2.8V4.6l13-2.6v13.3a3 3 0 1 1-2-2.8V6.3L9 8.1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18.5a3 3 0 1 1-2-2.8V4.6l13-2.6v13.3a3 3 0 1 1-2-2.8V6.3L9 8.1z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* DilSeCraft: demo-only "See it made for" switch, reply + made-with on the last page */
+.relsw{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:20;display:flex;gap:6px;align-items:center;padding:5px 6px 5px 12px;border-radius:99px;background:#ffffffeb;color:#7a2350;font:700 12px/1 var(--display);box-shadow:0 4px 14px #0005;white-space:nowrap}
+.relsw[hidden]{display:none}
+.relsw button{font:700 12px/1 var(--display);padding:7px 10px 6px;border-radius:99px;background:#ffe6f2;color:#a3204f}
+.relsw button[aria-pressed="true"]{background:linear-gradient(#ffa3cf,#ff62a8);color:#fff}
+.wish{font:800 max(13px,4.2cqw)/1 var(--display);padding:3.4cqw 6cqw 2.8cqw;border-radius:9cqw;background:linear-gradient(#ffd25e,#ffb300);color:#5a2a00;box-shadow:0 1.1cqw 0 #c77700}
+.wish:disabled{opacity:.9;cursor:default}
+.made{display:inline-block;margin-top:2.4cqw;font:600 max(11px,3.2cqw)/1 var(--display);color:#9a5a7a;text-decoration:none;opacity:.85}
+.made b{color:#c2186b}
+</style>
+</head>
+<body>
+
+<style>
+.frame{container-type:size;min-height:0;min-width:0;display:grid;place-items:center;padding:14px 22px 8px 16px}
+.book{--u:min(1cqw,.585cqh,4.6px);position:relative;width:calc(var(--u)*100);height:calc(var(--u)*168);container-type:size;perspective:calc(var(--u)*300);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.book::before{content:"";position:absolute;inset:0;border-radius:calc(var(--u)*5);background:#f3e2cf;transform:translate(calc(var(--u)*1.3),calc(var(--u)*1.3));box-shadow:calc(var(--u)*1.3) calc(var(--u)*1.3) 0 #d9bfa3}
+.page{position:absolute;inset:0;visibility:hidden;border-radius:5cqw;overflow:hidden;color:var(--ink);font:400 max(13px,5cqw)/1.3 var(--hand);text-align:center;
+background:radial-gradient(ellipse 95% 36% at 50% 104%,#ffc9e2 0,#ffe6f2 45%,transparent 100%),radial-gradient(#ffb3d657 .45cqw,transparent .55cqw) 0 0/7cqw 7cqw,radial-gradient(#ffd98a66 .3cqw,transparent .4cqw) 3.5cqw 3.5cqw/7cqw 7cqw,linear-gradient(180deg,#ffffff 0%,#fffafc 55%,#fff0f7 100%);
+transform-origin:left center;transition:transform .95s cubic-bezier(.62,.04,.3,1),opacity .35s .5s;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 .7cqw #ffb3d6,inset 0 0 0 1.3cqw #fff}
+.page.active{visibility:visible}
+.page.flipped{transform:rotateY(-128deg);opacity:0;pointer-events:none}
+.page:not(.active) *{animation-play-state:paused!important}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.at{position:absolute;left:10cqw;right:10cqw;z-index:2}
+/* string lights and firework blooms in the sky */
+.wire{position:absolute;top:-13cqw;height:24cqw;border-bottom:.4cqw solid #d9a9c0;border-radius:50%}
+.bulb{position:absolute;width:3.6cqw;height:4.4cqw;margin-left:-1.8cqw;border-radius:50%/42% 42% 58% 58%;background:radial-gradient(circle at 40% 35%,#fff,#ffe08a 45%,#ffb347);box-shadow:0 0 2.2cqw #ffd36b,0 0 6cqw #ffb347b3;animation:glow 2.2s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 1.2cqw #ffd36b,0 0 3cqw #ffb34766;filter:brightness(.85)}}
+.fw{position:absolute;width:var(--s,34cqw);aspect-ratio:1;margin:calc(var(--s,34cqw)/-2);border-radius:50%;background:repeating-conic-gradient(var(--c,#ff8fd6) 0 1.6deg,transparent 1.6deg 12deg);-webkit-mask:radial-gradient(circle,transparent 10%,#000 13%,#000 48%,transparent 68%);mask:radial-gradient(circle,transparent 10%,#000 13%,#000 48%,transparent 68%);animation:fw 3.4s ease-out infinite;animation-delay:var(--d,0s);opacity:0;filter:saturate(1.8) brightness(.9)}
+.dream .fw{filter:none}
+@keyframes fw{0%{transform:scale(.1);opacity:0}12%{opacity:.95}60%{opacity:.7}100%{transform:scale(1);opacity:0}}
+.halo{position:absolute;width:56cqw;height:56cqw;margin:-28cqw;border-radius:50%;background:radial-gradient(circle,#ffd98acc 0,#ffb3475c 28%,transparent 66%);animation:glow 3s ease-in-out infinite alternate}
+/* torn paper */
+.pw{position:absolute;left:9cqw;right:9cqw;filter:drop-shadow(0 1.2cqw 1.6cqw #a03a7052);transform:rotate(var(--r,-1deg));color:var(--ink)}
+.paper{position:absolute;inset:0;border-radius:2cqw;background:radial-gradient(#e7c9a640 .4cqw,transparent .5cqw) 0 0/6cqw 6cqw,linear-gradient(172deg,#fff9ee,#ffe8cf)}
+.pin{position:relative;padding:8cqw 8cqw 6cqw}
+.hl{display:inline-block;padding:.4cqw 5cqw 1cqw;background:linear-gradient(#ffa9cf,#ff7fb7);color:#5a1238;border-radius:40% 60% 50% 50%/60% 50% 60% 40%;transform:rotate(-2deg)}
+/* wooden boards */
+.wood{position:absolute;display:grid;place-items:center;border-radius:1.6cqw;color:#3a1c0a;font:400 6.4cqw/1.1 var(--hand);transform:rotate(var(--r,-2deg));
+background:repeating-linear-gradient(91deg,transparent 0 5cqw,#0000001f 5cqw 5.4cqw,transparent 5.4cqw 13cqw),repeating-linear-gradient(180deg,transparent 0 3.2cqw,#00000014 3.2cqw 3.5cqw),linear-gradient(#d3955a,#a8652f);
+box-shadow:inset 0 .6cqw 0 #ecb980,inset 0 -.7cqw 0 #6f3c18,0 1.3cqw 0 #4f2a0f,0 3cqw 2.4cqw #6b2a4a66}
+.wood::before,.wood::after{content:"";position:absolute;top:50%;width:1.6cqw;height:1.6cqw;margin-top:-.8cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9c2d6,#4b4560)}
+.wood::before{left:2.4cqw}.wood::after{right:2.4cqw}
+.post{position:absolute;border-radius:1cqw;background:linear-gradient(90deg,#6b3a18,#9a5c2a 45%,#5a3012);box-shadow:0 0 2cqw #0006}
+/* puffy lettering */
+.puff{color:transparent;-webkit-background-clip:text;background-clip:text;padding:.08em .2em .24em;white-space:nowrap}
+.puff.wh{font:800 14cqw/1 var(--display);background-image:linear-gradient(180deg,#fff 0%,#fff 58%,#ffd3e8 100%);filter:drop-shadow(0 .32cqw 0 #d9a7bf) drop-shadow(0 .32cqw 0 #6f3c18) drop-shadow(0 1cqw .6cqw #2a0d00a6)}
+.puff.pk{font:400 17cqw/1.05 var(--script);background-image:linear-gradient(180deg,#ffe6f3 0%,#ffa3d0 30%,#ff5fae 62%,#ee3a92 100%);filter:drop-shadow(0 .34cqw 0 #c0166c) drop-shadow(0 .34cqw 0 #850b47) drop-shadow(0 1cqw .6cqw #2a0d00a6)}
+/* ribbon banners */
+.rib{text-align:center;white-space:nowrap}
+.rib span{position:relative;display:inline-block;padding:1.3cqw 6cqw 2.4cqw;font:400 7.2cqw/1.2 var(--rfont,var(--script));color:#fff;background:linear-gradient(#ffa3cf,#ff62a8);border-radius:1cqw;box-shadow:inset 0 0 0 .4cqw #ffd3e8,0 1cqw 0 #b0206a,0 2.4cqw 1.8cqw #00000073;text-shadow:0 .35cqw 0 #c2186b}
+.rib span::before,.rib span::after{content:"";position:absolute;z-index:-1;top:1.9cqw;width:8cqw;height:100%;background:linear-gradient(#e2488f,#a81c62)}
+.rib span::before{left:-5cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.rib span::after{right:-5cqw;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.rib.cr span{background:linear-gradient(#fff6e6,#ffe0bd);color:#7a2a52;text-shadow:none;box-shadow:inset 0 0 0 .4cqw #fff,0 1cqw 0 #d79a6a,0 2.4cqw 1.8cqw #00000073;font-family:var(--hand)}
+.rib.cr span::before,.rib.cr span::after{background:linear-gradient(#f0c79c,#c98a5a)}
+.hint{display:inline-block;font:800 3.4cqw/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#c2186b;border:.5cqw solid #ff8fc4;border-radius:9cqw;padding:1.9cqw 4cqw 1.4cqw;background:#fff;animation:nudge 1.4s ease-in-out infinite}
+.hint[hidden]{display:none}
+@keyframes nudge{50%{transform:translateY(-1cqw)}}
+.hit{position:absolute;z-index:3;background:none;padding:0;border-radius:6cqw}
+.sky{color:#7a2350;text-shadow:0 0 2cqw #fff,0 0 1cqw #fff}
+.page.dream{background:radial-gradient(.42cqw .42cqw at 20% 30%,#fff 50%,transparent 55%) 0 0/17cqw 21cqw,radial-gradient(.3cqw .3cqw at 70% 62%,#fff 50%,transparent 55%) 0 0/23cqw 15cqw,linear-gradient(180deg,#6338b4 0%,#b25ccc 36%,#ff8fc8 70%,#ffd3e8 100%)}
+.page.lilac{background:radial-gradient(ellipse 95% 40% at 50% 100%,#e3c8ff 0,#efe4ff 50%,transparent 100%),radial-gradient(#c9b3ff57 .45cqw,transparent .55cqw) 0 0/7cqw 7cqw,linear-gradient(180deg,#ffffff,#faf6ff 55%,#efe6ff)}
+.clouds{position:absolute;left:-5cqw;right:-5cqw;bottom:-7cqw;height:27cqw;filter:drop-shadow(0 -1cqw 2cqw #ff7fc099);background:radial-gradient(circle at 8% 70%,#fff 0 9cqw,transparent 9.2cqw),radial-gradient(circle at 25% 55%,#ffe3f1 0 11cqw,transparent 11.2cqw),radial-gradient(circle at 44% 75%,#fff 0 10cqw,transparent 10.2cqw),radial-gradient(circle at 62% 55%,#ffe3f1 0 12cqw,transparent 12.2cqw),radial-gradient(circle at 80% 72%,#fff 0 10cqw,transparent 10.2cqw),radial-gradient(circle at 96% 55%,#ffe3f1 0 9cqw,transparent 9.2cqw)}
+.clouds.snow{filter:drop-shadow(0 -1cqw 2cqw #9bd4ff66);background:radial-gradient(circle at 8% 78%,#fff 0 9cqw,transparent 9.2cqw),radial-gradient(circle at 28% 70%,#f1f6ff 0 11cqw,transparent 11.2cqw),radial-gradient(circle at 50% 82%,#fff 0 12cqw,transparent 12.2cqw),radial-gradient(circle at 72% 70%,#f1f6ff 0 11cqw,transparent 11.2cqw),radial-gradient(circle at 94% 78%,#fff 0 9cqw,transparent 9.2cqw)}
+.bar{display:flex;align-items:center;gap:10px;width:min(100% - 32px,460px);margin:0 auto;padding:6px 0 14px}
+.bar button{font:800 15px/1 var(--display);padding:11px 16px 9px;border-radius:99px;background:#ffffff22;white-space:nowrap}
+.bar #next{background:linear-gradient(#ffa3cf,#ff62a8);color:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.prog{flex:1;display:grid;gap:5px;justify-items:center;font:800 12px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.prog i{display:block;width:100%;height:7px;border-radius:9px;background:#ffffff26;overflow:hidden}
+.prog b{display:block;height:100%;width:11.1%;border-radius:9px;background:linear-gradient(90deg,#ff9cc2,#ffd25e);transition:width .5s}
+</style>
+
+<main class="frame"><div class="book" id="book">
+
+<!-- 1 · THE SURPRISE COVER -->
+<section class="page active" data-lights aria-label="Cover">
+<i class="fw" style="left:17%;top:33%;--c:#ff8fd6;--s:32cqw"></i><i class="fw" style="left:86%;top:27%;--c:#ffd98a;--s:28cqw;--d:-1.2s"></i><i class="fw" style="left:80%;top:56%;--c:#9bd4ff;--s:24cqw;--d:-2.3s"></i>
+<i class="post" style="left:46cqw;width:8cqw;top:22cqw;height:58cqw"></i>
+<i class="wood" style="left:19cqw;width:62cqw;top:17cqw;height:15cqw;--r:-2deg"></i>
+<i class="wood" style="left:8cqw;width:84cqw;top:31cqw;height:21cqw;--r:1.4deg"></i>
+<i class="wood" style="left:14cqw;width:72cqw;top:52cqw;height:26cqw;--r:-1deg"></i>
+<i class="halo" style="left:11.5cqw;top:104cqw"></i>
+<div class="wood" data-fit="box" style="left:13cqw;width:53cqw;top:147cqw;height:15cqw;--r:-2deg;font-size:4.3cqw;padding:0 5cqw;overflow:hidden"><span><span data-k="cover_sign"></span> <i class="hr" aria-hidden="true"></i></span></div>
+<canvas class="deco"></canvas>
+<h1 class="at" style="top:15.5cqw" aria-label="Happy New Year 2027"><span class="puff wh" style="display:inline-block;transform:rotate(-2deg)">Happy</span><br><span class="puff pk" style="display:inline-block;transform:rotate(1.4deg);margin-top:-2.4cqw">New Year</span></h1>
+<p class="at sky" data-fit="h:15" style="top:81cqw;font-size:5.8cqw;white-space:pre-line"><span data-k="cover_line"></span> <i class="hr" aria-hidden="true"></i></p>
+<p class="at rib" data-fit="w" style="top:97cqw;left:2cqw;right:2cqw"><span>For <b data-to style="font-weight:400"></b> <i class="hr" aria-hidden="true"></i></span></p>
+</section>
+
+<!-- 2 · THE SURPRISE BOX: 2027 jumps out -->
+<section class="page lilac" data-lights id="pgBox" style="--hand:'Fredoka','Baloo 2',sans-serif;--rfont:'Chewy',cursive" aria-label="Page 2, the surprise box">
+<i class="fw" style="left:12%;top:30%;--c:#ffd98a;--s:24cqw"></i><i class="fw" style="left:88%;top:36%;--c:#ff8fd6;--s:24cqw;--d:-1.6s"></i>
+<canvas class="deco"></canvas>
+<h2 class="at rib" style="top:15cqw"><span>A Surprise For You</span></h2>
+<button class="hit" id="boxHit" style="left:22cqw;top:76cqw;width:56cqw;height:56cqw" aria-label="Open the surprise box"></button>
+<p class="at sky" id="boxTxt" data-fit="w" style="top:134cqw;font-size:5.6cqw;white-space:nowrap"><span id="boxWords">Something big is inside…</span></p>
+<p class="at" style="top:146cqw"><span class="hint" id="hintBox">Tap the box</span></p>
+</section>
+
+<!-- 3 · A LETTER FOR YOU: a card that opens -->
+<style>
+.cardw{position:absolute;left:11cqw;right:11cqw;top:31cqw;height:108cqw;perspective:230cqw;transform:rotate(-1.5deg)}
+.ci .in{inset:4.5cqw!important}
+.ci,.cf{position:absolute;inset:0;border-radius:2.5cqw;background:radial-gradient(#ffffffa6 .5cqw,transparent .6cqw) 0 0/3.4cqw 3.4cqw,#ffc4d9;box-shadow:0 1.6cqw 2.4cqw #000000b3}
+.ci .in{position:absolute;inset:5.5cqw;border-radius:4cqw;padding:4cqw 4.6cqw 2cqw;background:radial-gradient(#ffffffb3 .5cqw,transparent .6cqw) 0 0/3.4cqw 3.4cqw,#e7f0d0;color:#7a1f3d;font:400 4.1cqw/5.2cqw 'Kalam',var(--hand);text-align:left;display:grid;gap:1.5cqw;align-content:start;box-shadow:inset 0 0 0 .4cqw #fff}
+.ci h3{font:400 8.4cqw/1.1 'Great Vibes',cursive;text-align:center;color:#a8245a;white-space:nowrap}
+.ci b{color:#d81b60;font-weight:700}.ci .sig{text-align:right}
+.cf{transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .4s .7s;overflow:hidden;color:#8e1f4a;display:grid;align-content:end;justify-items:end;padding:0 7cqw 9cqw;backface-visibility:hidden}
+.cf::before,.cf::after{content:"";position:absolute;left:-20%;width:140%;height:1cqw;border-radius:1cqw;background:repeating-linear-gradient(90deg,#8e1f4a 0 1cqw,#c2567e 1cqw 2cqw);top:41%;transform:rotate(-27deg);box-shadow:0 .5cqw .6cqw #0004}
+.cf::after{top:47%;transform:rotate(-22deg)}
+.cf span{font:400 15cqw/1 'Great Vibes',cursive}.cf small{font:400 5.4cqw/1.2 'Satisfy',cursive}
+.copen .cf{transform:rotateY(-125deg);opacity:0;pointer-events:none}
+</style>
+<section class="page" data-lights id="pgCard" style="--hand:'Kalam','Patrick Hand',cursive;--rfont:'Great Vibes',cursive" aria-label="Page 3, a letter for you">
+<i class="fw" style="left:8%;top:22%;--c:#ffd98a;--s:22cqw"></i><i class="fw" style="left:93%;top:62%;--c:#ff8fd6;--s:22cqw;--d:-1.7s"></i>
+<div class="cardw"><div class="ci"><div class="in" data-fit="box" style="overflow:hidden"><h3>Happy New Year</h3><p>Dear <b data-to></b>,</p><div id="letter" style="display:contents"></div><p class="sig"><span data-k="sign_off"></span> <b data-from></b></p></div></div>
+<div class="cf" style="grid-template-columns:minmax(0,1fr)"><span data-fit="w" style="max-width:100%;white-space:nowrap">For <i data-to style="font-style:normal"></i></span><small>a letter, just for you <i class="hr" aria-hidden="true"></i></small></div></div>
+<canvas class="deco"></canvas>
+<h2 class="at rib" style="top:13cqw"><span style="font-size:9cqw;padding-top:1.6cqw">A Letter For You</span></h2>
+<button class="hit" id="cardHit" style="left:11cqw;top:31cqw;width:78cqw;height:108cqw" aria-label="Open the card"></button>
+<p class="at" style="top:146cqw"><span class="hint" id="hintCard">Tap the card</span></p>
+</section>
+
+<!-- 4 · OUR LITTLE MEMORIES: album page with a scrapbook border -->
+<style>
+.album{position:absolute;left:10cqw;right:10cqw;top:32cqw;height:88cqw;border-radius:2cqw;background:linear-gradient(135deg,#25212e,#111016);box-shadow:0 1.6cqw 2.6cqw #000c,inset 0 0 0 .5cqw #ffffff14;transform:rotate(-2deg)}
+.pols{position:absolute;left:12cqw;right:12cqw;top:33cqw;height:86cqw;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2.6cqw 3.4cqw;transform:rotate(-2deg)}
+.pol{--w:33cqw;display:block;width:var(--w);padding:2cqw 2cqw 0;background:#fff;border-radius:.8cqw;box-shadow:0 1.2cqw 2cqw #000000b3;transform:rotate(var(--r,0deg));cursor:zoom-in;animation:hang 4s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes hang{to{transform:rotate(calc(var(--r,0deg) * -.35)) translateY(-1cqw)}}
+.pol i{display:grid;place-items:center;aspect-ratio:1;border-radius:.4cqw;background:var(--g) center/cover;font:400 calc(var(--w)*.3)/1 var(--hand);color:#ffffffd9;font-style:normal}
+.pol b{display:block;height:calc(var(--w)*.17);text-align:right;padding-right:1cqw;color:#ff2f4f;font:400 calc(var(--w)*.14)/1.2 var(--hand)}
+.pols[data-n="1"] .pol{--w:54cqw}.pols[data-n="2"] .pol{--w:34cqw}.pols[data-n="5"] .pol,.pols[data-n="6"] .pol{--w:22.5cqw}
+.lb{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#0a0930d9;opacity:0;pointer-events:none;transition:opacity .3s;cursor:zoom-out}
+.lb.on{opacity:1;pointer-events:auto}.lb .pol{--w:76cqw;--r:-2deg;animation:none;cursor:zoom-out}
+</style>
+<section class="page" data-lights style="--hand:'Caveat','Patrick Hand',cursive" aria-label="Page 4, our little memories">
+<div class="wood" style="left:22cqw;width:56cqw;top:14cqw;height:13cqw;--r:-2deg;font:600 8.6cqw/1 var(--hand)">Our Memories <i class="hr" aria-hidden="true"></i></div>
+<div class="album"></div><div class="pols" id="pols"></div>
+<div class="pw" style="left:15cqw;right:15cqw;top:125cqw;height:14cqw;--r:1.5deg"><div class="paper" data-torn="3"></div><p class="pin" data-fit="w" style="padding:3cqw 3cqw;font-size:5.1cqw;white-space:nowrap"><span data-k="memories"></span> <i class="hr" aria-hidden="true"></i></p></div>
+<canvas class="deco"></canvas>
+<div class="lb" id="lb"></div>
+</section>
+
+<!-- 5 · A LITTLE GIFT -->
+<style>
+#gmsg{opacity:0;transform:rotate(1deg) translateY(8cqw) scale(.8);transition:opacity .5s .7s,transform .7s .7s cubic-bezier(.3,1.5,.5,1)}
+.gopen #gmsg{opacity:1;transform:rotate(1deg)}
+</style>
+<section class="page" data-lights id="pgGift" style="--rfont:'Lobster',cursive" aria-label="Page 5, a little gift">
+<i class="fw" style="left:10%;top:36%;--c:#9bd4ff;--s:22cqw"></i><i class="fw" style="left:91%;top:30%;--c:#ffd98a;--s:24cqw;--d:-1.5s"></i>
+<div class="pw" id="gmsg" data-fit="in" style="top:112cqw;height:31cqw"><div class="paper" data-torn="11"></div><div class="pin" style="padding:4.4cqw 6cqw"><p style="font-size:6cqw;color:#e0245e;white-space:nowrap">For <span data-to></span> <i class="hr" aria-hidden="true"></i></p><p id="gtext" style="font-size:4.9cqw;line-height:1.25"></p></div></div>
+<canvas class="deco"></canvas>
+<h2 class="at rib" style="top:15cqw"><span>A Little Gift <i class="hr" aria-hidden="true"></i></span></h2>
+<button class="hit" id="giftHit" style="left:22cqw;top:56cqw;width:56cqw;height:56cqw" aria-label="Open the gift"></button>
+<p class="at" style="top:122cqw"><span class="hint" id="hintGift">Tap the box</span></p>
+</section>
+
+<!-- 6 · MY WISHES FOR YOU: dreamy pink sky -->
+<style>
+.glass{position:absolute;left:12cqw;right:12cqw;border-radius:7cqw;background:#fffffff2;border:.8cqw dashed #ff8fc4;box-shadow:0 0 0 1.5cqw #ffffffb8,0 2.4cqw 3cqw #5a1a6b80;color:#6a2350}
+.wl{list-style:none;padding:8cqw 6cqw 7cqw 8cqw;display:grid;gap:6cqw}
+.wl li{display:flex;align-items:center;gap:4cqw;text-align:left;font-size:6.6cqw;line-height:1.1}
+.ck{flex:none;position:relative;width:7.6cqw;height:7.6cqw;border:.75cqw solid #ff5f9e;border-radius:50%;background:#fff}
+.ck::after{content:"";position:absolute;inset:1.3cqw;background:#ff2f6f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(0)}
+.page.active .ck::after{animation:tick .45s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(1s + var(--k)*.4s)}
+@keyframes tick{to{transform:scale(1)}}
+</style>
+<section class="page dream" style="--hand:'Gochi Hand','Patrick Hand',cursive;--rfont:'Chewy',cursive" aria-label="Page 6, my wishes for you">
+<i class="fw" style="left:50%;top:27%;--c:#fff;--s:30cqw"></i><i class="fw" style="left:9%;top:52%;--c:#fff;--s:22cqw;--d:-1.2s"></i><i class="fw" style="left:92%;top:64%;--c:#fff6c9;--s:24cqw;--d:-2.2s"></i>
+<i class="halo" style="left:16cqw;top:29cqw;width:44cqw;height:44cqw;margin:-22cqw"></i>
+<i class="clouds"></i>
+<div class="glass" style="top:40cqw"><ul class="wl" id="wl"></ul></div>
+<canvas class="deco"></canvas>
+<h2 class="at rib" style="top:12cqw;left:26cqw;right:20cqw"><span style="font-size:6.2cqw">My Wishes For You</span></h2>
+</section>
+
+<!-- 7 · YOU ARE SPECIAL: pearl frame -->
+<style>
+.blob{display:inline-block;color:#fff;padding:1.6cqw 7cqw 2.6cqw;background:#3a1a4a;border-radius:44% 56% 52% 48%/62% 52% 48% 38%;font:400 7cqw/1.2 'Pacifico',cursive;box-shadow:0 1.2cqw 2cqw #0009,inset 0 0 0 .4cqw #ffffff26}
+.note{position:absolute;left:19cqw;right:19cqw;top:76cqw;height:64cqw;border-radius:5cqw;background:radial-gradient(#ffd3e859 .5cqw,transparent .6cqw) 0 0/4cqw 4cqw,linear-gradient(#fffafc,#ffeef5);color:#7a2350;display:grid;place-items:center;padding:9cqw 5cqw 4cqw;font:400 5.8cqw/1.28 'Satisfy',cursive;box-shadow:inset 0 0 4cqw #ffb3d199}
+</style>
+<section class="page" data-lights style="--hand:'Satisfy',cursive" aria-label="Page 7, you are special">
+<i class="fw" style="left:9%;top:40%;--c:#ff8fd6;--s:22cqw"></i><i class="fw" style="left:92%;top:34%;--c:#9bd4ff;--s:22cqw;--d:-1.4s"></i>
+<i class="clouds"></i>
+<div class="note" data-fit="box" style="overflow:hidden"><p id="special"></p></div>
+<canvas class="deco"></canvas>
+<h2 class="at" style="top:11cqw"><span class="blob">Just for You <i class="hr" aria-hidden="true"></i></span></h2>
+</section>
+
+<!-- 8 · MY PROMISES: teddy, signpost, lamp, snow -->
+<style>
+.prom{list-style:none;padding:13cqw 8cqw 6cqw;display:grid;gap:4.4cqw;position:relative;font-size:5.6cqw;line-height:1.15}
+.prom li{display:flex;gap:1.6cqw;align-items:baseline}.prom li::before{content:"";flex:none;width:4cqw;height:3.6cqw;background:#e0245e;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.4C5 16.2 1 12.3 1 7.4 1 3.9 3.7 1.3 7 1.3c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.6 6 6.1 0 4.9-4 8.8-11 14z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sp{font-size:4.3cqw!important}
+</style>
+<section class="page" data-lights style="--hand:'Patrick Hand',cursive" aria-label="Page 8, my promises">
+<i class="fw" style="left:12%;top:16%;--c:#ff8fd6;--s:26cqw"></i><i class="fw" style="left:90%;top:50%;--c:#ffd98a;--s:22cqw;--d:-1.3s"></i><i class="fw" style="left:8%;top:56%;--c:#9bd4ff;--s:18cqw;--d:-2.4s"></i>
+<div class="wood" style="left:40cqw;width:52cqw;top:15cqw;height:21cqw;--r:2deg"></div>
+<i class="halo" style="left:6.5cqw;top:116cqw;width:46cqw;height:46cqw;margin:-23cqw"></i>
+<div class="pw" data-fit="in" style="top:41cqw;height:79cqw;--r:-1deg"><div class="paper" data-torn="13"></div><ul class="prom" id="prom" style="text-align:left"></ul></div>
+<i class="post" style="left:33cqw;width:4.4cqw;top:126cqw;height:44cqw"></i>
+<div class="wood sp" data-fit="box" style="left:15cqw;width:40cqw;top:126cqw;height:8.4cqw;--r:-2deg;white-space:nowrap;overflow:hidden;padding:0 4cqw"><span data-k="signs.0"></span></div>
+<div class="wood sp" data-fit="box" style="left:16cqw;width:40cqw;top:135.5cqw;height:8.4cqw;--r:1.5deg;white-space:nowrap;overflow:hidden;padding:0 4cqw"><span data-k="signs.1"></span></div>
+<div class="wood sp" data-fit="box" style="left:14cqw;width:43cqw;top:145cqw;height:8.4cqw;--r:-1deg;white-space:nowrap;overflow:hidden;padding:0 4cqw"><span><span data-k="signs.2"></span> <i class="hr" aria-hidden="true"></i></span></div>
+<i class="clouds snow"></i>
+<canvas class="deco"></canvas>
+<h2 class="at" style="top:16.5cqw;left:40cqw;right:8cqw"><span class="puff pk" style="display:inline-block;font:400 10cqw/1.1 'Lobster',cursive;transform:rotate(2deg)">My Promises</span></h2>
+</section>
+
+<!-- 9 · THE FINAL SURPRISE -->
+<style>
+.fin{cursor:pointer}
+.nheart{position:absolute;left:11cqw;width:78cqw;top:27cqw;height:70cqw;overflow:visible}
+.nheart path{fill:#ff8fc62e;stroke:#ff4fa8;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #ff8fd0) drop-shadow(0 0 14px #ff8fd0b3)}
+.page.active .nheart path{animation:draw 2.2s ease-out both,flick 3.2s ease-in-out 2.2s infinite}
+@keyframes draw{from{stroke-dashoffset:1;fill:#ff8fc600}}
+@keyframes flick{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.6}52%{opacity:1}}
+.neon{font:400 12cqw/1 var(--script);color:#ff3f9f;text-shadow:0 .25cqw 0 #fff,0 .7cqw 0 #c2186b,0 0 4cqw #ff8fd0}
+.neon.y{font:800 16cqw/1 var(--display);color:#ffb300;text-shadow:0 .25cqw 0 #fff,0 .7cqw 0 #c77700,0 0 4cqw #ffd98a}
+.again{font:800 max(13px,4.2cqw)/1 var(--display);padding:3.2cqw 6cqw 2.6cqw;border-radius:9cqw;background:linear-gradient(#ffa3cf,#ff62a8);color:#fff;box-shadow:0 1.1cqw 0 #b0206a}
+</style>
+<section class="page fin" id="fin" data-lights style="--hand:'Satisfy',cursive" aria-label="Page 9, the final surprise">
+<svg class="nheart" viewBox="0 0 200 180" aria-hidden="true"><path pathLength="1" d="M100 168C22 112 8 46 52 24c26-12 44 6 48 24 4-18 22-36 48-24 44 22 30 88-48 144z"/></svg>
+<canvas class="deco"></canvas>
+<h2 class="at" style="top:45cqw" aria-label="Happy New Year 2027"><span class="neon">Happy</span><br><span class="neon" style="font-size:13cqw">New Year</span><br><span class="neon y" style="display:inline-block;margin-top:1cqw">2027</span></h2>
+<p class="at rib cr" data-fit="w" style="top:101.5cqw;left:4cqw;right:4cqw"><span style="font:400 7cqw/1.2 'Satisfy',cursive"><i data-k="forever" style="font-style:normal"></i> <i class="hr" aria-hidden="true"></i></span></p>
+<p class="at sky" data-fit="w" style="top:117.5cqw;font-size:7cqw;white-space:nowrap"><i data-k="closing" style="font-style:normal"></i> <i data-from style="color:#e0245e;font-style:normal"></i></p>
+<div class="at" style="top:129cqw;left:4cqw;right:4cqw"><button class="wish" id="wishBack">Send New Year wishes back <i class="hr" aria-hidden="true"></i></button>
+<p style="margin-top:3cqw;display:flex;gap:4cqw;justify-content:center;align-items:center"><button class="again" id="again" style="padding:2.4cqw 4.6cqw 2cqw;font-size:max(12px,3.6cqw)">Read it again</button><span class="sky" style="font:400 4.2cqw/1 'Patrick Hand',cursive">tap for fireworks</span></p>
+<a class="made" href="/" target="_blank" rel="noopener">Made with <b>DilSeCraft</b></a></div>
+</section>
+
+</div></main>
+
+<nav class="bar" aria-label="Pages">
+<button id="prev" disabled>‹ Back</button>
+<div class="prog"><span id="count">1 / 9</span><i><b id="fill"></b></i></div>
+<button id="snd" aria-pressed="true" aria-label="Sound"><i class="nt" aria-hidden="true"></i> On</button>
+<button id="next">Next ›</button>
+</nav>
+
+<script src="/assets/js/vendor/three-r128.min.js?v=1795860522"></script>
+<script>
+/* ============ DilSeCraft: what the buyer personalises comes from the host ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=Math.random,pick=a=>a[R()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+const GC=window.__GIFT_CFG__||{},DEMO=!!window.__GIFT_DEMO__,PREVIEW=!!window.__GIFT_PREVIEW__;
+const AS="/assets/gifts/keepsake/new-year-book/";
+const PRESETS={"couple": {"cover_sign": "Here's to new beginnings and endless happiness\u2026", "cover_line": "New Year\u2026 New Dreams\u2026\nSame Us\u2026 Forever\u2026", "box_open": "Hello, 2027! All yours", "letter": ["2026 had its plot twists, and you were the best part of mine.", "May 2027 bring you more love, more smiles, more success and slow, happy mornings.", "Whatever you chase this year, I'm in your corner. Front row, loudest clap."], "sign_off": "Yours always,", "memories": "A year full of beautiful moments\u2026", "gift": "A year that hugs you back, a teddy to squeeze, and all my love inside.", "wishes": ["Be happy, always", "Achieve big dreams", "Stay healthy", "Grow together", "And never let go"], "special": "May this New Year bring a million reasons to smile\u2026 because you deserve all the happiness in the world.", "promises": ["To listen first, always", "To make you laugh every single day", "To be your safe place", "To make 2027 our best year yet"], "signs": ["New Dreams\u2026", "New Memories\u2026", "Together Forever\u2026"], "forever": "Forever & Always", "closing": "with all my love,"}, "family": {"cover_sign": "Here's to good health and a happy home\u2026", "cover_line": "New Year\u2026 New Joys\u2026\nSame Family\u2026 Always\u2026", "box_open": "Hello, 2027! Made for us", "letter": ["2026 had its ups and downs, and all of you held me through every one of them.", "May 2027 bring good health, peace at home, more festivals together and lots of laughter at dinner.", "Whatever this year brings, we face it together. That is what family does."], "sign_off": "With love,", "memories": "A year full of family moments\u2026", "gift": "A year of hugs, home-cooked food and all my love, wrapped up for you.", "wishes": ["Good health for all", "Peace at home", "More trips together", "Dreams come true", "Always together"], "special": "May this New Year fill our home with laughter and our hearts with peace\u2026 because you deserve all the happiness in the world.", "promises": ["To call home more often", "To make you proud every day", "To be there, whatever happens", "To make 2027 our best year yet"], "signs": ["New Joys\u2026", "New Memories\u2026", "Family Forever\u2026"], "forever": "Family Forever", "closing": "with all my love,"}, "bro": {"cover_sign": "Here's to new goals and bigger wins\u2026", "cover_line": "New Year\u2026 New Plans\u2026\nSame Bros\u2026 Always\u2026", "box_open": "Hello, 2027! Let's go", "letter": ["2026 had its plot twists, and you had my back through every single one.", "May 2027 bring you big wins, good health, a fat salary hike and many more road trips.", "Whatever you chase this year, I'm in your corner. Front row, loudest cheer."], "sign_off": "Your bro always,", "memories": "A year full of legendary moments\u2026", "gift": "A year of good vibes, endless chai and a bro who always picks up the call.", "wishes": ["Big wins at work", "Stay fit and healthy", "More road trips", "Your dream ride", "Bros forever"], "special": "May this New Year bring you every win you have been working for\u2026 because you deserve all the success in the world.", "promises": ["To always have your back", "To never skip our chai breaks", "To pick up, even at 3 AM", "To make 2027 our best year yet"], "signs": ["New Goals\u2026", "New Trips\u2026", "Bros Forever\u2026"], "forever": "Brothers Forever", "closing": "cheers from your bro,"}, "bestie": {"cover_sign": "Here's to new adventures and endless gossip\u2026", "cover_line": "New Year\u2026 New Dreams\u2026\nSame Besties\u2026 Forever\u2026", "box_open": "Hello, 2027! All yours", "letter": ["2026 had its plot twists, and you made every single one of them fun.", "May 2027 bring you more smiles, more caf\u00e9 dates, more success and zero drama.", "Whatever you chase this year, I'm right beside you. Your loudest cheerleader."], "sign_off": "Your bestie always,", "memories": "A year full of crazy moments\u2026", "gift": "A year of voice notes, caf\u00e9 dates and a bestie who is always on your side.", "wishes": ["Be happy, always", "Achieve big dreams", "Stay healthy", "More trips together", "Besties forever"], "special": "May this New Year bring a million reasons to smile\u2026 because you deserve all the happiness in the world.", "promises": ["To listen to every rant", "To hype you up, always", "To be your safe place", "To make 2027 our best year yet"], "signs": ["New Dreams\u2026", "New Adventures\u2026", "Besties Forever\u2026"], "forever": "Besties Forever", "closing": "with all my love,"}};
+const RELS=['couple','family','bro','bestie'],REL_LABEL={couple:'A partner',family:'Family',bro:'Bro',bestie:'Bestie'};
+const NAMES={couple:['Aarohi','Kabir'],family:['My Family','Kabir'],bro:['Rohan','Kabir'],bestie:['Aarohi','Meera']};
+const sstr=v=>typeof v==='string'?v:(v==null?'':String(v));
+const cssUrl=u=>'url("'+String(u).replace(/["\\\n\r]/g,c=>encodeURIComponent(c))+'")';
+// hosted = inside the builder (it sends ks-live right after ks-ready); the "See it made for" switch is for the Try-it demo only
+let REL='couple',T={},TO='',FROM='',PH=[],SONG='',demoRel='',hosted=false,quiet=false,replied=false,bopen=false,fitT=0;
+function post(m){try{if(window.parent&&window.parent!==window)window.parent.postMessage(m,location.origin)}catch(e){}}
+
+function adopt(src){
+  src=src||{};
+  const ks=(src.ks&&typeof src.ks==='object')?src.ks:{};
+  const own0=PRESETS[ks.relation]?ks.relation:'couple';
+  REL=demoRel&&PRESETS[demoRel]?demoRel:own0;
+  const P=PRESETS[REL],own=REL===own0;
+  TO=(sstr(src.to).trim()||NAMES[REL][0]).slice(0,24);
+  FROM=(sstr(src.from).trim()||NAMES[REL][1]).slice(0,24);
+  const fill=v=>sstr(v).replace(/\{\{\s*NAME\s*\}\}/g,TO).replace(/\{\{\s*SENDER_NAME\s*\}\}/g,FROM);
+  // the demo shows one relation's preset whole (the buyer's words never mix into another relation)
+  const W=(k,max)=>{const v=own?sstr(ks[k]).trim():'';return fill(v!==''?v:P[k]).slice(0,max)};
+  const L=(k,i,max)=>{const a=own&&Array.isArray(ks[k])?ks[k]:[],v=sstr(a[i]).trim();return fill(v!==''?v:P[k][i]).slice(0,max)};
+  T={cover_sign:W('cover_sign',60),cover_line:W('cover_line',64),box_open:W('box_open',30),sign_off:W('sign_off',22),memories:W('memories',40),
+    gift:W('gift',120),special:W('special',160),forever:W('forever',22),closing:W('closing',24),
+    letter:[0,1,2].map(i=>L('letter',i,170)),wishes:[0,1,2,3,4].map(i=>L('wishes',i,24)),promises:[0,1,2,3].map(i=>L('promises',i,46)),signs:[0,1,2].map(i=>L('signs',i,20))};
+  const ph=(Array.isArray(src.photos)?src.photos:[]).map(p=>sstr(p&&typeof p==='object'?p.url:p)).filter(Boolean).slice(0,6);
+  PH=own&&ph.length?ph:((DEMO||PREVIEW)?[1,2,3,4].map(i=>AS+'demo/'+REL+'/'+i+'.webp'):[]);
+  SONG=sstr(src.song_url);
+}
+
+/* polaroids: as many as there are photos (1 to 6); sample cards when none are given */
+function pols(){const ph=PH,sample=!ph.length,GR=['linear-gradient(160deg,#ffb3d1,#ffd9a8)','linear-gradient(160deg,#b9a8ff,#ffb3d9)','linear-gradient(160deg,#ffd98a,#ff9cc2)','linear-gradient(160deg,#9bd4ff,#d9b8ff)'],
+n=sample?4:ph.length,box=$('#pols'),lb=$('#lb');box.innerHTML='';box.dataset.n=n;
+for(let k=0;k<n;k++){const b=el('button','pol'),i=el('i');if(sample)i.innerHTML='<i class="hr" aria-hidden="true" style="width:.9em;height:.8em"></i>';b.setAttribute('aria-label','Photo '+(k+1));b.style.setProperty('--g',sample?GR[k%4]:cssUrl(ph[k]));b.style.setProperty('--r',[-5,4,3,-4,5,-3][k]+'deg');b.style.setProperty('--d',-k*.9+'s');
+const h=el('b');h.innerHTML='<i class="hr" aria-hidden="true"></i>';b.append(i,h);b.onclick=()=>{lb.innerHTML='';const c=b.cloneNode(true);c.removeAttribute('style');c.style.setProperty('--g',b.style.getPropertyValue('--g'));lb.append(c);lb.classList.add('on');sfx.pop()};box.append(b)}
+lb.onclick=()=>lb.classList.remove('on')}
+
+function boxWords(){const w=$('#boxWords');if(!w)return;w.textContent=bopen?T.box_open+' ':'Something big is inside…';if(bopen)w.insertAdjacentHTML('beforeend','<i class="hr" aria-hidden="true"></i>');fit($('#boxTxt'))}
+
+/* long words shrink to fit their paper / board / ribbon instead of spilling over */
+function fit(e){if(!e)return;const page=e.closest('.page');if(!page||!page.clientWidth)return;
+const t=e.classList.contains('rib')&&e.firstElementChild?e.firstElementChild:e;   // a ribbon's span carries its own size
+if(t.dataset.fs0==null)t.dataset.fs0=t.style.fontSize||'';t.style.fontSize=t.dataset.fs0;
+const mode=e.dataset.fit||'w',cq=page.clientWidth/100,tgt=mode==='in'?e.lastElementChild||e:e;
+const over=()=>{if(mode==='w')return e.scrollWidth>e.clientWidth+1;
+ if(mode==='box')return e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
+ if(mode==='in'){const kid=e.querySelector('.pin,.prom')||e;return kid.offsetHeight>e.clientHeight+1}
+ if(mode.startsWith('h:'))return e.offsetHeight>parseFloat(mode.slice(2))*cq+1;return false};
+const start=parseFloat(getComputedStyle(t).fontSize)||16;let f=start;
+if(mode==='box'&&over())e.style.lineHeight='1.22';
+for(let k=0;k<26&&over();k++){f*=.94;t.style.fontSize=f+'px';
+ if(mode==='in')$$('p,li,ul',e).forEach(x=>{if(x.dataset.fs1==null)x.dataset.fs1=x.style.fontSize||'';const b=parseFloat(x.dataset.fsb||(x.dataset.fsb=getComputedStyle(x).fontSize));x.style.fontSize=(b*f/start)+'px'})}
+if(mode==='in'&&f===start)$$('p,li,ul',e).forEach(x=>{if(x.dataset.fs1!=null)x.style.fontSize=x.dataset.fs1})}
+function fitAll(){$$('[data-fit]').forEach(e=>{if(e.dataset.fit==='in')$$('p,li,ul',e).forEach(x=>{if(x.dataset.fs1!=null){x.style.fontSize=x.dataset.fs1;delete x.dataset.fsb}})});$$('[data-fit]').forEach(fit)}
+
+function relSwitch(){let sw=$('#relsw');if(!DEMO||hosted){sw&&sw.remove();return}
+if(!sw){sw=el('div','relsw');sw.id='relsw';sw.append(el('span','','See it made for'));RELS.forEach(r=>{const b=el('button','',REL_LABEL[r]);b.type='button';b.dataset.rel=r;
+ b.onclick=()=>{demoRel=r;adopt(GC);render()};sw.append(b)});document.body.append(sw)}
+$$('button',sw).forEach(b=>b.setAttribute('aria-pressed',b.dataset.rel===REL?'true':'false'));sw.hidden=typeof cur==='number'&&cur!==0}
+
+/* ---- fill the pages ---- */
+function render(){
+$$('[data-to]').forEach(e=>e.textContent=TO);$$('[data-from]').forEach(e=>e.textContent=FROM);
+$$('[data-k]').forEach(e=>{const p=e.dataset.k.split('.');e.textContent=p.length>1?T[p[0]][+p[1]]:T[p[0]]});
+const lt=$('#letter');lt.innerHTML='';T.letter.forEach(t=>{if(t)lt.append(el('p','',t))});
+$('#gtext').textContent=T.gift;$('#special').textContent=T.special;
+const pr=$('#prom');pr.innerHTML='';T.promises.forEach(t=>pr.append(el('li','',t)));
+const wl=$('#wl');wl.innerHTML='';T.wishes.forEach((w,k)=>{const li=el('li'),c=el('i','ck');c.style.setProperty('--k',k);li.append(c,el('span','',w));wl.append(li)});
+pols();boxWords();relSwitch();setSong();fitAll()}
+
+/* ---- the gift's song (theme music, or the buyer's own upload) plays after the first tap ---- */
+const bgm=new Audio();bgm.loop=true;bgm.preload='none';let wantMusic=false;
+function setSong(){if(SONG&&bgm.getAttribute('src')!==SONG){bgm.src=SONG;music()}}
+function music(){if(!SONG||!wantMusic)return;if(mute)bgm.pause();else bgm.play().catch(()=>{})}
+addEventListener('pointerdown',()=>{if(!wantMusic&&!PREVIEW){wantMusic=true;music()}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else music()});
+
+adopt(GC);
+/* torn paper edges */
+$$('[data-torn]').forEach(p=>{let s=+p.dataset.torn*7919;const r=()=>(s=(s*9301+49297)%233280)/233280,P=[],st=3.4;
+for(let x=0;x<=100;x+=st)P.push([x,r()*1.7]);for(let y=st;y<=100;y+=st)P.push([100-r()*2.2,y]);for(let x=100-st;x>=0;x-=st)P.push([x,100-r()*1.7]);for(let y=100-st;y>0;y-=st)P.push([r()*2.2,y]);
+p.style.clipPath='polygon('+P.map(q=>q[0].toFixed(1)+'% '+q[1].toFixed(1)+'%').join(',')+')'});
+/* string lights along two sagging wires */
+$$('[data-lights]').forEach(pg=>{[[-14,64],[48,66]].forEach(([l,w],s)=>{const wr=el('i','wire');wr.style.cssText=`left:${l}cqw;width:${w}cqw`;pg.prepend(wr);
+for(let k=1;k<6;k++){const u=k/6,dx=(u-.5)*2,b=el('i','bulb');b.style.cssText=`left:${l+w*u}cqw;top:${-1+12*Math.sqrt(1-dx*dx)}cqw;animation-delay:${-(k+s*3)*.37}s`;wr.after(b)}})});
+
+/* ---- tiny synth ---- */
+let AC=null,mute=false;
+function tone(f,t=.15,type='sine',v=.12,to=0){if(mute||quiet)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+t)}catch(e){}}
+const sfx={pop:()=>tone(520,.12,'triangle',.16,140),flip:()=>tone(300,.09,'sine',.06,520),boom:()=>tone(170,.35,'sawtooth',.05,50),chime:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.5,'sine',.1),i*110))};
+$('#snd').onclick=function(){mute=!mute;this.innerHTML='<i class="nt" aria-hidden="true"></i> '+(mute?'Off':'On');this.setAttribute('aria-pressed',!mute);if(!mute)sfx.pop();music()};
+
+/* ---- page turning ---- */
+const book=$('#book'),pages=$$('.page'),N=pages.length;let cur=0,S3=null;
+function paint(){pages.forEach((p,k)=>{p.classList.toggle('flipped',k<cur);p.classList.toggle('active',k===cur);p.style.visibility=Math.abs(k-cur)<2?'visible':'hidden';p.style.zIndex=N-k;p.inert=k!==cur});
+$('#count').textContent=`${cur+1} / ${N}`;$('#fill').style.width=(cur+1)/N*100+'%';$('#prev').disabled=!cur;$('#next').disabled=cur===N-1}
+function go(i){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;$('#lb').classList.remove('on');cur=i;paint();sfx.flip();S3&&S3.show(cur);if(cur===N-1)sfx.chime();post({type:'ks-step',step:cur});const sw=$('#relsw');if(sw)sw.hidden=cur!==0}
+paint();
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=0,sy=0,sok=false;
+book.addEventListener('pointerdown',e=>{sok=true;sx=e.clientX;sy=e.clientY});
+book.addEventListener('pointerup',e=>{if(!sok)return;sok=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1))});
+
+/* ---- page actions ---- */
+const PARTY=[0xffb300,0xff4f9e,0xff8f3c,0xff8fc4,0x5fb8ff,0xa97bff];
+let gopen=false,copen=false;
+$('#giftHit').onclick=()=>{gopen=!gopen;sfx.pop();$('#pgGift').classList.toggle('gopen',gopen);$('#hintGift').hidden=gopen;S3&&S3.gift(gopen);if(gopen)setTimeout(sfx.chime,350)};
+$('#boxHit').onclick=()=>{bopen=!bopen;sfx.pop();$('#hintBox').textContent=bopen?'Tap to close':'Tap the box';boxWords();S3&&S3.box(bopen);if(bopen)setTimeout(sfx.chime,350)};
+$('#cardHit').onclick=()=>{copen=!copen;sfx.flip();$('#pgCard').classList.toggle('copen',copen);$('#hintCard').textContent=copen?'Tap to close':'Tap the card';S3&&S3.card(copen)};
+$('#fin').addEventListener('click',e=>{if(e.target.closest('button')||!S3)return;const b=book.getBoundingClientRect();S3.burst(((e.clientX-b.left)/b.width-.5)*10,(.5-(e.clientY-b.top)/b.height)*16.8,2.2,64,PARTY,7);sfx.boom()});
+$('#again').onclick=()=>go(0);
+$('#wishBack').onclick=function(e){e.stopPropagation();if(replied)return;replied=true;this.disabled=true;this.innerHTML='Your wishes are on their way <i class="hr" aria-hidden="true"></i>';
+const b=book.getBoundingClientRect(),r=this.getBoundingClientRect();S3&&S3.burst(((r.left+r.width/2-b.left)/b.width-.5)*10,(.5-(r.top-b.top)/b.height)*16.8,2.2,90,PARTY,8);sfx.chime();
+try{if(typeof window.notifyGiftReply==='function')window.notifyGiftReply('choice','Sent you New Year wishes back, '+FROM+'! Happy New Year 2027!')}catch(err){}};
+
+/* =====================================================================
+   3D decoration. One WebGL renderer draws the open page; pages that are
+   not open keep a frozen picture of their scene so they still look right while turning.
+   World units: the page is 10 wide and 16.8 tall, origin at its centre.
+   ===================================================================== */
+function init3D(){
+const T=THREE,TAU=Math.PI*2,PW=10,PH=16.8;
+const C=h=>new T.Color(h).convertSRGBToLinear();
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+renderer.outputEncoding=T.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,PW/PH,5,90),CD=(PH/2)/Math.tan(14*Math.PI/180);cam.position.set(0,0,CD);
+(function(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#fff1d2');g.addColorStop(.72,'#e0a850');g.addColorStop(1,'#6b4420');x.fillStyle=g;x.fillRect(0,0,512,256);
+x.fillStyle='#fff';[[30,24,110,64],[200,10,60,40],[290,20,130,46],[440,80,50,64]].forEach(r=>x.fillRect(...r));
+x.fillStyle='#ff9cc2';x.fillRect(170,104,70,30);x.fillStyle='#9bd8ff';x.fillRect(370,150,80,26);
+const tx=new T.CanvasTexture(c);tx.mapping=T.EquirectangularReflectionMapping;tx.encoding=T.sRGBEncoding;const p=new T.PMREMGenerator(renderer);scene.environment=p.fromEquirectangular(tx).texture;p.dispose()})();
+scene.add(new T.HemisphereLight(0xffffff,0xf0c8e0,.56));
+const sun=new T.DirectionalLight(0xfff3e2,.8);sun.position.set(-6,9,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-8,right:8,top:11,bottom:-11,near:1,far:50});sun.shadow.bias=-.0008;sun.shadow.normalBias=.03;scene.add(sun);
+const glint=new T.PointLight(0xffe2f0,.5,60);scene.add(glint);
+const ground=new T.Mesh(new T.PlaneGeometry(30,40),new T.ShadowMaterial({color:C(0x2a1038),opacity:.17}));ground.receiveShadow=true;scene.add(ground);
+
+/* materials and small helpers */
+const metal=(h,r=.2)=>new T.MeshStandardMaterial({color:C(h),metalness:1,roughness:r,envMapIntensity:1.3});
+const gloss=h=>new T.MeshPhysicalMaterial({color:C(h),roughness:.2,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.75});
+const matte=h=>new T.MeshStandardMaterial({color:C(h),roughness:.6,envMapIntensity:.5});
+const MG=metal(0xffcf5c,.17),YL=new T.MeshPhysicalMaterial({color:C(0xffbf1f),roughness:.28,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:.45}),PKG=gloss(0xff5fa2),PK2=gloss(0xffa9cf),RD=gloss(0xff2f52),CRM=gloss(0xfff1e0),PEARL=gloss(0xfff8f2),MF=new T.MeshStandardMaterial({vertexColors:true,roughness:.6,envMapIntensity:.5});
+const SPH=new T.SphereGeometry(1,14,9),BALL=new T.SphereGeometry(1,28,20);
+const mk=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;return o};
+const ball=(m,x,y,z,sx,sy,sz,par)=>{const b=mk(BALL,m,x,y,z);b.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);par&&par.add(b);return b};
+const M4=()=>new T.Matrix4();
+function piece(geo,m,col){const g=geo.toNonIndexed();g.applyMatrix4(m);const n=g.attributes.position.count,a=new Float32Array(n*3),k=C(col);for(let i=0;i<n;i++){a[i*3]=k.r;a[i*3+1]=k.g;a[i*3+2]=k.b}g.setAttribute('color',new T.BufferAttribute(a,3));return g}
+function merge(ps){let n=0;ps.forEach(p=>n+=p.attributes.position.count);const P=new Float32Array(n*3),Nn=new Float32Array(n*3),K=new Float32Array(n*3);let o=0;
+ps.forEach(p=>{P.set(p.attributes.position.array,o);Nn.set(p.attributes.normal.array,o);K.set(p.attributes.color.array,o);o+=p.attributes.position.count*3});
+const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Nn,3));g.setAttribute('color',new T.BufferAttribute(K,3));return g}
+const petal=(a,cup,r,len,wid,th,z=0)=>M4().makeRotationZ(a).multiply(M4().makeRotationY(-cup)).multiply(M4().makeTranslation(r,0,z)).multiply(M4().makeScale(len,wid,th));
+const blob=(x,y,z,sx,sy,sz)=>M4().makeTranslation(x,y,z).multiply(M4().makeScale(sx,sy,sz));
+/* flowers baked into single meshes */
+const FL={};
+function flower(kind,c1,c2,cc=0xffc23a){const key=kind+c1+c2;let g=FL[key];if(!g){const ps=[];
+if(kind==='blossom'){for(let i=0;i<5;i++)ps.push(piece(SPH,petal(i/5*TAU,.3,.42,.45,.37,.11),c1));for(let i=0;i<5;i++)ps.push(piece(SPH,petal(i/5*TAU+.63,.85,.2,.22,.15,.07,.04),c2));ps.push(piece(SPH,blob(0,0,.14,.16,.16,.13),cc))}
+if(kind==='daisy'){for(let i=0;i<13;i++)ps.push(piece(SPH,petal(i/13*TAU,.16,.5,.43,.135,.06),c1));ps.push(piece(SPH,blob(0,0,.1,.27,.27,.17),cc))}
+if(kind==='rose'){[[7,.3,.52,.5,.4],[6,.8,.38,.42,.34],[5,1.12,.25,.34,.28],[4,1.36,.12,.25,.2],[3,1.5,.03,.18,.15]].forEach(([n,cup,r,len,wid],L)=>{for(let i=0;i<n;i++)ps.push(piece(SPH,petal(i/n*TAU+L*.55,cup,r,len,wid,.1),L%2?c2:c1))})}
+g=FL[key]=merge(ps)}return mk(g,MF)}
+const LF={};function leaf(col){let g=LF[col];if(!g)g=LF[col]=merge([piece(SPH,M4().makeRotationX(.5).multiply(blob(.56,.06,0,.56,.16,.04)),col),piece(SPH,M4().makeRotationX(-.5).multiply(blob(.56,-.06,0,.56,.16,.04)),col)]);return mk(g,MF)}
+
+/* scene graph: one group per page. SW = things that sway, A = per-frame animators, IN = things that pop in */
+const G=pages.map(()=>{const g=new T.Group();scene.add(g);return g}),SW=pages.map(()=>[]),A=pages.map(()=>[]),IN=pages.map(()=>[]);
+const pin=(i,o,d)=>{IN[i].push({o,s:o.scale.x,d:d==null?.4+R()*.8:d});return o};
+const add=(i,o,x,y,z,s=1,d)=>{o.position.set(x,y,z);o.scale.setScalar(s);G[i].add(o);pin(i,o,d);return o};
+function put(g,i,o,x,y,z,s){o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.set((R()-.5)*.5,(R()-.5)*.5,R()*TAU);g.add(o);SW[i].push({o,rx:o.rotation.x,ry:o.rotation.y,ph:R()*TAU});return pin(i,o)}
+const ROSE=[[0xff6f9f,0xffb3cb],[0xffa9c6,0xffe0ea],[0xfff3f6,0xffffff]];
+/* rose corner: drawn for the top-left corner, rotated for the others */
+function roses(i,x,y,rot,s){const g=new T.Group();g.position.set(x,y,0);g.rotation.z=rot;g.scale.setScalar(s);G[i].add(g);
+[[.5,-.5,-.8,1.5,0x79c68f],[1.9,.35,.35,1.1,0x4e9f73],[.45,-1.9,-1.85,1.1,0x4e9f73],[-.4,.5,2.4,.9,0x79c68f],[2.9,-.2,-.35,.95,0x79c68f],[-.25,-2.9,-1.45,.95,0x79c68f],[1.25,-1.25,-.8,.9,0x4e9f73]].forEach(([lx,ly,r,sc,col])=>{const o=leaf(col);o.position.set(lx,ly,.14);o.rotation.set(0,-.22,r);o.scale.setScalar(sc);g.add(o)});
+put(g,i,flower('rose',...ROSE[0]),0,0,.55,1.5);put(g,i,flower('rose',...ROSE[1]),1.55,.25,.4,1.1);put(g,i,flower('rose',...ROSE[2]),.2,-1.6,.4,1.0);put(g,i,flower('blossom',0xffd3df,0xff9cc2),2.6,.05,.3,.7);put(g,i,flower('daisy',0xffffff,0xffffff),-.12,-2.65,.3,.62);put(g,i,flower('blossom',0xffffff,0xffd3df),1.0,-.75,.5,.5);
+pin(i,g,.25);return g}
+
+/* shapes used everywhere: heart, star, bow, pearls */
+const hs=new T.Shape();hs.moveTo(0,-.42);hs.bezierCurveTo(-.55,-.02,-.5,.42,-.22,.42);hs.bezierCurveTo(-.06,.42,0,.3,0,.22);hs.bezierCurveTo(0,.3,.06,.42,.22,.42);hs.bezierCurveTo(.5,.42,.55,-.02,0,-.42);
+const HEART=new T.ExtrudeGeometry(hs,{depth:.16,bevelEnabled:true,bevelThickness:.1,bevelSize:.09,bevelSegments:4,curveSegments:16});HEART.translate(0,0,-.08);
+const ss=new T.Shape();for(let k=0;k<10;k++){const r=k%2?.22:.48,a=k/10*TAU+Math.PI/2;ss[k?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+const STAR=new T.ExtrudeGeometry(ss,{depth:.1,bevelEnabled:true,bevelThickness:.07,bevelSize:.07,bevelSegments:3});STAR.translate(0,0,-.05);
+function bow(mat,sc){const g=new T.Group();[-1,1].forEach(sd=>{const l=ball(mat,sd*.55,.06,0,.52,.38,.2,g);l.rotation.z=sd*.32;const l2=ball(mat,sd*.5,.04,.12,.3,.2,.12,g);l2.rotation.z=sd*.32;const tl=ball(mat,sd*.3,-.58,-.02,.17,.5,.07,g);tl.rotation.z=sd*.42});ball(mat,0,0,.08,.21,.24,.2,g);g.scale.setScalar(sc);return g}
+/* heart balloon tied with a bow */
+function heartBalloon(i,x,y,s,mat){const g=new T.Group(),h=mk(HEART,mat||PKG);h.scale.set(2.6,2.6,3.2);g.add(h);const b=bow(PK2,.5);b.position.set(0,-1.35,.2);g.add(b);
+g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0,-1.4,0),new T.Vector3(.25,-2.3,0),new T.Vector3(-.15,-3.2,0),new T.Vector3(.2,-4.1,0)]),24,.022,5),matte(0xffe9f2)));
+add(i,g,x,y,1.3,s,.6);A[i].push(t=>{g.position.y=y+Math.sin(t*1.1+x)*.15;g.rotation.z=Math.sin(t*.8+x)*.07;h.rotation.y=Math.sin(t*.9)*.35});return g}
+function hearts(i,list){list.forEach(([x,y,z,s,m],k)=>{const o=add(i,mk(HEART,[PKG,PK2,RD][m||0]),x,y,z,s);o.rotation.z=(k%2?-1:1)*.2;A[i].push(t=>{o.rotation.y=Math.sin(t*1.2+k*2)*.6;o.position.y=y+Math.sin(t*1.3+k)*.12})})}
+function stars(i,list){list.forEach(([x,y,z,s],k)=>{const o=add(i,mk(STAR,YL),x,y,z,s);A[i].push(t=>{o.rotation.y=Math.sin(t*1.1+k*2)*.7;o.rotation.z=Math.sin(t*.8+k)*.2;o.position.y=y+Math.sin(t*1.4+k)*.1})})}
+function pearls(i,x,y,n,end){const g=new T.Group();for(let k=0;k<n;k++)ball(PEARL,0,-.12-k*.17,0,k%3===2?.09:.062,null,null,g);const e=mk(end==='star'?STAR:HEART,end==='star'?YL:PKG,0,-.36-n*.17,0);e.scale.setScalar(.46);g.add(e);add(i,g,x,y,.9,1,.5);A[i].push(t=>{g.rotation.z=Math.sin(t*1.2+x)*.1;e.rotation.y=Math.sin(t+x)*.8})}
+function bowAt(i,x,y,z,s,rz=0){const b=add(i,bow(PKG,s),x,y,z,s);b.rotation.z=rz;A[i].push(t=>b.rotation.y=Math.sin(t*.9+x)*.25);return b}
+/* a small wrapped present */
+function present(i,x,y,s,box,rib,ry=.5){const g=new T.Group();g.add(mk(new T.BoxGeometry(1.6,1.3,1.6),box),mk(new T.BoxGeometry(.34,1.32,1.62),rib),mk(new T.BoxGeometry(1.62,1.32,.34),rib),mk(new T.BoxGeometry(1.78,.36,1.78),box,0,.78,0),mk(new T.BoxGeometry(.36,.38,1.8),rib,0,.78,0),mk(new T.BoxGeometry(1.8,.38,.36),rib,0,.78,0));
+const b=bow(rib,.62);b.position.y=1.2;g.add(b);g.rotation.set(.38,ry,0);add(i,g,x,y,1,s,.5);A[i].push(t=>g.rotation.y=ry+Math.sin(t*.7+x)*.18);return g}
+/* crown */
+function crown(){const g=new T.Group();g.add(mk(new T.CylinderGeometry(.5,.46,.24,24),MG));for(let k=0;k<5;k++){const a=k/5*TAU;g.add(mk(new T.ConeGeometry(.14,.46,12),MG,Math.cos(a)*.42,.33,Math.sin(a)*.42));ball(PEARL,Math.cos(a)*.42,.6,Math.sin(a)*.42,.075,null,null,g);ball(PKG,Math.cos(a+.63)*.5,0,Math.sin(a+.63)*.5,.07,null,null,g)}g.rotation.x=.3;return g}
+/* teddy: pose 'sit' is the whole bear, 'peek' is a head and two paws looking over an edge */
+function teddy(o){o=Object.assign({fur:0xc98b5a,light:0xf5dcbc,ear:0xffa9c6,dark:null,pose:'sit',scarf:0,bow:0},o);
+const g=new T.Group(),F=matte(o.fur),L=matte(o.light),D=o.dark!=null?matte(o.dark):F,BK=gloss(0x1b1420),head=new T.Group(),eyes=[];g.add(head);
+ball(F,0,0,0,.95,.88,.86,head);
+[-1,1].forEach(sd=>{ball(D,sd*.7,.66,-.05,.34,.34,.2,head);ball(matte(o.ear),sd*.7,.66,.1,.19,.19,.08,head);
+if(o.dark!=null)ball(D,sd*.34,.1,.68,.21,.26,.12,head).rotation.z=sd*.45;
+eyes.push(ball(BK,sd*.33,.12,.8,.085,.105,.06,head));ball(matte(0xffffff),sd*.355,.165,.865,.028,null,null,head);ball(matte(0xff9fbb),sd*.57,-.17,.64,.15,.09,.05,head)});
+ball(L,0,-.2,.68,.36,.28,.26,head);ball(BK,0,-.08,.93,.11,.08,.07,head);
+const mo=mk(new T.TorusGeometry(.09,.024,6,14,Math.PI),BK,0,-.21,.925);mo.rotation.z=Math.PI;head.add(mo);
+if(o.bow){const b=bow(PKG,.4);b.position.set(.62,.84,.3);b.rotation.z=-.45;head.add(b)}
+const arms=[];
+if(o.pose==='sit'){ball(F,0,-1.55,0,.95,1,.85,g);ball(L,0,-1.6,.6,.56,.62,.32,g);
+[-1,1].forEach(sd=>{const a=ball(D,sd*.95,-1.2,.35,.3,.58,.3,g);a.rotation.z=sd*.5;arms.push(a);ball(D,sd*.6,-2.3,.6,.42,.4,.6,g);ball(L,sd*.6,-2.3,1.17,.26,.26,.08,g)})}
+else[-1,1].forEach(sd=>arms.push(ball(D,sd*.8,-.74,.5,.3,.22,.3,g)));
+if(o.scarf){const sc=mk(new T.TorusGeometry(.6,.2,12,26),gloss(o.scarf),0,-.8,.02);sc.rotation.x=Math.PI/2;g.add(sc);const tl=mk(new T.BoxGeometry(.34,.8,.16),gloss(o.scarf),.42,-1.18,.5);tl.rotation.z=.25;g.add(tl)}
+g.userData={head,eyes,arms};return g}
+function alive(i,t0,bear){const {head,eyes}=bear.userData;A[i].push(t=>{head.rotation.z=Math.sin(t*1.1+t0)*.09;head.rotation.y=Math.sin(t*.7+t0)*.16;const b=((t+t0)%3.4)<.13?.12:1;eyes.forEach(e=>e.scale.y=.105*b)})}
+/* street lamp; its glow is the .halo element behind the canvas */
+function lamp(i,x,y){const g=new T.Group(),DK=matte(0x2a2238),GLW=new T.MeshBasicMaterial({color:C(0xffe2a0)});
+g.add(mk(new T.CylinderGeometry(.09,.13,10,12),DK,0,-5.7,0),mk(new T.CylinderGeometry(.2,.2,.3,12),DK,0,-.85,0));
+const gl=mk(new T.CylinderGeometry(.56,.38,1.05,4),GLW);gl.rotation.y=Math.PI/4;g.add(gl);
+for(let k=0;k<4;k++){const a=k/4*TAU,bar=mk(new T.CylinderGeometry(.035,.035,1.1,6),DK,Math.cos(a)*.47,0,Math.sin(a)*.47);bar.rotation.z=-Math.cos(a)*.17;bar.rotation.x=Math.sin(a)*.17;g.add(bar)}
+const rf=mk(new T.ConeGeometry(.86,.6,4),DK,0,.82,0);rf.rotation.y=Math.PI/4;g.add(rf);const bs=mk(new T.CylinderGeometry(.44,.5,.16,4),DK,0,-.6,0);bs.rotation.y=Math.PI/4;g.add(bs);ball(DK,0,1.2,0,.12,null,null,g);
+g.rotation.y=.35;add(i,g,x,y,.9,1,.3)}
+/* foil-balloon style digits */
+const DG={2:[[-.5,.5],[-.3,.86],[.1,.98],[.46,.76],[.5,.4],[.2,0],[-.25,-.45],[-.55,-.95],[0,-.95],[.56,-.95]],7:[[-.56,.92],[0,.95],[.56,.92],[.3,.3],[.06,-.3],[-.08,-.96]]};
+function digit(ch,mat){const g=new T.Group(),closed=ch==='0',pts=closed?[...Array(14)].map((_,k)=>[Math.cos(k/14*TAU)*.5,Math.sin(k/14*TAU)*.95]):DG[ch];
+const cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],p[1],0)),closed,'centripetal');g.add(mk(new T.TubeGeometry(cv,72,.235,14,closed),mat));
+if(!closed)[pts[0],pts[pts.length-1]].forEach(p=>ball(mat,p[0],p[1],0,.235,null,null,g));return g}
+
+/* ---------- 1 · cover ---------- */
+{const g=new T.Group();g.position.set(0,1.95,1.3);g.scale.setScalar(.92);G[0].add(g);
+const ds='2027'.split('').map((ch,k)=>{const h=new T.Group();h.position.x=(k-1.5)*1.7;g.add(h);h.add(digit(ch,YL));pin(0,h,.5+k*.13);return h});
+A[0].push(t=>ds.forEach((h,k)=>{h.rotation.y=Math.sin(t*1.1+k*.9)*.42;h.rotation.z=Math.sin(t*.8+k)*.05;h.position.y=Math.sin(t*1.5+k*1.3)*.07}));
+const cr=add(0,crown(),-3.55,3.05,2.0,.8,.95);cr.rotation.z=.42;
+lamp(0,-3.85,-2.0);
+const bear=teddy({bow:1});add(0,bear,2.8,-4.0,1.3,1.02,.45);alive(0,0,bear);
+const hh=mk(HEART,RD,0,-1.7,1.05);hh.scale.setScalar(1.55);bear.add(hh);
+{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.font='64px "Patrick Hand","Comic Sans MS",cursive';x.textAlign='center';x.textBaseline='middle';x.fillText('2027',128,64);const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;
+const pl=new T.Mesh(new T.PlaneGeometry(1.1,.55),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));pl.position.set(0,-1.62,1.36);bear.add(pl);document.fonts&&document.fonts.ready.then(()=>{x.clearRect(0,0,256,128);x.fillText('2027',128,64);tx.needsUpdate=true;S3&&S3.redraw()})}
+present(0,-2.25,-4.55,.78,CRM,PKG,.55);present(0,-.95,-4.85,.56,PKG,PK2,-.4);
+roses(0,-4.2,-7.9,Math.PI/2,.6);roses(0,4.1,-7.8,Math.PI,.62);heartBalloon(0,3.75,1.5,.5);
+hearts(0,[[-3.7,4.0,1.4,.75,0],[-3.0,-.4,1.2,.42,0],[3.7,5.4,1.2,.5,0],[.5,-2.9,1.5,.5,1],[3.3,2.9,1.6,.4,2]]);stars(0,[[-4.1,1.4,1,.5],[4.1,-1.5,1,.45],[-2.2,6.9,1,.4]])}
+
+/* ---- extra builders used by the pages below ---- */
+const BLU=gloss(0x8fd0ff),MINT=gloss(0x8fe6c4),LIL=gloss(0xb7a2ff);
+function rr(w,h,r){const p=new T.CurvePath(),V=(x,y)=>new T.Vector3(x,y,0);let s=V(-w+r,h);
+[[w-r,h,w,h,w,h-r],[w,-h+r,w,-h,w-r,-h],[-w+r,-h,-w,-h,-w,-h+r],[-w,h-r,-w,h,-w+r,h]].forEach(([ax,ay,bx,by,cx,cy])=>{p.add(new T.LineCurve3(s,V(ax,ay)));p.add(new T.QuadraticBezierCurve3(V(ax,ay),V(bx,by),V(cx,cy)));s=V(cx,cy)});return p}
+function chain(par,path,gap,r,mat,z){const n=Math.floor(path.getLength()/gap),im=new T.InstancedMesh(new T.SphereGeometry(r,10,8),mat,n),m=M4();for(let k=0;k<n;k++){const v=path.getPointAt(k/n);im.setMatrixAt(k,m.makeTranslation(v.x,v.y,z))}im.castShadow=true;im.frustumCulled=false;par.add(im)}
+/* open-top box with a lid and bow */
+function hollow(B,Rb,In){const g=new T.Group();[[0,0,1.3,2.7,2.2,.1],[0,0,-1.3,2.7,2.2,.1],[1.3,0,0,.1,2.2,2.5],[-1.3,0,0,.1,2.2,2.5]].forEach(([x,y,z,w,h,d])=>g.add(mk(new T.BoxGeometry(w,h,d),B,x,y,z)));g.add(mk(new T.BoxGeometry(2.6,.1,2.6),In,0,-1.05,0));
+[[0,0,1.36,.6,2.22,.03],[0,0,-1.36,.6,2.22,.03],[1.36,0,0,.03,2.22,.6],[-1.36,0,0,.03,2.22,.6]].forEach(([x,y,z,w,h,d])=>g.add(mk(new T.BoxGeometry(w,h,d),Rb,x,y,z)));
+const lid=new T.Group();lid.position.y=1.32;g.add(lid);lid.add(mk(new T.BoxGeometry(3,.56,3),B),mk(new T.BoxGeometry(.62,.58,3.02),Rb),mk(new T.BoxGeometry(3.02,.58,.62),Rb));const b=bow(Rb,1.05);b.position.y=.7;lid.add(b);g.rotation.x=.42;return{g,lid}}
+/* things that fly out of a box */
+function popper(i,y){const pop=new T.Group(),goods=[];pop.position.set(0,y,1.75);G[i].add(pop);return{pop,
+good(o,x,gy,z,sc){o.position.set(0,0,0);o.scale.setScalar(.001);o.visible=false;pop.add(o);goods.push({o,x,y:gy,z,sc});return o},
+run(open){goods.forEach((g,k)=>setTimeout(()=>{if(open)g.o.visible=true;const d=.9,sc=open?g.sc:.001;tw(g.o.position,'x',open?g.x:0,d);tw(g.o.position,'y',open?g.y:0,d);tw(g.o.position,'z',open?g.z:0,d);tw(g.o.scale,'x',sc,d);tw(g.o.scale,'y',sc,d);tw(g.o.scale,'z',sc,d)},calm?0:(open?120+k*55:0)))}}}
+function spring(col,turns,r,len){const pts=[];for(let k=0;k<=turns*12;k++){const a=k/12*TAU;pts.push(new T.Vector3(Math.cos(a)*r,k/(turns*12)*len,Math.sin(a)*r))}return mk(new T.TubeGeometry(new T.CatmullRomCurve3(pts),turns*18,.05,6),gloss(col))}
+/* a heart with a happy face */
+function kheart(i,x,y,s,mat){const g=new T.Group(),BK=gloss(0x3a1430),h=mk(HEART,mat);h.scale.set(2.2,2.2,2.6);g.add(h);
+[-1,1].forEach(sd=>{ball(BK,sd*.27,.12,.5,.07,.095,.05,g);ball(matte(0xff7fa8),sd*.5,-.04,.46,.11,.07,.04,g)});const m=mk(new T.TorusGeometry(.1,.03,6,14,Math.PI),BK,0,-.02,.52);m.rotation.z=Math.PI;g.add(m);
+add(i,g,x,y,1.3,s);A[i].push(t=>{g.position.y=y+Math.sin(t*1.3+x)*.14;g.rotation.z=Math.sin(t+x*2)*.16;g.rotation.y=Math.sin(t*.8+x)*.3})}
+/* scrapbook border: bows, stars, hearts, clouds, buttons and two wavy ribbons round the page edge */
+function scrap(i,w,h,gapTop){const mats=[PKG,BLU,YL,PK2,MINT,LIL];let k=0;
+[[PK2,0],[BLU,1.6]].forEach(([m,ph])=>{const pts=[],p=rr(w,h,.6),n=90;for(let q=0;q<n;q++){const v=p.getPointAt(q/n),o=Math.sin(q/n*TAU*11+ph)*.24;pts.push(new T.Vector3(v.x+(Math.abs(v.x)>w-.7?o:0),v.y+(Math.abs(v.y)>h-.7?o:0),.25+Math.cos(q/n*TAU*11+ph)*.1))}
+G[i].add(mk(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),360,.075,6,true),m))});
+const item=(x,y,rz)=>{const m=mats[k%6],kind=k%5;let o,sc=1;
+if(kind===0){o=bow(m,1);sc=.6}else if(kind===1){o=mk(STAR,m);sc=1.05}else if(kind===2){o=mk(HEART,m);sc=1.15}
+else if(kind===3){o=new T.Group();[[-.3,0,.3],[.05,.12,.4],[.42,0,.28]].forEach(([cx,cy,r])=>ball(CRM,cx,cy,0,r,r*.85,.26,o))}
+else{o=new T.Group();o.add(mk(new T.CylinderGeometry(.34,.34,.12,20),m));o.children[0].rotation.x=Math.PI/2;[[-.1,.1],[.1,.1],[-.1,-.1],[.1,-.1]].forEach(([bx,by])=>ball(CRM,bx,by,.07,.05,null,null,o))}
+add(i,o,x+(R()-.5)*.25,y+(R()-.5)*.25,.9+R()*.4,sc);o.rotation.z=(kind===0?rz:0)+(R()-.5)*.6;SW[i].push({o,rx:0,ry:0,ph:R()*TAU});k++};
+for(let x=-w;x<=w+.01;x+=w/4){if(!(gapTop&&Math.abs(x)<gapTop))item(x,h,0);item(x,-h,Math.PI)}
+const m=Math.round((2*h)/1.1);for(let q=1;q<m;q++){const y=-h+q*(2*h/m);item(-w,y,Math.PI/2);item(w,y,-Math.PI/2)}}
+/* pearl frame: puffy pink scallops, two pearl chains, pearl-edged hearts, a bow, hanging pearls */
+function pearlFrame(i,cx,cy,w,h){const g=new T.Group();g.position.set(cx,cy,0);G[i].add(g);const p=rr(w,h,.9),n=Math.floor(p.getLength()/.62),SC=matte(0xffc2da);
+for(let k=0;k<n;k++){const v=p.getPointAt(k/n);ball(SC,v.x,v.y,.3,.43,.43,.32,g)}
+chain(g,rr(w-.44,h-.44,.6),.2,.085,PEARL,.55);chain(g,rr(w+.44,h+.44,1.25),.24,.07,PEARL,.4);
+[[-w+.1,h-.1,.25,2.2],[w-.3,-h+.2,-.3,2.6],[w+.2,-h-.5,.25,1.7]].forEach(([x,y,rz,sc])=>{const hg=new T.Group();hg.add(mk(HEART,PK2));hs.getSpacedPoints(34).forEach(q=>ball(PEARL,q.x*1.2,q.y*1.2,.14,.032,null,null,hg));hg.rotation.z=rz;add(i,hg,cx+x,cy+y,1.0,sc,.5);A[i].push(t=>hg.rotation.y=Math.sin(t*.9+x)*.25)});
+const b=bowAt(i,cx+w-.2,cy+h-.1,1.3,1.05,-.3);ball(PEARL,0,0,.3,.14,null,null,b);
+[[-2.3,3],[-1.2,1],[0,2],[1.2,1],[2.3,3]].forEach(([x,nn],k)=>pearls(i,cx+x,cy+h-.5,nn,k%2?'star':'heart'))}
+/* sun, moon */
+function sunny(i,x,y,s){const g=new T.Group(),BK=gloss(0x6b3a10);ball(YL,0,0,0,.9,null,null,g);for(let k=0;k<12;k++){const a=k/12*TAU,r=ball(YL,Math.cos(a)*1.3,Math.sin(a)*1.3,-.1,.2,.09,.09,g);r.rotation.z=a}
+[-1,1].forEach(sd=>{const e=mk(new T.TorusGeometry(.11,.03,6,14,Math.PI),BK,sd*.3,.12,.84);g.add(e);ball(matte(0xff9a8a),sd*.52,-.12,.72,.14,.09,.05,g)});const m=mk(new T.TorusGeometry(.13,.035,6,14,Math.PI),BK,0,-.14,.86);m.rotation.z=Math.PI;g.add(m);
+add(i,g,x,y,1.4,s,.4);A[i].push(t=>{g.rotation.z=Math.sin(t*.6)*.25;g.position.y=y+Math.sin(t*1.1)*.1})}
+function moony(i,x,y,s){const ms=new T.Shape(),d=Math.PI/180;ms.absarc(0,0,1,50*d,310*d,false);ms.absarc(.42,0,.798,286.2*d,73.8*d,true);
+const geo=new T.ExtrudeGeometry(ms,{depth:.3,bevelEnabled:true,bevelThickness:.14,bevelSize:.12,bevelSegments:4,curveSegments:28});geo.translate(0,0,-.15);
+const g=new T.Group(),BK=gloss(0x6b3a10);g.add(mk(geo,gloss(0xffe9a0)));const e=mk(new T.TorusGeometry(.1,.03,6,14,Math.PI),BK,-.62,.2,.3);g.add(e);ball(matte(0xff9a8a),-.72,-.08,.28,.12,.08,.04,g);
+g.rotation.z=-.5;add(i,g,x,y,1.4,s,.5);A[i].push(t=>{g.rotation.z=-.5+Math.sin(t*.7)*.12;g.rotation.y=Math.sin(t*.9)*.3;g.position.y=y+Math.sin(t*1.2+1)*.1})}
+
+/* ---------- 2 · surprise box: 2027 jumps out ---------- */
+const BXY=-2.35,bx=hollow(gloss(0xa99cf0),gloss(0xe9eeff),matte(0x6a55c9));bx.g.position.set(0,BXY,1.6);bx.g.scale.setScalar(1.05);G[1].add(bx.g);pin(1,bx.g,.3);
+const bp=popper(1,BXY+.7),DMAT=[gloss(0x9b6cf0),gloss(0xff7fc4)];
+'2027'.split('').forEach((ch,k)=>{const d=bp.good(digit(ch,DMAT[k%2]),(k-1.5)*1.78,4.5+(k%2)*.4,0,.92);A[1].push(t=>{d.rotation.y=Math.sin(t*1.2+k)*.5;d.rotation.z=Math.sin(t*.9+k*2)*.08})});
+[[-3.1,2.4,.3,.6,PKG],[3.2,2.7,.3,.55,PK2],[0,2.2,.6,.5,RD]].forEach(([x,y,z,s,m])=>bp.good(mk(HEART,m),x,y,z,s));
+[[-1.6,2.7,.4,.5],[1.7,2.5,.4,.45],[-3.3,5.2,.2,.4],[3.3,5.5,.2,.4]].forEach(([x,y,z,s])=>bp.good(mk(STAR,YL),x,y,z,s));
+[[0x7fe0c0,-2.7,.9,.3,-.9],[0xffb347,2.8,1.0,.3,.9]].forEach(([c,x,y,z,rz])=>{bp.good(spring(c,4,.16,1.3),x,y,z,1).rotation.z=rz});
+let bOpen=false;A[1].push(t=>{bx.g.rotation.y=.5+Math.sin(t*.7)*.35;bx.g.position.y=BXY+(bOpen?0:Math.abs(Math.sin(t*2.4))*.2);bp.pop.position.y=BXY+.7+(bOpen?Math.sin(t*1.5)*.1:0)});
+hearts(1,[[-4.1,3.9,1.2,.5,0],[4.15,1.2,1.2,.45,1],[-4.2,-3.6,1.2,.4,2],[4.1,-4.4,1.2,.5,0]]);stars(1,[[4.1,4.8,1,.45],[-4.0,.2,1,.4]]);pearls(1,-4.1,8.3,5,'heart');pearls(1,4.1,8.3,6,'star');
+present(1,-3.4,-6.9,.7,PKG,PK2,.5);present(1,3.5,-7.0,.6,CRM,PKG,-.4);
+
+/* ---------- 3 · card ---------- */
+const cfl=new T.Group();cfl.position.set(-1.9,1.6,0);cfl.scale.setScalar(1.25);G[2].add(cfl);
+[[-.9,.9,2.3,1.3],[.9,-.9,-.9,1.3],[-1.0,-.6,3.6,1.1],[.5,1.1,.9,1.0]].forEach(([x,y,r,sc])=>{const o=leaf(0x2f8a55);o.position.set(x*.4,y*.4,.15);o.rotation.set(0,-.2,r);o.scale.setScalar(sc);cfl.add(o)});
+put(cfl,2,flower('blossom',0xff7fae,0xc2185b,0x7a1f3d),.35,.4,.55,1.3);put(cfl,2,flower('blossom',0xffa9c9,0xd81b60,0x7a1f3d),-.5,-.45,.5,1.2);put(cfl,2,flower('rose',0xffb3cb,0xff6f9f),-.85,.55,.4,.55);
+const cf2=flower('blossom',0xff7fae,0xc2185b,0x7a1f3d);cf2.position.set(0,-5.3,1);cf2.scale.setScalar(.001);cf2.visible=false;G[2].add(cf2);
+bowAt(2,3.6,5.2,1.2,.6,-.25);hearts(2,[[-4.25,3.0,1.2,.5,0],[4.3,.6,1.2,.45,1],[-4.3,-3.2,1.2,.45,2],[4.25,-4.0,1.2,.4,0]]);stars(2,[[-4.1,5.4,1,.4],[4.1,-6.6,1,.4]]);
+roses(2,-4.1,-7.8,Math.PI/2,.62);roses(2,4.1,-7.8,Math.PI,.62);pearls(2,-4.1,8.3,4,'star');pearls(2,4.1,8.3,6,'heart');
+
+/* ---------- 4 · memories: scrapbook border ---------- */
+scrap(3,4.4,7.75,3.4);
+{const g=new T.Group(),DK=gloss(0x2b2540);g.add(mk(new T.BoxGeometry(1.6,1.05,.62),DK),mk(new T.BoxGeometry(.52,.24,.5),DK,-.38,.62,0),mk(new T.BoxGeometry(1.62,.3,.64),gloss(0x8a80b8),0,-.2,0));
+const ln=mk(new T.CylinderGeometry(.38,.38,.42,28),gloss(0x55507a),.12,-.02,.46);ln.rotation.x=Math.PI/2;const gl=mk(new T.CylinderGeometry(.25,.25,.44,28),gloss(0x9bd4ff),.12,-.02,.48);gl.rotation.x=Math.PI/2;g.add(ln,gl);ball(PKG,.52,.58,0,.11,null,null,g);
+g.rotation.set(.12,-.45,.14);add(3,g,2.9,-5.9,1.6,.95,.6);A[3].push(t=>g.rotation.y=-.45+Math.sin(t*.8)*.2);
+hearts(3,[[0,.9,1.7,.55,2],[-3.3,-5.9,1.5,.6,0]])}
+
+/* ---------- 5 · gift: teddy and friends jump out ---------- */
+const GY=-1.05,gf=hollow(PKG,PK2,matte(0xc2255f));gf.g.position.set(0,GY,1.6);gf.g.scale.setScalar(1.08);G[4].add(gf.g);pin(4,gf.g,.3);
+const gp=popper(4,GY+.75);
+const gbear=teddy({pose:'peek',bow:1});gp.good(gbear,0,1.55,0,1.0);alive(4,2,gbear);
+[[-1.25,.55,.75,.78,0],[1.25,.6,.7,.72,1],[0,.35,1.15,.62,2],[-.6,.2,1.25,.5,1]].forEach(([x,y,z,s,c])=>gp.good(flower('rose',...ROSE[c]),x,y,z,s));
+const gsp=[];[[-2.2,2.6,.6,.8,PKG],[2.25,3.1,.5,.7,RD],[-1.2,4.0,.3,.55,PK2],[1.3,4.4,.4,.5,PKG]].forEach(([x,y,z,s,m])=>gsp.push(gp.good(mk(HEART,m),x,y,z,s)));
+[[0x7fe0c0,-2.6,1.0,.4,-.9],[0xffb347,2.7,1.2,.5,.9],[0xffd23f,-2.5,3.6,.2,-.4],[0x9bd4ff,2.55,4.2,.2,.5]].forEach(([c,x,y,z,rz])=>{gp.good(spring(c,4,.16,1.3),x,y,z,1).rotation.z=rz});
+[[-3.0,2.0,.4,.5],[3.1,2.3,.4,.45],[0,4.9,.2,.5]].forEach(([x,y,z,s])=>gsp.push(gp.good(mk(STAR,YL),x,y,z,s)));
+let gOpen=false;A[4].push(t=>{gf.g.rotation.y=.5+Math.sin(t*.7)*.4;gf.g.position.y=GY+Math.sin(t*1.3)*.05;gp.pop.position.y=GY+.75+(gOpen?Math.sin(t*1.5)*.08:0);gsp.forEach((o,k)=>o.rotation.y=Math.sin(t*(1+k*.15)+k)*.7)});
+present(4,-3.35,-6.75,.82,CRM,PKG,.5);roses(4,4.05,-7.7,Math.PI,.74);
+hearts(4,[[-4.1,3.2,1.2,.5,0],[4.15,-3.4,1.2,.45,1],[-4.2,-3.2,1.2,.4,2]]);stars(4,[[4.1,5.2,1,.45],[-4.0,5.6,1,.4]]);pearls(4,-4.1,8.3,5,'heart');pearls(4,4.1,8.3,4,'star');
+
+/* ---------- 6 · wishes: sun, moon and happy hearts ---------- */
+sunny(5,-3.4,5.5,.78);moony(5,3.5,5.9,.8);
+[[-4.2,2.4,.52,PKG],[4.25,1.0,.48,PK2],[-4.25,-2.4,.42,RD],[4.2,-3.4,.55,PKG],[-2.7,-6.5,.7,PK2],[2.5,-6.8,.62,PKG],[0,-7.3,.45,RD],[1.3,6.6,.34,PK2]].forEach(([x,y,s,m])=>kheart(5,x,y,s,m));
+stars(5,[[-1.5,6.9,1,.4],[4.2,3.6,1,.35],[-4.2,-.2,1,.35],[3.9,-6.0,1,.4],[-4.0,-5.0,1,.35]]);
+
+/* ---------- 7 · special: teddy on a pearl frame ---------- */
+pearlFrame(6,0,-2.4,3.75,3.85);
+{const bear=teddy({fur:0xfff6ee,light:0xffffff,bow:1});add(6,bear,0,4.75,1.6,.9,.5);alive(6,.6,bear);const hh=mk(HEART,RD,0,-1.7,1.05);hh.scale.setScalar(1.7);bear.add(hh);
+hearts(6,[[-4.1,4.6,1.3,.6,0],[4.15,4.0,1.3,.5,1],[-3.0,6.3,1.2,.36,2],[3.0,6.1,1.2,.36,0]]);stars(6,[[-4.1,2.6,1,.4],[4.2,1.9,1,.4]])}
+
+/* ---------- 8 · promises: teddy on torn paper, lamp, balloon, gifts ---------- */
+{const bear=teddy({fur:0xfff3e6,light:0xffffff,pose:'peek',bow:1});add(7,bear,-2.55,5.2,1.3,1.25,.45);alive(7,1.3,bear);
+lamp(7,-4.35,-3.2);heartBalloon(7,3.95,3.0,.5);
+present(7,3.0,-6.0,1.0,CRM,PKG,-.45);present(7,4.0,-7.0,.6,PKG,PK2,.4);{const h=add(7,mk(HEART,PKG),1.7,-7.0,1.6,1.3);h.rotation.z=-.15}
+hearts(7,[[-4.3,2.2,1.2,.5,0],[-4.25,.2,1.2,.4,1],[4.3,.6,1.2,.45,0],[4.25,-1.8,1.2,.4,2],[.6,-4.6,1.3,.45,0]]);stars(7,[[4.2,-3.4,1,.42],[-4.2,-1.6,1,.36],[3.4,6.9,1,.4]]);bowAt(7,3.3,4.25,1.2,.6,-.2)}
+
+/* ---------- 9 · finale: flower meadow ---------- */
+{const i=8,cr=add(i,crown(),0,5.15,1.2,.95,.6);A[i].push(t=>{cr.rotation.y=t*.6;cr.position.y=5.15+Math.sin(t*1.4)*.08});
+const cols=[[0xff6f9f,0xffb3cb],[0xffd23f,0xfff0a8],[0x8fd0ff,0xd9efff],[0xc9a8ff,0xe9dcff],[0xffffff,0xfff3f6],[0xff8f5a,0xffd0b0]];
+for(let k=0;k<24;k++){const c=cols[k%6],x=-4.7+k*(9.4/23)+(R()-.5)*.3,y=-7.9+R()*1.7,lf=leaf(k%2?0x79c68f:0x4e9f73);lf.position.set(x,y-.2,.2);lf.rotation.z=Math.PI/2+(R()-.5);lf.scale.setScalar(.9);G[i].add(lf);put(G[i],i,flower(['blossom','daisy','rose'][k%3],c[0],c[1]),x,y,.5+R()*.6,.5+R()*.45)}
+const up=[...Array(9)].map((_,k)=>{const o=mk(HEART,[PKG,PK2,RD][k%3],0,0,1.2);o.castShadow=false;G[i].add(o);return{o,x:(k%2?1:-1)*(3.2+R()*1.1),sp:.5+R()*.5,ph:R()*17,s:.3+R()*.3}});
+A[i].push(t=>up.forEach(h=>{const y=((t*h.sp+h.ph)%17)-8.5;h.o.position.set(h.x+Math.sin(t+h.ph)*.3,y,1.2);h.o.rotation.y=Math.sin(t*1.3+h.ph)*.7;h.o.scale.setScalar(h.s)}));
+stars(i,[[-3.9,5.9,1,.45],[3.9,5.6,1,.5]])}
+
+/* ---------- sparks: gift pop and fireworks ---------- */
+const NP=320,pm=new T.InstancedMesh(new T.SphereGeometry(.085,8,6),new T.MeshBasicMaterial(),NP),PS=[],mt=M4();
+pm.frustumCulled=false;scene.add(pm);
+for(let k=0;k<NP;k++){PS.push({l:0});pm.setMatrixAt(k,mt.makeScale(0,0,0));pm.setColorAt(k,C(0xffffff))}
+let pn=0;function burst(x,y,z,n,cols,sp){if(calm)return;for(let k=0;k<n;k++){const p=PS[pn],a=R()*TAU,e=Math.acos(2*R()-1),v=sp*(.45+R()*.55);
+Object.assign(p,{x,y,z,vx:Math.sin(e)*Math.cos(a)*v,vy:Math.sin(e)*Math.sin(a)*v+1.2,vz:Math.cos(e)*v*.5,l:1,d:.55+R()*.5,s:.7+R()*1.1});pm.setColorAt(pn,C(pick(cols)));pn=(pn+1)%NP}pm.instanceColor.needsUpdate=true}
+function sparks(dt){let any=false;PS.forEach((p,k)=>{if(p.l<=0)return;any=true;const dr=Math.pow(.06,dt);p.vx*=dr;p.vy=p.vy*dr-3.2*dt;p.vz*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.l-=p.d*dt;const s=p.l>0?p.s*Math.min(1,p.l*2.2):0;mt.makeScale(s,s,s).setPosition(p.x,p.y,Math.max(.15,p.z));pm.setMatrixAt(k,mt)});if(any||pm.userData.dirty){pm.instanceMatrix.needsUpdate=true;pm.userData.dirty=any}}
+
+/* ---------- falling foil confetti (cover, finale) and petals (inner pages) ---------- */
+const eu=new T.Euler(),qq=new T.Quaternion(),vv=new T.Vector3(),one=new T.Vector3(1,1,1),psc=new T.Vector3(.17,.12,.025);
+function fall(geo,mat,n,cols,sc){const im=new T.InstancedMesh(geo,mat,n),L=[];im.frustumCulled=false;im.castShadow=true;scene.add(im);
+for(let k=0;k<n;k++){L.push({x:(R()-.5)*9,y:(R()-.5)*17,z:.7+R()*2.4,v:.4+R()*.6,a:R()*6,w:.7+R()*1.6});im.setColorAt(k,C(pick(cols)))}
+return{im,step(t,dt){L.forEach((c,k)=>{c.y-=c.v*dt;if(c.y<-8.8){c.y=8.8;c.x=(R()-.5)*9}eu.set(c.a+t*c.w,c.a*2+t*c.w*.7,t*.5+c.a);qq.setFromEuler(eu);mt.compose(vv.set(c.x+Math.sin(t*.8+c.a)*.4,c.y,c.z),qq,sc);im.setMatrixAt(k,mt)});im.instanceMatrix.needsUpdate=true}}}
+const cf=fall(new T.BoxGeometry(.22,.12,.012),new T.MeshStandardMaterial({roughness:.3,metalness:.75,envMapIntensity:1.2}),34,PARTY,one);
+const pt=fall(SPH,new T.MeshStandardMaterial({roughness:.6,envMapIntensity:.5}),13,[0xff9cc2,0xffc0d3,0xffd3df,0xfff0f4,0xffb3c9],psc);
+
+/* ---------- tweens ---------- */
+let TW=[];const tw=(o,k,to,d=.9)=>{TW=TW.filter(w=>!(w.o===o&&w.k===k));TW.push({o,k,a:o[k],b:to,t:0,d})};
+function tweens(dt){TW=TW.filter(w=>{w.t+=dt;const u=Math.min(1,w.t/w.d),e=1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);w.o[w.k]=w.a+(w.b-w.a)*e;return u<1})}
+
+/* ---------- render ---------- */
+const cvs=pages.map(p=>$('.deco',p)),ctx=cvs.map(c=>c.getContext('2d')),gl=renderer.domElement;gl.className='deco';let W=0,H=0,shown=0,fresh=false,entT=9,fwAcc=0;
+const full=i=>IN[i].forEach(q=>q.o.scale.setScalar(q.s));
+function vis(i){G.forEach((g,k)=>g.visible=k===i);cf.im.visible=i===0||i===N-1;pt.im.visible=i>0&&i<N-1}
+function blit(i){ctx[i].clearRect(0,0,W,H);ctx[i].drawImage(gl,0,0)}
+function show(i){if(W&&i!==shown){full(shown);vis(shown);renderer.render(scene,cam);blit(shown)}shown=i;vis(i);cvs[i].after(gl);fresh=true;entT=calm?9:0}
+function renderAll(){if(!W)return;for(let i=0;i<N;i++){full(i);vis(i);renderer.render(scene,cam);blit(i)}vis(shown);fresh=true}
+function size(){const w=book.clientWidth,h=book.clientHeight;if(!w)return;const d=Math.min(devicePixelRatio||1,2);W=Math.round(w*d);H=Math.round(h*d);renderer.setSize(W,H,false);cvs.forEach(c=>{c.width=W;c.height=H});renderAll()}
+const ptr={x:0,y:0};addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ptr.x=(e.clientX/innerWidth-.5)*2.4;ptr.y=(.5-e.clientY/innerHeight)*1.6}});
+let last=0,ta=0;
+function loop(now){requestAnimationFrame(loop);if(document.hidden||!W)return;const t=now/1000,dt=Math.min(.05,t-last||0);last=t;if(!calm)ta+=dt;
+cam.position.x+=(Math.sin(ta*.45)*.9+ptr.x-cam.position.x)*.08;cam.position.y+=(Math.sin(ta*.37)*.5+ptr.y-cam.position.y)*.08;cam.lookAt(0,0,0);glint.position.set(Math.sin(ta*.9)*7,Math.cos(ta*.7)*9,9);
+SW[shown].forEach(s=>{s.o.rotation.x=s.rx+Math.sin(ta*1.1+s.ph)*.09;s.o.rotation.y=s.ry+Math.sin(ta*.9+s.ph*2)*.09});
+A[shown].forEach(f=>f(ta,dt));
+if(entT<3){entT+=dt;IN[shown].forEach(q=>{const u=Math.min(1,Math.max(0,(entT-q.d)/.7)),e=Math.max(.0001,1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2));q.o.scale.setScalar(q.s*e)})}
+if(shown===0||shown===N-1){fwAcc+=dt;if(fwAcc>(shown?0.9:1.5)){fwAcc=0;const sd=R()<.5?-1:1;shown?burst((R()-.5)*8,-2+R()*9,1.5+R()*1.5,54,[pick(PARTY),0xffb300],6.5):burst(sd*(3+R()*1.3),3.5+R()*4,1.5,40,[pick(PARTY),0xffb300],4.5)}}
+tweens(dt);sparks(dt);if(cf.im.visible)cf.step(ta,dt);if(pt.im.visible)pt.step(ta,dt);
+renderer.render(scene,cam);if(fresh){ctx[shown].clearRect(0,0,W,H);fresh=false}}
+show(0);cf.step(0,0);pt.step(0,0);size();addEventListener('resize',size);requestAnimationFrame(loop);
+
+return{show,burst,redraw:renderAll,
+gift(open){gOpen=open;tw(gf.lid.position,'y',open?2.5:1.32);tw(gf.lid.position,'z',open?-2.3:0);tw(gf.lid.rotation,'x',open?-1.25:0);gp.run(open);if(open)setTimeout(()=>burst(0,GY+1.8,2.9,110,PARTY,8.5),200)},
+box(open){bOpen=open;tw(bx.lid.position,'x',open?2.75:0);tw(bx.lid.position,'y',open?-.55:1.32);tw(bx.lid.rotation,'z',open?-1.05:0);bp.run(open);if(open)setTimeout(()=>burst(0,BXY+1.8,2.9,120,PARTY,9),200)},
+card(open){const d=1.1;tw(cfl.position,'x',open?-3.35:-1.9,d);tw(cfl.position,'y',open?4.7:1.6,d);['x','y','z'].forEach(k=>{tw(cfl.scale,k,open?.72:1.25,d);tw(cf2.scale,k,open?.8:.001,d)});if(open)cf2.visible=true}}}
+try{if(window.THREE)S3=init3D()}catch(e){console.warn('3D decoration unavailable',e)}
+
+/* ---- DilSeCraft: builder hooks ---- */
+window.__ksStep=function(n){n=Math.max(0,Math.min(N-1,parseInt(n,10)||0));quiet=true;go(n);quiet=false};
+addEventListener('message',ev=>{if(ev.origin!==location.origin)return;const m=ev.data;if(!m||m.type!=='ks-live'||!m.payload||typeof m.payload!=='object')return;
+hosted=true;demoRel='';adopt(m.payload);render()});
+document.fonts&&document.fonts.ready.then(fitAll);addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,150)});
+render();
+post({type:'ks-ready',slug:'new-year-book'});
+</script>
+<div id="dscPreviewMark" aria-hidden="true" style="position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483000;pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;background:rgba(255,253,248,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(46,39,41,.16);font:600 11px/1.2 'DM Sans',system-ui,sans-serif;color:#2E2729;white-space:nowrap;opacity:.92"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C98287" d="M12 21C5 16.5 2 12.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4-3 7.9-10 12.4z"/></svg>Sample · DilSeCraft</div><script>window.__DSC_GOTO__={"call":"__ksStep","mode":"step"};</script><script src="/assets/js/gift-goto.js?v=1792833123" defer></script></body>
+</html>

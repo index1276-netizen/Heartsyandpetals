@@ -1,0 +1,147 @@
+/* /gifts/3d — the 3D Hall (2026-12-02). A museum after hours: warm charcoal walls, brass frames,
+   cream placards, track lights. No purple, no glass, no glow blobs. Motion = transform/opacity,
+   paused under .is-away. */
+.d3h{--ink:#16130F;--wall:#1E1A15;--wall2:#262019;--brass:#C9A35B;--brass-d:#7A5A26;--cream:#EFE6D2;--paper:#F4EDDD;--txt:#EDE4D0;--mute:rgba(237,228,208,.68);
+  --disp:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,sans-serif;
+  background:var(--ink);color:var(--txt);font-family:var(--sans);overflow:hidden;margin-top:-1px}
+.d3h a{color:inherit}
+body:has(.d3h) .gift-main{padding-bottom:0}
+body:has(.d3h) .gift-glow,body:has(.d3h) .gift-cane{display:none}
+
+/* ---------- hero: the corridor ---------- */
+.d3h-hero{position:relative;isolation:isolate;height:clamp(540px,82vh,760px);display:grid;place-items:center;text-align:center;padding:0 18px}
+.d3h-hall{--W:300px;--H:380px;--S:330px;--Z0:470px;--D:calc(var(--S) * var(--n) * 2);
+  position:absolute;inset:0;z-index:-1;overflow:hidden;perspective:720px;perspective-origin:50% 48%;
+  background:radial-gradient(60% 50% at 50% 48%,#0C0A08 0,#0C0A08 18%,var(--wall) 70%)}
+.d3h-hall__cam,.d3h-hall__walk{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d}
+.d3h-plane{position:absolute;overflow:hidden;-webkit-backface-visibility:visible;backface-visibility:visible}
+.d3h-belt{position:absolute;will-change:transform}
+/* walls: run from just in front of the eye into the distance */
+.d3h-plane--wall{top:calc(var(--H) / -2);width:var(--D);height:var(--H);
+  background:linear-gradient(180deg,#14110D 0,var(--wall2) 9%,var(--wall) 60%,#15120E 100%)}
+.d3h-plane--l{left:0;transform-origin:0 50%;transform:translate3d(calc(var(--W) * -1),0,var(--Z0)) rotateY(90deg)}
+.d3h-plane--r{left:calc(var(--D) * -1);transform-origin:100% 50%;transform:translate3d(var(--W),0,var(--Z0)) rotateY(-90deg)}
+.d3h-plane--wall .d3h-belt{top:0;bottom:0;width:calc(var(--D) + var(--S));
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--S) - 2px),rgba(0,0,0,.35) calc(var(--S) - 2px),rgba(0,0,0,.35) var(--S))}
+.d3h-plane--l .d3h-belt{left:0;animation:d3hBeltL calc(var(--n) * 6.5s) linear infinite}
+.d3h-plane--r .d3h-belt{right:0;animation:d3hBeltR calc(var(--n) * 6.5s) linear infinite}
+@keyframes d3hBeltL{to{transform:translateX(calc(var(--S) * var(--n) * -1))}}
+@keyframes d3hBeltR{to{transform:translateX(calc(var(--S) * var(--n)))}}
+.d3h-hang{position:absolute;top:22%;height:46%;aspect-ratio:400/454;padding:7px;
+  background:linear-gradient(145deg,#E2C483,#8E6A30 42%,#D3AE64 68%,#6B4D1F);box-shadow:0 18px 30px rgba(0,0,0,.55)}
+.d3h-plane--l .d3h-hang{left:calc(var(--j) * var(--S) + var(--S) * .3)}
+.d3h-plane--r .d3h-hang{right:calc(var(--j) * var(--S) + var(--S) * .3)}
+.d3h-hang img{display:block;width:100%;height:100%;object-fit:cover;background:#2a241d}
+.d3h-hang::before{content:"";position:absolute;left:-40%;right:-40%;top:-46%;height:60%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(255,232,190,.26),rgba(255,232,190,0) 75%)}
+/* floor + ceiling */
+.d3h-plane--floor,.d3h-plane--ceil{left:calc(var(--W) * -1);width:calc(var(--W) * 2);height:var(--D);transform-origin:50% 0}
+.d3h-plane--floor{top:calc(var(--H) / 2);transform:translateZ(var(--Z0)) rotateX(-90deg);background:#120F0B}
+.d3h-plane--ceil{top:calc(var(--H) / -2);transform:translateZ(var(--Z0)) rotateX(-90deg);background:#0E0C09}
+.d3h-plane--floor .d3h-belt,.d3h-plane--ceil .d3h-belt{left:0;right:0;top:0;height:calc(var(--D) + var(--S));animation:d3hBeltY 6.5s linear infinite}
+.d3h-plane--floor .d3h-belt{
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 2px,transparent 2px,transparent calc(var(--S) / 2)),
+    repeating-linear-gradient(90deg,#3A2A1A 0,#4A3622 18%,#35261A 19%,#43311F 40%,#2F2216 41%,#4A3622 64%,#3A2A1A 65%,#45321F 100%);
+  background-size:100% calc(var(--S) / 2),25% 100%}
+.d3h-plane--ceil .d3h-belt{
+  background:
+    radial-gradient(circle at 25% calc(var(--S) / 4),#FFE9BD 0,#FFE9BD 3px,rgba(255,233,189,.25) 4px,transparent 14px),
+    radial-gradient(circle at 75% calc(var(--S) / 4),#FFE9BD 0,#FFE9BD 3px,rgba(255,233,189,.25) 4px,transparent 14px),
+    linear-gradient(90deg,transparent 24.6%,#2B241C 24.6%,#2B241C 25.4%,transparent 25.4%,transparent 74.6%,#2B241C 74.6%,#2B241C 75.4%,transparent 75.4%);
+  background-size:100% calc(var(--S) / 2),100% calc(var(--S) / 2),100% 100%}
+@keyframes d3hBeltY{to{transform:translateY(calc(var(--S) * -1))}}
+/* the far end of the hall fades to dark, so the words sit on it */
+.d3h-hall__end{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(34% 30% at 50% 48%,rgba(12,10,8,.92),rgba(12,10,8,.55) 60%,rgba(12,10,8,0) 100%),
+             linear-gradient(180deg,rgba(22,19,15,.5),rgba(22,19,15,0) 22%,rgba(22,19,15,0) 78%,var(--ink))}
+.d3h-hero.is-away .d3h-belt{animation-play-state:paused}
+
+.d3h-hero__text{position:relative;max-width:640px}
+.d3h-kick{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:0 0 14px;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.d3h-kick span+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 2px;border-radius:50%;background:currentColor;opacity:.6}
+.d3h-title{margin:0;font-family:var(--disp);font-weight:600;font-size:clamp(2.7rem,7.4vw,5.4rem);line-height:.98;letter-spacing:-.015em;color:var(--paper);text-wrap:balance}
+.d3h-lead{margin:18px auto 0;max-width:520px;font-size:1.04rem;line-height:1.6;color:var(--mute)}
+.d3h-down{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:13px 22px;border:1px solid rgba(201,163,91,.7);border-radius:999px;
+  font-weight:700;font-size:.95rem;text-decoration:none;color:var(--paper);background:rgba(22,19,15,.6);transition:background .2s,color .2s}
+.d3h-down:hover{background:var(--brass);color:var(--ink)}
+.d3h-down svg{transition:transform .2s}
+.d3h-down:hover svg{transform:translateY(2px)}
+
+/* ---------- good-to-know strip ---------- */
+.d3h-rules{list-style:none;margin:0 auto;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:1100px;
+  border-top:1px solid rgba(201,163,91,.25);border-bottom:1px solid rgba(201,163,91,.25)}
+.d3h-rules li{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--mute)}
+.d3h-rules svg{width:20px;height:20px;color:var(--brass);flex:none}
+
+/* ---------- the wall of exhibits ---------- */
+.d3h-wall{position:relative;padding:clamp(44px,6vw,76px) 18px clamp(48px,6vw,80px);
+  background:
+    linear-gradient(180deg,var(--ink) 0,rgba(22,19,15,0) 90px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 239px,rgba(0,0,0,.22) 239px,rgba(0,0,0,.22) 240px),
+    linear-gradient(180deg,var(--wall2),var(--wall))}
+.d3h-wall__head{max-width:1100px;margin:0 auto clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.d3h-wall__head h2{margin:0;font-family:var(--disp);font-weight:600;font-size:clamp(2rem,4vw,2.9rem);line-height:1;color:var(--paper)}
+.d3h-wall__head p{margin:0;font-size:.95rem;color:var(--mute)}
+/* each gift sits in its own lit display case: a recessed box (back wall, two side walls, a lit
+   ceiling, a floor) drawn with flat trapezoids, and the piece floating inside it */
+.d3h-cases{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,26px)}
+.d3h-case{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 clamp(16px,2vw,24px);
+  padding:14px;border-radius:6px;background:linear-gradient(180deg,#2A231B,#1B1712);border:1px solid rgba(201,163,91,.22);box-shadow:0 1px 0 rgba(255,236,200,.06) inset,0 22px 40px rgba(0,0,0,.35)}
+.d3h-case__box{grid-row:1;position:relative;display:block;aspect-ratio:5/6;overflow:hidden;border-radius:3px;perspective:700px;
+  background:radial-gradient(70% 60% at 50% 18%,#3A3024,#17130F 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 0 4px #4A3A26,0 0 0 5px rgba(201,163,91,.5)}
+.d3h-case__side{position:absolute;inset:0;pointer-events:none}
+.d3h-case__side--l{background:linear-gradient(90deg,#0B0907,#1E1914);clip-path:polygon(0 0,13% 9%,13% 88%,0 100%)}
+.d3h-case__side--r{background:linear-gradient(270deg,#0B0907,#1E1914);clip-path:polygon(100% 0,87% 9%,87% 88%,100% 100%)}
+.d3h-case__side--t{background:linear-gradient(180deg,#4A3D2C,#2A2219);clip-path:polygon(0 0,100% 0,87% 9%,13% 9%)}
+.d3h-case__side--t::after{content:"";position:absolute;left:30%;right:30%;top:3%;height:2px;border-radius:2px;background:#FFE9BD;box-shadow:0 0 0 1px rgba(255,233,189,.25)}
+.d3h-case__side--b{background:linear-gradient(0deg,#3B2B1B,#241B12);clip-path:polygon(0 100%,100% 100%,87% 88%,13% 88%)}
+/* the lamp's light on the back wall and the piece's shadow on the floor */
+.d3h-case__box::before{content:"";position:absolute;left:13%;right:13%;top:9%;height:70%;pointer-events:none;
+  background:radial-gradient(60% 90% at 50% 0,rgba(255,232,190,.28),rgba(255,232,190,0) 75%);opacity:1;transition:opacity .6s ease calc(var(--k) * .12s)}
+.d3h-case__box::after{content:"";position:absolute;left:24%;right:24%;bottom:8%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),rgba(0,0,0,0));pointer-events:none;
+  animation:d3hShadow 6s ease-in-out infinite;animation-delay:calc(var(--k) * -1s)}
+.d3h-wall.is-away .d3h-case__box::before{opacity:.2;transition-delay:0s}
+.d3h-case__item{position:absolute;left:19%;right:19%;top:15%;bottom:17%;display:block;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  animation:d3hFloat 6s ease-in-out infinite;animation-delay:calc(var(--k) * -1s)}
+.d3h-case.is-live .d3h-case__item{animation:none;transition:transform .12s linear}
+.d3h-case__item img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 14px 22px rgba(0,0,0,.55)}
+.d3h-wall.is-away .d3h-case__item,.d3h-wall.is-away .d3h-case__box::after{animation-play-state:paused}
+@keyframes d3hFloat{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-6px) rotateY(10deg)}}
+@keyframes d3hShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.85);opacity:.7}}
+/* a faint glass reflection across the front of the case */
+.d3h-case__glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 38%,rgba(255,255,255,0) 46%)}
+.d3h-case__text{min-width:0;padding-top:4px}
+.d3h-case__no{margin:0;display:flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,228,208,.6)}
+.d3h-case__no b{font-family:var(--disp);font-size:1.5rem;font-weight:600;letter-spacing:0;color:var(--brass);line-height:1}
+.d3h-case h3{margin:8px 0 0;font-family:var(--disp);font-weight:600;font-size:clamp(1.45rem,2.2vw,1.8rem);line-height:1.05;color:var(--paper)}
+.d3h-case__line{margin:8px 0 0;font-size:.9rem;line-height:1.5;color:var(--mute)}
+.d3h-case__facts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.d3h-case__facts li{padding:3px 9px;border-radius:4px;border:1px solid rgba(201,163,91,.35);font-size:.74rem;color:#E6D3A6}
+.d3h-case__foot{grid-column:1 / -1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,163,91,.2)}
+.d3h-case__price{margin:0 auto 0 0;font-family:var(--disp);font-weight:600;font-size:1.5rem;line-height:1;color:var(--paper)}
+.d3h-case__price s{font-family:var(--sans);font-size:.78rem;font-weight:500;color:rgba(237,228,208,.45)}
+.d3h-try{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:700;color:var(--brass)!important;text-decoration:none;border-bottom:1px solid rgba(201,163,91,.45);padding:3px 0}
+.d3h-try:hover{border-bottom-color:currentColor}
+.d3h-make{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;white-space:nowrap;border-radius:999px;background:var(--brass);color:#16130F!important;font-size:.88rem;font-weight:800;text-decoration:none;transition:background .2s}
+.d3h-make:hover{background:#E2C483}
+.d3h-wall__note{max-width:1100px;margin:clamp(40px,5vw,60px) auto 0;text-align:center;font-size:.92rem;color:var(--mute)}
+.d3h-wall__note a{color:var(--brass);font-weight:600}
+
+@media (max-width:900px){.d3h-cases{grid-template-columns:minmax(0,1fr);max-width:620px}}
+@media (max-width:640px){
+  .d3h-hero{height:560px}
+  .d3h-hall{--W:150px;--H:300px;--S:230px;--Z0:150px;perspective:420px}
+  .d3h-hang{padding:5px}
+  .d3h-hall__end{background:radial-gradient(70% 34% at 50% 50%,rgba(12,10,8,.93),rgba(12,10,8,.7) 55%,rgba(12,10,8,0) 100%),
+    linear-gradient(180deg,rgba(22,19,15,.5),rgba(22,19,15,0) 22%,rgba(22,19,15,0) 78%,var(--ink))}
+  .d3h-lead{text-shadow:0 1px 8px #0C0A08}
+  .d3h-lead{font-size:.98rem}
+  .d3h-rules{justify-content:flex-start;gap:9px 18px}
+  .d3h-rules li{font-size:.84rem}
+  .d3h-case{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);padding:12px;column-gap:14px}
+  .d3h-case h3{font-size:1.32rem}
+  .d3h-case__line{font-size:.85rem}
+  .d3h-case__facts li:nth-child(n+3){display:none}
+}
+@media (prefers-reduced-motion:reduce){.d3h *{animation:none!important;transition:none!important}}

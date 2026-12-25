@@ -1,0 +1,134 @@
+/* "A song written for them": the Custom Song add-on inside a gift builder
+   (views/partials/gift-song-upload.php, assets/js/gift-song-made.js).
+   Same paper-and-ink "mixtape" look as /songs: flat colour, hard shadows, no glows. */
+
+/* ---------- the card under the soundtrack picker ---------- */
+.gift-song-made {
+  display: flex; align-items: center; gap: 6px; margin-top: 10px;
+  border: 2px solid #17140f; border-radius: 14px; background: #fffaf1; color: #17140f;
+  box-shadow: 3px 3px 0 #17140f;
+}
+.gift-song-made__pick {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.gift-song-made__disc {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; position: relative;
+  background: #17140f; border: 2px solid #17140f;
+  background-image: repeating-radial-gradient(circle at 50% 50%, #17140f 0 3px, #2e2922 3px 4px);
+}
+.gift-song-made__disc i {
+  position: absolute; inset: 11px; border-radius: 50%; background: #ff5233;
+}
+.gift-song-made__disc i::after {
+  content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fffaf1;
+}
+.gift-song-made.is-on .gift-song-made__disc { animation: gsm-spin 5s linear infinite; }
+@keyframes gsm-spin { to { transform: rotate(360deg); } }
+.gift-song-made__copy { min-width: 0; flex: 1 1 auto; }
+.gift-song-made__copy strong {
+  display: block; font-size: .9rem; font-weight: 800; line-height: 1.3; color: #17140f;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gift-song-made__copy small { display: block; margin-top: 2px; font-size: .74rem; line-height: 1.35; color: #6d655a; }
+.gift-song-made__tag {
+  flex: 0 0 auto; font-size: .64rem; font-weight: 800; letter-spacing: .08em; padding: 4px 7px;
+  border: 1.5px solid #17140f; border-radius: 6px; background: #ffcf3f; color: #17140f;
+}
+.gift-song-made.is-on { background: #ffcf3f; }
+.gift-song-made.is-on .gift-song-made__tag { background: #fffaf1; }
+.gift-song-made .gift-song-own__clear { color: #17140f; margin-right: 6px; }
+.gift-song-made .gift-song-own__clear:hover { color: #c8321a; }
+@media (prefers-reduced-motion: reduce) { .gift-song-made.is-on .gift-song-made__disc { animation: none; } }
+
+/* ---------- the sheet ---------- */
+.gsm[hidden] { display: none !important; }
+.gsm {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(23, 20, 15, .62); font-family: 'DM Sans', system-ui, sans-serif; color: #17140f;
+  -webkit-tap-highlight-color: transparent;
+}
+.gsm *, .gsm *::before, .gsm *::after { box-sizing: border-box; }
+.gsm [hidden] { display: none !important; }
+.gsm__card {
+  width: 100%; max-width: 560px; max-height: 94dvh; display: flex; flex-direction: column;
+  background: #f5efe4; border: 2.5px solid #17140f; border-bottom: 0; border-radius: 20px 20px 0 0;
+  transform: translateY(24px); opacity: 0; transition: transform .22s ease, opacity .22s ease;
+}
+.gsm.is-open .gsm__card { transform: none; opacity: 1; }
+@media (min-width: 700px) {
+  .gsm { align-items: center; padding: 20px; }
+  .gsm__card { border-bottom: 2.5px solid #17140f; border-radius: 20px; box-shadow: 7px 7px 0 #17140f; max-height: min(92dvh, 820px); }
+}
+.gsm__head {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  border-bottom: 2px solid #17140f; background: #ffcf3f; border-radius: 17px 17px 0 0;
+}
+.gsm__head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: #17140f; }
+.gsm__head p { margin: 2px 0 0; font-size: .78rem; color: #3d362c; }
+.gsm__head > div { flex: 1 1 auto; min-width: 0; }
+.gsm__x {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; border: 2px solid #17140f; background: #fffaf1;
+  color: #17140f; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.gsm__body { flex: 1 1 auto; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+.gsm__foot {
+  flex: 0 0 auto; display: flex; gap: 10px; align-items: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid #17140f; background: #fffaf1;
+}
+@media (min-width: 700px) { .gsm__foot { border-radius: 0 0 17px 17px; } }
+
+.gsm__lbl { display: block; margin: 16px 0 7px; font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #17140f; }
+.gsm__lbl:first-child { margin-top: 0; }
+.gsm__lbl small { font-weight: 600; letter-spacing: 0; text-transform: none; color: #6d655a; }
+.gsm textarea, .gsm input[type=text] {
+  width: 100%; font: inherit; font-size: 16px; color: #17140f; background: #fffaf1;
+  border: 2px solid #17140f; border-radius: 12px; padding: 11px 12px; outline: none; -webkit-appearance: none; appearance: none;
+}
+.gsm textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+.gsm textarea:focus, .gsm input[type=text]:focus { box-shadow: 3px 3px 0 #ff5233; }
+.gsm ::placeholder { color: #9a9184; }
+.gsm__names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gsm__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gsm__chip {
+  font: inherit; font-size: .86rem; font-weight: 700; color: #17140f; background: #fffaf1; cursor: pointer;
+  border: 2px solid #17140f; border-radius: 999px; padding: 8px 14px; transition: transform .1s ease, box-shadow .1s ease;
+}
+.gsm__chip.is-on { background: #ff5233; box-shadow: 2px 2px 0 #17140f; transform: translate(-1px, -1px); }
+.gsm__sample {
+  display: flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 12px;
+  border: 2px dashed #17140f; border-radius: 12px; background: #ece3d2;
+}
+.gsm__sample button {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #17140f; background: #17140f; color: #f5efe4;
+  font-size: 15px; cursor: pointer; display: grid; place-items: center;
+}
+.gsm__sample span { font-size: .8rem; line-height: 1.35; color: #3d362c; }
+.gsm__sample strong { display: block; font-size: .84rem; color: #17140f; }
+
+.gsm__btn {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font: inherit; font-size: 1rem; font-weight: 800; color: #17140f; background: #ff5233;
+  border: 2.5px solid #17140f; border-radius: 13px; padding: 13px 16px; box-shadow: 3px 3px 0 #17140f;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.gsm__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #17140f; }
+.gsm__btn[disabled] { opacity: .55; cursor: default; }
+.gsm__btn--line { flex: 0 0 auto; background: #fffaf1; }
+.gsm__err { margin: 12px 0 0; padding: 10px 12px; border: 2px solid #17140f; border-radius: 10px; background: #ffd9d0; font-size: .86rem; font-weight: 600; }
+.gsm__note { margin: 14px 0 0; font-size: .78rem; line-height: 1.45; color: #6d655a; }
+
+/* writing */
+.gsm__wait { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 46px 10px; text-align: center; }
+.gsm__wait .gift-song-made__disc { width: 84px; height: 84px; animation: gsm-spin 2.4s linear infinite; }
+.gsm__wait .gift-song-made__disc i { inset: 26px; }
+.gsm__wait .gift-song-made__disc i::after { inset: 10px; }
+.gsm__wait strong { font-size: 1.02rem; }
+.gsm__wait span { font-size: .84rem; color: #6d655a; }
+
+/* lyrics */
+.gsm__sec { margin-top: 16px; }
+.gsm__sec h3 { margin: 0 0 7px; font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #17140f; }
+.gsm__sec h3 em { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; color: #6d655a; }
+.gsm__sec input[type=text] { margin-bottom: 7px; padding: 9px 12px; }
+.gsm__sec--chorus { padding: 12px; border: 2px solid #17140f; border-radius: 14px; background: #ffcf3f; }

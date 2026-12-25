@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" role="img" aria-label="DilSePlay">
+<defs><clipPath id="dspC"><path d="M60 104C22 80 4 61 4 38 4 19 18 5 36 5c11 0 19 5 24 14 5-9 13-14 24-14 18 0 32 14 32 33 0 23-18 42-56 66z"/></clipPath></defs>
+<g clip-path="url(#dspC)"><rect width="60" height="110" fill="#FF5C8A"/><rect x="60" width="60" height="110" fill="#8A63F5"/></g>
+<path d="M22 30c3-9 10-14 18-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<g fill="#fff"><rect x="23" y="45" width="24" height="9" rx="3.5"/><rect x="30.5" y="37.5" width="9" height="24" rx="3.5"/>
+<circle cx="83" cy="42" r="5.6"/><circle cx="94" cy="53" r="5.6"/><circle cx="72" cy="53" r="5.6" opacity=".55"/><circle cx="83" cy="64" r="5.6" opacity=".55"/></g>
+</svg>

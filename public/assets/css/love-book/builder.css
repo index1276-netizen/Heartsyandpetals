@@ -1,0 +1,146 @@
+/* Love Story Book builder — "a manuscript on a writing desk".
+   Its own look; nothing borrowed from Love Letter. */
+@font-face{font-family:"LB Display";src:url(../../fonts/love-book/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"LB Display";src:url(../../fonts/love-book/bodoni-moda-italic.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:"LB Serif";src:url(../../fonts/love-book/eb-garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"LB Serif";src:url(../../fonts/love-book/eb-garamond-italic.woff2) format("woff2");font-style:italic;font-weight:400 800;font-display:swap}
+@font-face{font-family:"LB Cinzel";src:url(../../fonts/love-book/cinzel-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Type";src:url(../../fonts/love-book/special-elite.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Vibes";src:url(../../fonts/love-book/great-vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"LB Script";src:url(../../fonts/love-book/pinyon-script.woff2) format("woff2");font-display:swap}
+
+.lbq{--wine:#6B2430;--wine2:#8C2F39;--gold:#B8935A;--paper:#FBF6EC;--paper2:#F3EADB;--ink:#2A211E;--soft:#7B6A60;--line:#E4D7C3;
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;position:relative;
+  box-shadow:0 1px 0 #fff inset,0 18px 40px -28px rgba(70,30,20,.45);color:var(--ink)}
+.lbq::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,147,90,.28);border-radius:13px;pointer-events:none}
+
+/* chapter rail */
+.lbq-rail{position:relative;margin:2px 0 12px}
+.lbq-rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;position:relative;z-index:1}
+.lbq-rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;text-align:center}
+.lbq-rail span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 "LB Display",serif;background:var(--paper);border:1px solid var(--line);color:var(--soft);transition:all .25s}
+.lbq-rail em{font:italic 11px/1.15 "LB Serif",serif;color:var(--soft);max-width:72px}
+.lbq-rail button.is-done span{background:var(--paper2);color:var(--wine);border-color:var(--gold)}
+.lbq-rail button.is-on span{background:var(--wine);color:#F6E7CF;border-color:var(--wine);box-shadow:0 0 0 4px rgba(107,36,48,.12)}
+.lbq-rail button.is-on em{color:var(--wine);font-weight:600}
+.lbq-ink{position:absolute;left:6%;right:6%;top:14px;height:1px;background:var(--line)}
+.lbq-ink i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--wine));transform-origin:0 50%;transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:560px){
+  .lbq-rail em{display:none}
+  .lbq-rail span{width:26px;height:26px}
+}
+
+/* words meter */
+.lbq-meter{--fill:0;display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(184,147,90,.18) calc(var(--fill)*100%),rgba(184,147,90,.06) 0);font:14px/1.35 "LB Serif",serif;color:var(--soft);transition:background .4s}
+.lbq-meter b{color:var(--wine);font:600 15px "LB Display",serif}
+.lbq-meter em{display:block;font-style:italic}
+.lbq-meter__q{flex:none;width:22px;height:22px;background:currentColor;color:var(--wine);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2c-6 1-11 6-13 12l-2 6 2 1 2-5c4-1 8-4 10-8-2 1-4 1-6 1 3-1 5-3 7-7z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2c-6 1-11 6-13 12l-2 6 2 1 2-5c4-1 8-4 10-8-2 1-4 1-6 1 3-1 5-3 7-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* pages */
+.lbq-page{display:none}
+.lbq-page.is-on{display:block;animation:lbqIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes lbqIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.lbq-num{margin:0;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.lbq-h{margin:6px 0 4px;font:500 26px/1.12 "LB Display",serif;color:var(--wine)}
+.lbq-lede{margin:0 0 14px;font:italic 16px/1.45 "LB Serif",serif;color:var(--soft)}
+.lbq-req{font:600 9.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--wine2);background:rgba(140,47,57,.08);padding:3px 6px;border-radius:999px;vertical-align:2px;margin-left:4px;font-style:normal}
+.lbq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.lbq-f{display:block;margin:0 0 12px}
+.lbq-f--wide{grid-column:1/-1}
+.lbq-f>span{display:block;margin:0 0 5px;font:600 13.5px/1.3 system-ui,sans-serif;color:var(--ink)}
+.lbq-f small{font-weight:400;color:var(--soft)}
+.lbq input[type=text],.lbq textarea,.lbq select{width:100%;box-sizing:border-box;font:17px/1.5 "LB Serif",Georgia,serif;color:var(--ink);background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .2s,box-shadow .2s}
+.lbq textarea{resize:vertical;min-height:84px;background-image:repeating-linear-gradient(transparent 0 25.5px,rgba(184,147,90,.16) 25.5px 26.5px);background-position:0 9px;line-height:26.5px}
+.lbq input:focus,.lbq textarea:focus,.lbq select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,147,90,.2)}
+.lbq-hand{font-style:italic!important;min-height:200px!important}
+.lbq-ideas{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.lbq-ideas button{all:unset;cursor:pointer;font:13px/1 system-ui,sans-serif;padding:7px 11px;border-radius:999px;border:1px dashed var(--gold);color:var(--wine)}
+.lbq-ideas button:hover{background:rgba(184,147,90,.12)}
+@media (max-width:560px){.lbq-grid{grid-template-columns:1fr}.lbq-h{font-size:23px}}
+
+/* memories */
+.lbq-mem{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 10px;position:relative}
+.lbq-mem__head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.lbq-mem__n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#F6E7CF;font:600 13px "LB Display",serif}
+.lbq-mem__head input{flex:1;min-width:0}
+.lbq .lbq-mem__w{flex:0 0 30%}
+.lbq-mem__x{all:unset;cursor:pointer;flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:var(--soft);font-size:20px}
+.lbq-mem__x:hover{background:var(--paper2)}
+.lbq-mem textarea{min-height:76px}
+.lbq-add{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;padding:11px;border:1.5px dashed var(--gold);border-radius:12px;color:var(--wine);font:600 14px system-ui,sans-serif}
+.lbq-add[hidden]{display:none}
+
+/* photos */
+.lbq-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.lbq-ph{position:relative;margin:0;background:#fff;padding:6px 6px 0;border-radius:4px;box-shadow:0 6px 16px -10px rgba(60,30,20,.5);transform:rotate(-1deg)}
+.lbq-ph:nth-child(even){transform:rotate(1.2deg)}
+.lbq-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px}
+.lbq-ph input{border:0!important;background:transparent!important;font-size:13px!important;padding:6px 2px!important;text-align:center;font-style:italic!important}
+.lbq-ph__tag{position:absolute;top:10px;left:10px;font:600 9.5px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--wine);color:#F6E7CF;padding:4px 7px;border-radius:999px}
+.lbq-ph__x{all:unset;cursor:pointer;position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:17px}
+.lbq-ph.is-cover{outline:2px solid var(--gold);outline-offset:2px}
+.lbq-ph--add{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/5.6;border:1.5px dashed var(--gold);border-radius:6px;color:var(--wine);font:600 13px system-ui,sans-serif;transform:none}
+.lbq-ph--add i{font-size:24px}
+.lbq-note{margin:10px 0 0;font:italic 14px/1.4 "LB Serif",serif;color:var(--soft)}
+
+/* look */
+.lbq-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 18px}
+@media (max-width:560px){.lbq-themes{grid-template-columns:1fr 1fr}}
+.lbq-theme{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:600 12.5px/1.2 system-ui,sans-serif;color:var(--ink)}
+.lbq-theme small{font:italic 12px/1.3 "LB Serif",serif;color:var(--soft);font-weight:400}
+.lbq-theme .mc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;aspect-ratio:148/210;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:inset 4px 0 0 rgba(0,0,0,.15),0 10px 20px -12px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s;margin-bottom:4px}
+.lbq-theme .mc img{display:block;object-fit:cover}
+.lbq-theme .mc b{font-weight:400}
+.lbq-theme .mc u{display:none}
+.lbq-theme.is-on .mc{transform:translateY(-4px);box-shadow:inset 4px 0 0 rgba(0,0,0,.15),0 0 0 2px var(--paper),0 0 0 4px var(--gold),0 16px 26px -12px rgba(0,0,0,.6)}
+.lbq-theme.is-on{color:var(--wine)}
+/* Romantic Classic: wine, gold frame, arch window */
+.lbq-theme--ivory .mc{background:radial-gradient(120% 80% at 50% 0,#5E1F28,#3E1218)}
+.lbq-theme--ivory .mc::before{content:"";position:absolute;inset:7%;border:1px solid #D9B779}
+.lbq-theme--ivory .mc b{order:-1;font:500 13px/1 "LB Display",serif;color:#F6E7CF;margin-bottom:8%}
+.lbq-theme--ivory .mc img{width:46%;aspect-ratio:64/80;border-radius:40% 40% 3px 3px;border:2px solid #D9B779}
+/* Dreamy Blush: watercolour, round photo, wreath */
+.lbq-theme--blush .mc{background:radial-gradient(60% 40% at 20% 15%,#FFD9D2,transparent 70%),radial-gradient(55% 45% at 85% 30%,#EBD3F0,transparent 70%),#FCEDEA}
+.lbq-theme--blush .mc img{width:52%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;outline:1.5px dotted #C98A93;outline-offset:5px}
+.lbq-theme--blush .mc b{font:400 19px/1 "LB Vibes","LB Script",cursive;color:#7A3447;margin-top:16%}
+/* Midnight Stars: film-poster cover */
+.lbq-theme--midnight .mc{justify-content:flex-end;align-items:flex-start;background:#05070f}
+.lbq-theme--midnight .mc img{position:absolute;inset:0;width:100%;height:100%}
+.lbq-theme--midnight .mc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,7,15,.95) 85%)}
+.lbq-theme--midnight .mc b{position:relative;z-index:1;font:700 11px/1.1 "LB Cinzel",serif;letter-spacing:.08em;text-transform:uppercase;color:#F3E7C8;margin:0 0 12% 10%;padding-top:5px;border-top:1px solid #D8B56A}
+/* Vintage Journal: kraft, label tape, taped polaroid */
+.lbq-theme--sage .mc{background:radial-gradient(120% 90% at 50% 40%,#D2B386,#BE9A69)}
+.lbq-theme--sage .mc::before{content:"";position:absolute;inset:5%;border:1px dashed rgba(43,36,28,.5)}
+.lbq-theme--sage .mc b{order:-1;font:400 9.5px/1 "LB Type",monospace;background:#1F1A17;color:#F4EDDD;padding:4px 6px;transform:rotate(-2deg);margin-bottom:10%}
+.lbq-theme--sage .mc img{width:52%;aspect-ratio:70/84;background:#fff;padding:3px 3px 10px;transform:rotate(3deg);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.lbq-seg{display:flex;flex-wrap:wrap;gap:6px}
+.lbq-seg button{all:unset;cursor:pointer;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;font:14px/1 system-ui,sans-serif;color:var(--ink)}
+.lbq-seg button.is-on{background:var(--wine);border-color:var(--wine);color:#F6E7CF}
+.lbq-promise{display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--paper2);font:15px/1.45 "LB Serif",serif;color:var(--ink)}
+.lbq-promise i{color:var(--gold);font-size:18px;margin-top:2px}
+.lbq-promise p{margin:0}
+
+/* nav */
+.lbq-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lbq-back{all:unset;cursor:pointer;font:600 14px system-ui,sans-serif;color:var(--soft);padding:10px 4px}
+.lbq-next{all:unset;cursor:pointer;font:600 15px system-ui,sans-serif;background:var(--wine);color:#F6E7CF;padding:12px 20px;border-radius:999px;box-shadow:0 10px 20px -12px rgba(107,36,48,.9)}
+.lbq-next:hover{background:var(--wine2)}
+.lbq-next[hidden],.lbq-done[hidden]{display:none!important}
+.lbq-done{margin-top:12px}
+
+/* book size picker (pages decide the price) */
+.lbq-sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 6px}
+@media (max-width:560px){.lbq-sizes{grid-template-columns:1fr 1fr}}
+.lbq-size{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:14px 8px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;transition:border-color .2s,box-shadow .2s,transform .2s}
+.lbq-size__p{font:500 34px/1 "LB Display",serif;color:var(--wine)}
+.lbq-size small{font:600 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.lbq-size__n{font:600 13px/1.2 system-ui,sans-serif;color:var(--ink)}
+.lbq-size__d{font:italic 12.5px/1.3 "LB Serif",serif;color:var(--soft)}
+.lbq-size__price{margin-top:6px;font:600 15px system-ui,sans-serif;color:var(--ink)}
+.lbq-size__price s,.lbq-size__price del,.lbq-size__price .gift-price-was{font-weight:400;font-size:12px;color:var(--soft)}
+.lbq-size__tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font:600 9.5px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;background:var(--gold);color:#fff;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.lbq-size.is-on{border-color:var(--wine);box-shadow:0 0 0 3px rgba(107,36,48,.14);transform:translateY(-2px)}
+.lbq-size.is-on .lbq-size__p{color:var(--wine2)}
+.lbq-size-note{margin:4px 0 16px}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262">
+  <defs>
+    <radialGradient id="sky" cy=".9" r=".97"><stop stop-color="#db8ba8"/><stop offset=".48" stop-color="#76549a"/><stop offset="1" stop-color="#282245"/></radialGradient>
+    <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#cc652c"/><stop offset=".2" stop-color="#ffe59b"/><stop offset=".48" stop-color="#fffad8"/><stop offset=".58" stop-color="#e69746"/><stop offset=".92" stop-color="#ffd889"/><stop offset="1" stop-color="#b95822"/></linearGradient>
+    <pattern id="stars" width="81" height="92" patternUnits="userSpaceOnUse">
+      <g fill="#fff8d7"><circle cx="8" cy="9" r="1"/><circle cx="35" cy="72" r="1.4"/><circle cx="62" cy="30" r=".9"/><path d="M32 14q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/></g>
+    </pattern>
+    <path id="ray" d="M0-11V-54M-1-68v-3M5-21Q12-45 29-58M35-65l1-1" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="burst"><use href="#ray"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(135)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(225)"/><use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(315)"/></g>
+    <path id="tick" d="M0-68v9" stroke="#a95936" stroke-width="4" stroke-linecap="round"/>
+    <g id="quarter"><use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/></g>
+    <filter id="shade" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#170e2e" flood-opacity=".55"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v262H0z"/><path fill="url(#stars)" d="M0 0h480v262H0z"/>
+  <use href="#burst" transform="translate(121 78) rotate(5)" color="#ffca76"/>
+  <use href="#burst" transform="translate(376 146) rotate(20) scale(.9)" color="#ff9b94"/>
+  <use href="#burst" transform="translate(320 44) scale(.54)" color="#fff6c5"/>
+  <use href="#burst" transform="translate(59 197) scale(.45)" color="#ed99ba"/>
+  <g transform="translate(240 136)" filter="url(#shade)">
+    <circle r="96" cy="4" fill="#a65226"/><circle r="96" fill="url(#gold)"/>
+    <circle r="81" fill="#fff1cf" stroke="#a95e31" stroke-width="4"/>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path d="M0-46V0L-29-45" stroke="#512740" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle r="9" fill="#cc4545"/>
+    <path d="M-8 33C-16 21-34 35-8 47 18 35 0 21-8 33" transform="translate(8 -4)" fill="#dc4c58"/>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+/* My Hero, Always — Men's Day 3D (storage/gifts/mens-day.html). Theme colours come from md-app.js. */
+:root{--md-bg:#070D1E;--md-accent:#F2C14E;--md-deep:#16264F;--md-ink:#F4F1E8;--md-glass:rgba(8,14,32,.62)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--md-bg);color:var(--md-ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#mdStage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit}
+
+.md-load{position:fixed;inset:0;display:grid;place-items:center;background:var(--md-bg);z-index:30;transition:opacity .5s}
+.md-load[hidden]{display:none}
+.md-load-in{text-align:center;opacity:.85}
+.md-load svg{width:54px;height:54px;fill:var(--md-accent);animation:mdflick 1.2s ease-in-out infinite}
+.md-load p{margin:10px 0 0;font-size:14px;letter-spacing:.04em}
+@keyframes mdflick{50%{transform:scale(1.06) translateY(-2px);opacity:.75}}
+
+.md-gate{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;background:radial-gradient(120% 80% at 50% 70%,rgba(242,193,78,.16),transparent 60%),linear-gradient(180deg,rgba(7,13,30,.35),rgba(7,13,30,.82));transition:opacity .6s,transform .6s}
+.md-gate[hidden]{display:none}
+.md-gate.is-gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.md-gate-tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--md-accent);border:1px solid color-mix(in srgb,var(--md-accent) 50%,transparent);padding:6px 12px;border-radius:99px}
+.md-gate small{margin-top:14px;font-size:15px;opacity:.8}
+.md-gate h1{margin:0;font:600 clamp(40px,11vw,76px)/1.02 'Oswald',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 0 30px rgba(242,193,78,.35)}
+.md-gate p{margin:4px 0 18px;font:600 24px 'Caveat',cursive;color:var(--md-accent)}
+.md-gate button{border:0;border-radius:99px;padding:15px 28px;font-weight:700;font-size:16px;background:linear-gradient(180deg,#FFE08A,var(--md-accent));color:#1A1206;box-shadow:0 10px 30px rgba(242,193,78,.35),inset 0 -2px 0 rgba(0,0,0,.15);cursor:pointer;animation:mdpulse 2.2s ease-in-out infinite}
+.md-gate em{font-size:12px;opacity:.6;margin-top:10px;font-style:normal}
+@keyframes mdpulse{50%{box-shadow:0 10px 44px rgba(242,193,78,.6),inset 0 -2px 0 rgba(0,0,0,.15)}}
+
+.md-top{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:10;pointer-events:none}
+.md-top>*{pointer-events:auto}
+.md-dots{flex:1;display:flex;gap:5px;align-items:center;pointer-events:none}
+.md-dots i{flex:1;max-width:34px;height:3px;border-radius:3px;background:rgba(244,241,232,.22);transition:background .4s}
+.md-dots i.on{background:var(--md-accent)}
+.md-ic{width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,241,232,.18);background:var(--md-glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;padding:0}
+.md-ic svg{width:19px;height:19px;fill:currentColor}
+.md-ic.is-off{opacity:.5}
+
+.md-card{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:10;padding:16px 16px 14px;border-radius:22px;background:var(--md-glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(244,241,232,.14);box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;transition:opacity .35s,transform .35s}
+.md-card.is-swap{opacity:0;transform:translateX(-50%) translateY(8px)}
+.md-card[hidden]{display:none}
+.md-card small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--md-accent);margin-bottom:4px}
+.md-card h2{margin:0;font:600 23px/1.18 'Oswald',sans-serif}
+.md-card p{margin:7px 0 0;font-size:14.5px;line-height:1.5;opacity:.9;white-space:pre-line;max-height:32vh;overflow:auto}
+.md-card p:empty{display:none}
+.md-row{display:flex;gap:8px;margin-top:13px}
+.md-back{flex:none;width:46px;border-radius:14px;border:1px solid rgba(244,241,232,.18);background:transparent;display:grid;place-items:center;cursor:pointer}
+.md-back svg{width:18px;height:18px;fill:currentColor}
+.md-back[hidden]{display:none}
+.md-act{flex:1;border:0;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15.5px;cursor:pointer;background:linear-gradient(180deg,#FFE08A,var(--md-accent));color:#1A1206;box-shadow:0 8px 22px rgba(242,193,78,.28)}
+.md-act.is-next{background:rgba(244,241,232,.12);color:var(--md-ink);box-shadow:none;border:1px solid rgba(244,241,232,.22)}
+.md-act:disabled{opacity:.55}
+.md-hint{position:fixed;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 54px);text-align:center;margin:0;font-size:12.5px;opacity:0;transition:opacity .5s;z-index:9;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.md-hint.on{opacity:.85}
+
+.md-view{position:fixed;inset:0;z-index:20;background:rgba(4,7,16,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 18px 30px;gap:14px}
+.md-view[hidden]{display:none}
+.md-view figure{margin:0;background:#FBF6EC;padding:12px 12px 16px;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:min(92vw,520px);transform:rotate(-1.2deg)}
+.md-view img{display:block;max-width:100%;max-height:62vh;object-fit:contain}
+.md-view figcaption{font:600 26px 'Caveat',cursive;color:#5A2A1C;text-align:center;margin-top:8px}
+.md-view figcaption:empty{display:none}
+.md-view-x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px}
+.md-view-n{display:flex;align-items:center;gap:16px}
+.md-view-n em{font-style:normal;font-size:13px;opacity:.7}
+
+.md-letter{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,7,16,.72)}
+.md-letter[hidden]{display:none}
+.md-paper{width:min(520px,100%);max-height:calc(100% - 20px);overflow:auto;padding:30px 24px 22px;border-radius:6px;color:#4A2416;background:radial-gradient(120% 90% at 50% 0%,#FFF8E8,#F3E2C0);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(122,31,43,.12),inset 0 0 60px rgba(160,100,40,.18);animation:mdunroll .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes mdunroll{from{transform:scaleY(.08);opacity:.3}}
+.md-letter-to{font:600 30px 'Caveat',cursive;margin:0 0 10px;color:var(--md-deep)}
+.md-letter-body{font:500 16.5px/1.65 'DM Sans',sans-serif;white-space:pre-line;margin:0}
+.md-letter-from{font:600 28px 'Caveat',cursive;text-align:right;margin:16px 0 0;color:var(--md-deep)}
+.md-paper button{display:block;margin:20px auto 0;border:0;border-radius:99px;padding:11px 22px;font-weight:700;background:var(--md-deep);color:#F4F1E8;cursor:pointer}
+
+.md-flat{position:fixed;inset:0;overflow:auto;padding:30px 18px 60px;text-align:center}
+.md-flat h1{font:600 34px 'Oswald',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.md-flat img{width:min(420px,100%);border-radius:8px;margin:10px auto;display:block}
+.md-flat p{max-width:520px;margin:12px auto;line-height:1.6;white-space:pre-line}
+
+@media (min-width:900px){
+    .md-card{left:auto;right:28px;bottom:28px;transform:none;width:400px;text-align:left}
+    .md-card.is-swap{transform:translateY(8px)}
+    .md-top{left:28px;right:28px;top:22px}
+    .md-dots{max-width:360px}
+}
+
+/* Men's Day extras */
+.md-gate h1{font-size:clamp(44px,13vw,86px);text-shadow:0 0 34px rgba(242,193,78,.4)}
+.md-gate-sub{margin:-2px 0 6px;font:500 13px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.md-card h2{letter-spacing:.01em;font-weight:600}
+.md-medal-n{display:inline-block;margin-left:6px;opacity:.7}
+.md-view figcaption{color:#2A2416}
+.md-letter-to,.md-letter-from{color:var(--md-deep)}
+.md-paper{background:radial-gradient(120% 90% at 50% 0%,#FFFBF0,#EFE6D2);color:#2A2416}
+.md-hug{display:none}

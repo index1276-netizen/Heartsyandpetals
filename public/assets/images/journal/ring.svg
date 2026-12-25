@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262">
+  <defs>
+    <linearGradient id="bg" x2=".92" y2=".84"><stop stop-color="#d1c7f7"/><stop offset=".6" stop-color="#f6e4ff"/><stop offset="1" stop-color="#ffded2"/></linearGradient>
+    <linearGradient id="velvet" x2=".2" y2="1"><stop stop-color="#fa7f89"/><stop offset=".4" stop-color="#dd2853"/><stop offset="1" stop-color="#8a1638"/></linearGradient>
+    <linearGradient id="front">
+      <stop stop-color="#94133a"/><stop offset=".2" stop-color="#f64968"/><stop offset=".65" stop-color="#dd214d"/><stop offset="1" stop-color="#811333"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".7" y2=".8"><stop stop-color="#bf601c"/><stop offset=".24" stop-color="#ffe78e"/><stop offset=".48" stop-color="#fff7c9"/><stop offset=".64" stop-color="#ee9629"/><stop offset=".94" stop-color="#ffea90"/><stop offset="1" stop-color="#99411a"/></linearGradient>
+    <path id="spark" d="M0-19Q1-2 15 0 1 2 0 19-1 2-15 0-1-2 0-19"/>
+    <path id="heart" d="M0-10C-19-34-53-2 0 26 53-2 19-34 0-10"/>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#641037" flood-opacity=".27"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h480v262H0z"/>
+  <g transform="translate(240 126) rotate(6)" filter="url(#shadow)">
+    <rect x="-96" y="-94" width="192" height="135" rx="36" fill="url(#velvet)"/>
+    <rect x="-84" y="-80" width="168" height="114" rx="26" fill="#891638" stroke="#ffa489" stroke-width="2"/>
+    <path d="M-119 35H119V74Q119 96 92 96H-92Q-119 96-119 74Z" fill="url(#front)"/>
+    <path d="M-94 6Q-88 1-76 1H76Q88 1 94 6L117 28Q125 47 98 47H-98Q-125 47-117 28Z" fill="url(#velvet)" stroke="#ff9194" stroke-width="3"/>
+    <ellipse cy="23" rx="70" ry="9" fill="#88102e"/>
+    <path d="M-28 22A39 39 0 1 1 28 22" stroke="#b3662f" stroke-width="14" fill="none"/>
+    <path d="M-28 21A39 39 0 1 1 28 21" stroke="url(#gold)" stroke-width="11" fill="none"/>
+    <path d="M-30-58-17-72H17L30-58 0-33Z" fill="#b0e3ff" stroke="#fff" stroke-width="2"/>
+    <path d="M-30-58H30L0-33Z" fill="#6496e9"/>
+    <path d="M-14-58 0-72 14-58 0-33Z" fill="#e7f9ff"/><path d="M-14-58H14L0-33Z" fill="#b6daff"/>
+    <rect x="-20" y="44" width="40" height="25" rx="8" fill="url(#gold)"/>
+  </g>
+  <g fill="white"><use href="#spark" x="211" y="61"/><use href="#spark" x="115" y="117"/><use href="#spark" x="362" y="90"/></g>
+  <g fill="#f6ab44"><use href="#spark" x="83" y="142"/><use href="#spark" x="379" y="113"/></g>
+  <g fill="url(#velvet)"><use href="#heart" transform="translate(101 70) rotate(-22) scale(.89)"/><use href="#heart" transform="translate(391 161) rotate(21) scale(.72)"/></g>
+</svg>

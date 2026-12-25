@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 342">
+  <defs>
+    <linearGradient id="linen" x2=".8" y2="1">
+      <stop stop-color="#ffaea0"/><stop offset=".5" stop-color="#f47777"/><stop offset="1" stop-color="#d74060"/>
+    </linearGradient>
+    <linearGradient id="spine">
+      <stop stop-color="#922740"/><stop offset=".26" stop-color="#d73856"/><stop offset=".75" stop-color="#ff8491"/><stop offset="1" stop-color="#a32444"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#c07229"/><stop offset=".28" stop-color="#ffe69a"/><stop offset=".54" stop-color="#fffad8"/><stop offset=".7" stop-color="#ffca6b"/><stop offset="1" stop-color="#ac5624"/>
+    </linearGradient>
+    <linearGradient id="page" x2="0" y2="1">
+      <stop stop-color="#c37a4d"/><stop offset=".42" stop-color="#ffdea4"/><stop offset=".78" stop-color="#fff8db"/><stop offset="1" stop-color="#e6aa68"/>
+    </linearGradient>
+    <linearGradient id="pen">
+      <stop stop-color="#5d1d32"/><stop offset=".2" stop-color="#a9284e"/><stop offset=".38" stop-color="#fc8590"/><stop offset=".64" stop-color="#a21e41"/><stop offset="1" stop-color="#580f2b"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx=".34" cy=".14" r=".85">
+      <stop stop-color="#ffb192"/><stop offset=".3" stop-color="#ff5060"/><stop offset=".87" stop-color="#c91a43"/><stop offset="1" stop-color="#a20d33"/>
+    </radialGradient>
+    <pattern id="cloth" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0V4M0 0H4" stroke="#fff6df" opacity=".25"/>
+    </pattern>
+    <path id="heart" d="M0-17C-27-54-77-9 0 36 77-9 27-54 0-17"/>
+    <path id="star" d="M0-15Q1-2 12 0 1 2 0 15-1 2-12 0-1-2 0-15"/>
+    <g id="flower">
+      <path d="M-3-4C-26-29 3-42 2-10 9-39 34-20 8-4 42-10 32 18 8 6 27 28 1 38 0 11-7 37-30 17-8 3-36 13-39-13-3-4" fill="#fffcf1" stroke="#ffe9c4"/>
+      <circle r="9" fill="#ffb332"/><circle cx="-2" cy="-3" r="4" fill="#ffda67"/>
+    </g>
+  </defs>
+  <!-- Linen journal, stitched border and foil embossing -->
+  <g transform="translate(104 41) rotate(-12 109 130)">
+    <rect x="1" y="16" width="222" height="258" rx="16" fill="#91233b"/>
+    <rect x="7" y="17" width="211" height="251" rx="9" fill="url(#page)"/>
+    <path d="M14 259h203m-199 5h190" stroke="#d79965" fill="none"/>
+    <path d="M48 258h26v44l-13-12-13 12Z" fill="url(#pen)"/>
+    <rect width="223" height="256" rx="14" fill="#b02145"/>
+    <rect width="223" height="251" rx="14" fill="url(#linen)"/>
+    <rect width="223" height="251" rx="14" fill="url(#cloth)"/>
+    <path d="M22 0v251q-17-1-17 14-5-4-5-14V16Q0 0 22 0" fill="url(#spine)"/>
+    <rect x="32" y="11" width="180" height="228" rx="8" fill="none" stroke="#ffd498" stroke-width="2" stroke-dasharray="4 4"/>
+    <g transform="translate(120 117)">
+      <circle r="62" fill="#ae183e" opacity=".25"/>
+      <circle r="61" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <circle r="54" fill="none" stroke="#ffd999" stroke-dasharray="2 5" stroke-width="2"/>
+      <use href="#heart" y="3" fill="#b03542"/>
+      <use href="#heart" fill="url(#gold)"/>
+      <path d="M-17 83h34m-52-5h70" stroke="#ffe6a2" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#fff3b8">
+        <use href="#star" x="-62" y="-48"/><use href="#star" x="65" y="37"/>
+        <use href="#star" transform="translate(57 -60) scale(.6)"/>
+        <use href="#star" transform="translate(-49 62) scale(.6)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(362 65) rotate(18)">
+    <rect x="-11" width="22" height="201" rx="10" fill="url(#pen)"/>
+    <rect x="-14" width="28" height="90" rx="12" fill="url(#pen)"/>
+    <path d="M-14 76H14V88H-14ZM-11 176H11V183H-11ZM-12 12H12V18H-12Z" fill="url(#gold)"/>
+    <rect x="2" y="12" width="6" height="55" rx="3" fill="url(#gold)"/>
+    <path d="m-7 198-4 11 11 25 11-25-4-11Z" fill="url(#gold)" stroke="#be6d32"/>
+    <path d="M0 233v-22" stroke="#8c4a23"/><circle cy="211" r="2.5" fill="#763224"/>
+  </g>
+  <g transform="translate(40 163) rotate(11)">
+    <rect y="6" width="142" height="98" rx="9" fill="#d99368"/>
+    <rect width="142" height="100" rx="8" fill="#ffe1ae"/>
+    <path d="M2 96 70 38l70 58q-2 4-7 4H9q-5 0-7-4" fill="#fff0cd"/>
+    <path d="M0 8 62 67q9 10 18 0l62-59" fill="#f0b279"/>
+    <path d="M0 6 64 60q7 7 14 0l64-54q-2-6-9-6H8Q2 0 0 6" fill="#fffae8"/>
+    <use href="#heart" transform="translate(71 57) scale(.6)" fill="url(#ruby)"/>
+  </g>
+  <use href="#flower" transform="translate(81 94) rotate(21)"/>
+  <use href="#flower" transform="translate(391 260) scale(.74)"/>
+  <use href="#heart" transform="translate(395 121) rotate(15) scale(.54)" fill="url(#ruby)"/>
+  <use href="#heart" transform="translate(56 132) rotate(-23) scale(.3)" fill="url(#ruby)"/>
+  <g fill="#eda538">
+    <use href="#star" x="318" y="34"/><use href="#star" x="25" y="208"/>
+    <use href="#star" transform="translate(415 176) scale(1.4)"/><use href="#star" x="105" y="305"/>
+  </g>
+</svg>
