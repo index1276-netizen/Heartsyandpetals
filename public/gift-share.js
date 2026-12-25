@@ -1,5 +1,7 @@
 // Portable snapshots. The fragment stays client-side on the gift site.
 (() => {
+ const service='https://dilsecraft-gifts.index1276-netizen.workers.dev'
+ const network=window.fetch.bind(window)
  const base='https://index1276-netizen.github.io/dilsecraft-studio/view.html'
  const encode=buf=>{
    let text=''
@@ -82,9 +84,35 @@
    }
    throw Error('This gift is too large for a portable link. Try fewer photos or a shorter message.')
  }
+ async function upload(item){
+   const {item:gift,images}=await snapshot(item)
+   for(const side of [1440,1080,800,540,360]){
+     const data=await compress({gift,photos:images.map(i=>shrink(i,side,.83))})
+     if(data.length>4194276)continue
+     const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt'])
+     const iv=crypto.getRandomValues(new Uint8Array(12))
+     const body=new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data)],{type:'application/octet-stream'})
+     const r=await network(service+'/gifts',{method:'POST',body,credentials:'omit',referrerPolicy:'no-referrer'})
+     if(!r.ok)throw Error(r.status===429?'Please wait a minute and try again.':'Could not save this gift online.')
+     const id=await r.text()
+     if(!/^[0-9a-f-]{36}$/.test(id))throw Error('Could not create a link.')
+     return base+'#gift2.'+id+'.'+encode(new Uint8Array(await crypto.subtle.exportKey('raw',key)))
+   }
+   throw Error('Try fewer photos.')
+ }
+ async function download(hash){
+   if(!service||!/^#gift2\.[0-9a-f-]{36}\.[\w-]{43}$/.test(hash))throw Error('Incomplete link.')
+   const [,id,secret]=hash.split('.')
+   const key=await crypto.subtle.importKey('raw',decode(secret),'AES-GCM',false,['decrypt'])
+   const r=await network(service+'/gifts/'+id,{credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!r.ok)throw Error('This gift may have expired. If just shared, try again in a minute.')
+   const bytes=new Uint8Array(await r.arrayBuffer())
+   return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12)))
+ }
  async function read(hash){
-   if(hash.length>50000||!/^#gift1\.[\w-]+$/.test(hash))throw Error('The gift link is incomplete. Ask for the full link.')
-   const {gift,photos}=await unpack(decode(hash.slice(7)))
+   const online=hash.startsWith('#gift2.')
+   if(hash.length>50000||!online&&!/^#gift1\.[\w-]+$/.test(hash))throw Error('The gift link is incomplete. Ask for the full link.')
+   const {gift,photos}=await unpack(online?await download(hash):decode(hash.slice(7)))
    if(!gift||!Array.isArray(photos)||photos.length>100)throw Error('Invalid gift.')
    return JSON.parse(JSON.stringify(gift),(k,v)=>v&&typeof v==='object'&&Number.isInteger(v.__photoRef)?photos[v.__photoRef]||'':v)
  }
@@ -101,9 +129,12 @@
    d.querySelector('button').onclick=()=>d.close()
    d.onclose=()=>d.remove();document.body.append(d);d.showModal()
    const status=d.querySelector('p'),actions=d.querySelector('div')
-   try{
-     const link=await pack(item)
-     status.textContent='Anyone with the full link can open this copy without signing in. It includes compressed photos and text. Send it only to people you trust.'
+   async function create(online){
+    actions.replaceChildren()
+    status.textContent=online?'Encrypting and saving your gift…':'Preparing your gift…'
+    try{
+     const link=await (online?upload(item):pack(item))
+     status.textContent=online?'Anyone with this link can open your gift for 30 days without signing in. Only send it to people you trust.':'Long link. Some chat apps may cut it off. Anyone with the full link can open this copy without signing in. It includes compressed photos and text. Send it only to people you trust.'
      const manual=()=>{const field=document.createElement('textarea');field.readOnly=true;field.value=link;field.style.width='100%';d.append(field);field.select()}
      const copy=async()=>{try{await navigator.clipboard.writeText(link);return true}catch{return false}}
      const whatsapp=btn('WhatsApp',async()=>{
@@ -116,7 +147,16 @@
      whatsapp.style.background='#117c50'
      const copyBtn=btn('Copy link',async()=>{if(await copy())copyBtn.textContent='Copied ✓';else manual()})
      actions.append(whatsapp,copyBtn,btn('Preview',()=>window.open(link,'_blank','noopener,noreferrer')))
-   }catch(err){status.textContent=err.message}
+    }catch(err){status.textContent=err.message;choices()}
+   }
+   function choices(){
+     if(service)actions.append(btn('Create short link',()=>create(true)))
+     actions.append(btn('Make long link',()=>create(false)))
+   }
+   if(service){
+     status.textContent='A short link stores an encrypted copy on Cloudflare for 30 days. A long link puts smaller photos directly in the link. Anyone with either link can open it.'
+     choices()
+   }else create(false)
  }
  async function showFromURL(href,load){
    const id=new URL(href,location.href).searchParams.get('gift')

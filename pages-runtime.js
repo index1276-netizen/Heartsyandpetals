@@ -1,4 +1,4 @@
-// The GitHub Pages edition never sends gift details to a server.
+// The GitHub Pages edition keeps drafts local and only uploads encrypted copies on request.
 (() => {
  const root='/dilsecraft-studio/', originalFetch=window.fetch.bind(window)
  const route=location.pathname.slice(root.length-1).replace(/\/$/,'')||'/'
@@ -130,7 +130,7 @@
  }
  async function view(){
    const id=args.get('gift')
-   const portable=location.hash.startsWith('#gift1.')
+   const portable=/^#gift[12]\./.test(location.hash)
    let item=portable?await GiftShare.read(location.hash):await load(id?'gift:'+id:'preview:'+args.get('preview'))
    if(!item){document.body.textContent='Open this gift in the browser where it was created.';return}
    const {cfg,path}=item

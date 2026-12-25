@@ -7,3 +7,6 @@ _site/
 *.log
 *.dat
 
+
+worker/wrangler.toml
+.wrangler/

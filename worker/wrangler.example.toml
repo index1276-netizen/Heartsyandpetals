@@ -1,0 +1,14 @@
+name = "dilsecraft-gifts"
+main = "index.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[[kv_namespaces]]
+binding = "GIFTS"
+id = "YOUR_NAMESPACE_ID"
+
+[[ratelimits]]
+name = "RATE"
+namespace_id = "12076"
+simple = { limit = 5, period = 60 }

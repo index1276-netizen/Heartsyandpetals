@@ -35,13 +35,13 @@ def links(s):
   return m[1]+prefix+u
  return re.sub(r'''((?:href|data-demo|data-editor|src)=["'])(/[^"']*)''',adjust,s)
 shield="""<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:; form-action 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://dilsecraft-gifts.index1276-netizen.workers.dev blob: data:; form-action 'none'; base-uri 'self'">
 """
 demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;font:11px system-ui;background:#fff9ee;color:#81223b;padding:3px 8px;border-radius:10px;box-shadow:0 1px 5px #3012;text-decoration:none}
 .gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
 <a id="demoTag" href="/dilsecraft-studio/studio/">Independent demo · My gifts</a>"""
 def shell(page='',body=''):
- return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>DilSeCraft · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=3"></script><script src="'+prefix+'/story-cards.js?v=3"></script><script src="'+prefix+'/pages-runtime.js?v=3"></script></body></html>'
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>DilSeCraft · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=4"></script><script src="'+prefix+'/story-cards.js?v=4"></script><script src="'+prefix+'/pages-runtime.js?v=4"></script></body></html>'
 for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
  s=p.read_text('utf8',errors='ignore')
  t=rebase(s)
