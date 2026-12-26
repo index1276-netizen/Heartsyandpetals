@@ -8,7 +8,7 @@
   if (!C || !root || !form) return;
 
   var frame = d.getElementById('chmFrame');
-  var DRAFT = 'chalein_draft_v1';
+  var DRAFT = 'heartsy-date-draft';
   var EMOJIS = ['💌', '🍕', '🎡', '🏏', '🎤', '🍜', '🏖️', '🎨', '🌮', '🚗', '💃', '🍰'];
 
   var state = { plan: C.start || 'coffee', to: '', from: '', ask: '', emoji: '', when: [], place: '', line: '', photo: null, email: '', phone: '' };
@@ -50,6 +50,7 @@
   }
 
   var frameReady = false;
+  frame.addEventListener('load',function(){frameReady=true;push()});
   function push() {
     var p = plan();
     var accent = p.accent && p.accent !== '#2B2420' ? p.accent : '#E5336D';
@@ -62,7 +63,7 @@
     saveDraft();
   }
   w.addEventListener('message', function (ev) {
-    if (ev.origin !== w.location.origin || !ev.data || ev.data.type !== 'chalein:ready') return;
+    if (ev.source!==frame.contentWindow || ev.origin !== w.location.origin || !ev.data || ev.data.type !== 'chalein:ready') return;
     frameReady = true;
     push();
   });
@@ -267,12 +268,12 @@
     var clear = el('button', 'chm-skip', 'Hatao');
     clear.type = 'button';
     clear.hidden = !state.photo;
-    file.addEventListener('change', function () {
+    file.addEventListener('change', function () { if (!file.files[0])return;
       if (!file.files || !file.files[0]) return;
       var fd = new FormData();
       fd.append('photo', file.files[0]);
       photoMsg.textContent = 'Upload ho rahi hai…';
-      post(C.urls.upload, fd).then(function (j) {
+      submit.disabled=true;readPhoto(file.files[0]).then(function (j) {submit.disabled=false;
         if (j && j.ok) {
           state.photo = { path: j.path, url: j.url };
           photoImg.src = j.url;
@@ -301,149 +302,45 @@
     photoBox.appendChild(photoMsg);
     form.appendChild(photoBox);
 
-    var payBox = el('div', 'chm-field chm-pay');
-    if (C.iap) {
-      payBox.appendChild(el('p', 'chm-fine', 'Chalein? abhi dilsecraft.com par banta hai. Safari/Chrome me dilsecraft.com/chalein kholo — tumhara card wahin save milega.'));
-    } else {
-      payBox.innerHTML =
-        '<span>Payment<small>Link aur jawab email aur WhatsApp dono pe aayega.</small></span>' +
-        '<label><span>Tumhara email</span><input class="chm-in" id="chmEmail" type="email" autocomplete="email" maxlength="190" placeholder="tum@gmail.com"></label>' +
-        '<label><span>WhatsApp <small>(zaroori)</small></span><input class="chm-in" id="chmPhone" type="tel" autocomplete="tel" maxlength="20" placeholder="' + (C.inr ? '98765 43210' : '+1 415 555 0100') + '"></label>' +
-        '<p class="chm-err" id="chmErr" hidden></p>' +
-        '<button type="button" class="chm-pay__btn" id="chmPay">' + esc(C.price) + ' me link banao 💌</button>' +
-        '<p class="chm-fine">Secure payment · any UPI app, cards, net banking</p>';
-      var email = payBox.querySelector('#chmEmail');
-      var phoneIn = payBox.querySelector('#chmPhone');
-      email.value = state.email || C.email || '';
-      phoneIn.value = state.phone || C.phone || '';
-      email.addEventListener('input', function () { state.email = email.value.trim(); saveDraft(); });
-      phoneIn.addEventListener('input', function () { state.phone = phoneIn.value.trim(); saveDraft(); });
-      payBox.querySelector('#chmPay').addEventListener('click', pay);
-      if (w.dilsePayPicker) w.dilsePayPicker(payBox.querySelector('#chmPay'), { currency: w.__GIFT_CURRENCY__ });
-    }
-    form.appendChild(payBox);
-  }
 
-  function csrf() {
-    var m = d.querySelector('meta[name="csrf-token"]');
-    return (m && m.getAttribute('content')) || '';
-  }
-  function post(url, fd) {
-    fd.append('_csrf_token', csrf());
-    return fetch(url, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) {
-      return r.json().catch(function () { return { error: 'Something went wrong. Please try again.' }; });
-    }).catch(function () { return { error: 'Check your internet and try again.' }; });
-  }
-  function showErr(msg) {
-    var e = d.getElementById('chmErr');
-    if (!e) return;
-    e.textContent = msg || '';
-    e.hidden = !msg;
-    if (msg) e.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  function busy(on) {
-    var b = d.getElementById('chmPay');
-    if (b) b.classList.toggle('is-busy', on);
-  }
-  function done(url) {
-    try { w.localStorage.removeItem(DRAFT); } catch (e) {}
-    w.location.href = url;
-  }
-  function verify(resp) {
-    var fd = new FormData();
-    fd.append('razorpay_order_id', resp.razorpay_order_id || '');
-    fd.append('razorpay_payment_id', resp.razorpay_payment_id || '');
-    fd.append('razorpay_signature', resp.razorpay_signature || '');
-    busy(true);
-    post(C.urls.verify, fd).then(function (j) {
-      if (j && j.redirect) return done(j.redirect);
-      busy(false);
-      showErr((j && j.error) || 'We couldn’t confirm the payment. If money was taken, check your email in a minute.');
-    });
-  }
-  function pay() {
-    showErr('');
-    var email = d.getElementById('chmEmail');
-    var phoneIn = d.getElementById('chmPhone');
-    if (state.plan === 'custom' && !state.ask) {
-      showErr('Write your question.');
-      var ask = form.querySelector('input[placeholder^="Golgappe"]');
-      if (ask) ask.focus();
-      return;
-    }
-    if (!state.to) {
-      showErr('Write their name.');
-      d.getElementById('chmTo').focus();
-      return;
-    }
-    if (!state.from) {
-      showErr('Write your name.');
-      d.getElementById('chmFrom').focus();
-      return;
-    }
-    if (!email.value.trim()) {
-      showErr('Add your email. The link and their answer come there.');
-      email.focus();
-      return;
-    }
-    if (!phoneIn.value.trim()) {
-      showErr('WhatsApp number zaroori hai — link aur unka jawab yahin bhi aayega.');
-      phoneIn.focus();
-      return;
-    }
-    var fd = new FormData();
-    ['plan', 'to', 'from', 'ask', 'line', 'place', 'emoji'].forEach(function (k) { fd.append('card[' + k + ']', state[k] || ''); });
-    if (!state.line) fd.set('card[line]', plan().line);
-    state.when.forEach(function (x) { fd.append('card[when][]', x); });
-    if (state.photo) fd.append('photo', state.photo.path);
-    fd.append('buyer_name', state.from);
-    fd.append('buyer_email', email.value.trim());
-    fd.append('buyer_phone', phoneIn.value.trim());
-    busy(true);
-    post(C.urls.order, fd).then(function (j) {
-      if (!j || !j.order_id) {
-        busy(false);
-        showErr((j && j.error) || 'The payment didn’t start. Please try again.');
-        return;
+    var box=el('div','chm-field chm-pay')
+    var submit=el('button','chm-go','Free invite banao →')
+    submit.type='submit'
+    var err=el('p','chm-hint');err.setAttribute('role','status')
+    box.append(submit,err,el('p','chm-fine','No payment. Replies appear in <a href="/Heartsyandpetals/studio/">My gifts</a> on this browser.'))
+    form.appendChild(box)
+    form.onsubmit=async function(e){
+      e.preventDefault()
+      if(!state.to||!state.from){
+        err.textContent='Pehle dono naam likho.'
+        ;(state.to?fromIn:toIn).focus();return
       }
-      var options = {
-        key: j.key,
-        order_id: j.order_id,
-        amount: j.amount,
-        price: j.price,
-        currency: j.currency,
-        name: 'DilSeCraft',
-        description: j.description,
-        prefill: { name: j.customer_name, email: j.customer_email, contact: j.customer_phone || '' },
-        theme: { color: '#302A2C' },
-        handler: verify,
-        modal: { ondismiss: function () { busy(false); } },
-        dscKicker: 'Chalein? 💌',
-        dscNotes: ['Pay karte hi tumhara link ready', 'Unka jawab email aur WhatsApp pe aayega'],
-        dscUpiPaid: function (res) { done((res && res.redirect) || '/account'); }
-      };
-      if (String(j.currency).toUpperCase() === 'INR' && w.dilseAppPay) {
-        busy(false);
-        w.dilseAppPay.open(options);
-        return;
-      }
-      var Std = w.__RazorpayStd || w.Razorpay;
-      if (typeof Std !== 'function') {
-        busy(false);
-        showErr('Payment couldn’t load. Refresh the page and try again.');
-        return;
-      }
-      Object.keys(options).forEach(function (k) { if (k.indexOf('dsc') === 0) delete options[k]; });
-      var rzp = new Std(w.dilseRazorpayOptions ? w.dilseRazorpayOptions(options) : options);
-      if (w.dilsePayPal && w.dilsePayPal.should(options)) { busy(false); w.dilsePayPal.open(options, function () { rzp.open(); }); return; }
-      rzp.open();
-    });
+      if(state.plan==='custom'&&!state.ask){err.textContent='Apna sawaal likho.';askIn.focus();return}
+      submit.disabled=true
+      err.textContent='Card ban raha hai…'
+      try{
+        await window.saveDate(cardData())
+        err.textContent='Saved in My gifts. Share the link to invite them.'
+      }catch(e){err.textContent='Invite save nahi hua. '+e.message}
+      finally{submit.disabled=false}
+    }
   }
-
-  form.addEventListener('submit', function (e) { e.preventDefault(); pay(); });
-  loadDraft();
-  var qp = new URLSearchParams(w.location.search).get('plan');
-  if (qp && C.plans[qp]) state.plan = qp;
-  build();
-  push();
-})(window, document);
+  async function readPhoto(file){
+    try{
+      var img=await createImageBitmap(file), canvas=d.createElement('canvas')
+      var scale=Math.min(1,1200/Math.max(img.width,img.height))
+      canvas.width=img.width*scale;canvas.height=img.height*scale
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close()
+      return {ok:true,url:canvas.toDataURL('image/webp',.84)}
+    }catch{return {error:'Try a JPG or PNG photo.'}}
+  }
+  loadDraft()
+  var saved=w.localEdit
+  if(saved){
+    state={plan:saved.plan,to:saved.to,from:saved.from,ask:saved.ask,emoji:saved.emoji,when:saved.when||[],place:saved.place,line:saved.line,photo:saved.photo?{url:saved.photo}:null}
+    lineTouched=saved.line!==plan().line
+  }
+  var qp=new URLSearchParams(w.location.search).get('plan')
+  if(qp&&Object.hasOwn(C.plans,qp))state.plan=qp
+  build();push()
+})(window,document);

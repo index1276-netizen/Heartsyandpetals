@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Chalein? · Heartsyandpetals</title><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&amp;family=Bebas+Neue&amp;family=Caveat:wght@600;700&amp;family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&amp;family=DM+Sans:wght@400;500;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&amp;family=Fredoka:wght@500;600;700&amp;family=Pacifico&amp;family=Playfair+Display:ital,wght@0,600;1,500&amp;family=Press+Start+2P&amp;family=Space+Grotesk:wght@500;700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="/Heartsyandpetals/assets/css/chalein-card.css"></head><body class="ch ch--preview" data-scene="coffee">
+<div aria-hidden="true" class="ch-bg"></div>
+<canvas aria-hidden="true" class="ch-fx" id="chFx"></canvas>
+<div aria-hidden="true" class="ch-deco" id="chDeco"></div>
+<main class="ch-stage">
+<!-- 1 · the opening (envelope, curtain, call, arcade, polaroid, star) -->
+<section class="ch-screen ch-intro" data-screen="intro">
+<div aria-label="Kholo" class="ch-open" id="chOpen" role="button" tabindex="0"></div>
+<p class="ch-intro__to" id="chIntroTo"></p>
+<p class="ch-intro__tap" id="chIntroTap">Tap karke kholo</p>
+</section>
+<!-- 2 · the question -->
+<section class="ch-screen ch-ask" data-screen="ask" hidden="">
+<p class="ch-pill" hidden="" id="chBefore"></p>
+<div class="ch-frame" id="chFrame">
+<div class="ch-frame__top" id="chTop"></div>
+<div class="ch-hero">
+<figure class="ch-photo" hidden="" id="chPhoto"><img alt=""/></figure>
+<div class="ch-art" id="chArt"></div>
+</div>
+<p class="ch-from" data-if="from"><span data-bind="from"></span> ki taraf se</p>
+<h1 class="ch-q"><span class="ch-q__to" data-if="to"><span data-bind="to"></span>,</span> <span data-bind="ask"></span></h1>
+<p class="ch-line" data-bind="line"></p>
+<div class="ch-fields" id="chMeta"></div>
+<div class="ch-btns" id="chBtns">
+<button class="ch-yes" id="chYes" type="button"><span data-bind="yes"></span></button>
+<button class="ch-no" id="chNo" type="button">Nahi</button>
+</div>
+<div class="ch-frame__foot" id="chFoot"></div>
+<div aria-hidden="true" class="ch-stamp" id="chStamp"></div>
+</div>
+<button class="ch-real-no" id="chRealNo" type="button">Sach me nahi ho payega</button>
+</section>
+<!-- 3a · yes -->
+<section class="ch-screen ch-yesno" data-screen="yes" hidden="">
+<div class="ch-sheet">
+<p class="ch-big" id="chYesBig">Yayyy! 💖</p>
+<h2 class="ch-h2" id="chYesLine"></h2>
+<div class="ch-when" id="chWhenBox">
+<p class="ch-label">Kab chalein?</p>
+<div class="ch-chips ch-chips--pick" id="chWhen"></div>
+<input class="ch-input" hidden="" id="chWhenOwn" maxlength="60" placeholder="Ya khud likho — jaise Saturday 6 baje" type="text"/>
+</div>
+<label class="ch-label" for="chNoteYes">Kuch kehna hai? <small>(optional)</small></label>
+<textarea class="ch-input" id="chNoteYes" maxlength="300" placeholder="Jaise: Main 5 min late aaungi 😛" rows="2"></textarea>
+<button class="ch-send" data-send="yes" type="button">
+<span data-bind="from"></span> ko jawab bhejo 💌
+            </button>
+<p class="ch-consent">Sirf <b data-bind="from"></b> dekh payenge. Nahi bhejna? Bas page band kar do.</p>
+</div>
+</section>
+<!-- 3b · an honest no -->
+<section class="ch-screen ch-yesno" data-screen="no" hidden="">
+<div class="ch-sheet">
+<p class="ch-big">Koi baat nahi 🌷</p>
+<h2 class="ch-h2">Poochne ke liye shukriya bol dein?</h2>
+<label class="ch-label" for="chNoteNo">Kuch kehna hai? <small>(optional)</small></label>
+<textarea class="ch-input" id="chNoteNo" maxlength="300" placeholder="Jaise: Is hafte busy hoon, phir kabhi?" rows="2"></textarea>
+<button class="ch-send ch-send--soft" data-send="no" type="button">
+<span data-bind="from"></span> ko politely bata do
+            </button>
+<p class="ch-consent">Sirf <b data-bind="from"></b> dekh payenge. Nahi bhejna? Bas page band kar do.</p>
+<button class="ch-back" id="chBack" type="button">← Wapas sawaal pe</button>
+</div>
+</section>
+<!-- 4 · sent -->
+<section class="ch-screen ch-done" data-screen="done" hidden="">
+<div class="ch-sheet">
+<p class="ch-big" id="chDoneBig">Bhej diya! 💌</p>
+<h2 class="ch-h2" id="chDoneLine"></h2>
+<p class="ch-err" hidden="" id="chErr"></p>
+</div>
+<a class="ch-make" href="/Heartsyandpetals/chalein/" id="chMake" rel="noopener" target="_blank">Tum bhi kisi ko poochna chahte ho? <b>Apna Chalein? banao →</b></a>
+</section>
+</main>
+<a class="ch-brand" href="/Heartsyandpetals/chalein/" rel="noopener" target="_blank">made with ♥ Heartsyandpetals</a>
+<div aria-hidden="true" class="ch-flash" id="chFlash"></div>
+<div aria-hidden="true" class="ch-burst" id="chBurst"></div>
+
+
+<script>window.__CHALEIN__ = {"mode": "preview", "card": {"plan": "coffee", "emoji": "☕", "label": "Coffee", "icon": "/Heartsyandpetals/assets/chalein/plans/coffee.webp?v=1792840981", "to": "", "from": "", "ask": "Coffee peene chalein?", "line": "Ek cup coffee, thodi si baatein, aur bas tum.", "place": "", "when": [], "yes": "Haan, chalo! ☕", "no": ["Nahi", "Pakka? 🥺", "Ek baar aur soch lo", "Galat button 😅", "Arre yaar 😭", "Coffee meri taraf se 🥺", "Theek hai… haan? 😌"], "bg": ["#2A1810", "#5B3624"], "ink": "#FBEBD5", "accent": "#C98A4B", "float": ["☕", "🤎", "🍪", "✨"], "photo": null}};</script><script src="/Heartsyandpetals/assets/js/chalein-card.js?v=10"></script></body></html>

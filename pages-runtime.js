@@ -129,12 +129,69 @@
    document.write(page)
    document.close()
  }
+ const mailbox='https://dilsecraft-gifts.index1276-netizen.workers.dev/replies/'
+ const oaep={name:'RSA-OAEP',hash:'SHA-256'}
+ window.saveDate=async card=>{
+   const id=crypto.randomUUID()
+   const keys=await crypto.subtle.generateKey({...oaep,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},false,['encrypt','decrypt'])
+   const cfg={...card,inbox:id,replyKey:await crypto.subtle.exportKey('jwk',keys.publicKey)}
+   const item={path:'/chalein',cfg,when:Date.now()}
+   await put('inbox:'+id,keys.privateKey)
+   await put('gift:'+id,item)
+   await GiftShare.show(item)
+ }
+ async function receiveDate(cfg,portable){
+   const res=await originalFetch(url('chalein/preview/index.html'))
+   if(!res.ok)throw Error('Invite unavailable')
+   const template=await res.text()
+   const live=portable&&/^[a-f0-9-]{36}$/.test(cfg.inbox)&&!!cfg.replyKey
+   const page=template.replace(/window\.__CHALEIN__ = .*?;<\/script>/,()=> 'window.__CHALEIN__ = '+safeJSON({mode:live?'live':'preview',card:cfg})+';</script>')
+   display(live?page.replace('ch ch--preview','ch'):page,true)
+   if(!live)return
+   const frame=document.querySelector('iframe')
+   window.addEventListener('message',async e=>{
+     const msg=e.data,port=e.ports[0]
+     if(e.source!==frame.contentWindow||!port||msg?.type!=='heartsy:reply'||!['yes','no'].includes(msg.kind))return
+     try{
+       const pub=await crypto.subtle.importKey('jwk',cfg.replyKey,oaep,false,['encrypt'])
+       const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt'])
+       const iv=crypto.getRandomValues(new Uint8Array(12))
+       const wrapped=await crypto.subtle.encrypt(oaep,pub,await crypto.subtle.exportKey('raw',aes))
+       const data=new TextEncoder().encode(JSON.stringify({answer:msg.kind,when:String(msg.when).slice(0,100),note:String(msg.note).slice(0,600)}))
+       const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,data)
+       const response=await originalFetch(mailbox+cfg.inbox,{method:'POST',credentials:'omit',body:new Blob([wrapped,iv,enc],{type:'application/octet-stream'})})
+       port.postMessage(response.ok)
+     }catch{port.postMessage(false)}
+   })
+ }
+ function replyPanel(row,id){
+   const status=document.createElement('p'),check=document.createElement('button')
+   check.type='button';check.textContent='Check reply';check.style.cssText='margin:8px;border:1px solid #a82138;border-radius:22px;padding:11px 16px;background:white;color:#92213b;cursor:pointer'
+   status.style.whiteSpace='pre-wrap';status.textContent='Check here for the latest reply to this invite.'
+   check.onclick=async()=>{
+     check.disabled=true;status.textContent='Checking…'
+     try{
+       const response=await originalFetch(mailbox+id,{cache:'no-store',credentials:'omit'})
+       if(response.status===204){status.textContent='No reply yet. New replies can take a minute to appear.';return}
+       if(!response.ok)throw Error()
+       const a=new Uint8Array(await response.arrayBuffer())
+       const raw=await crypto.subtle.decrypt(oaep,await load('inbox:'+id),a.slice(0,256))
+       const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+       const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(256,268)},key,a.slice(268))
+       const reply=JSON.parse(new TextDecoder().decode(plain))
+       status.textContent=[reply.answer==='yes'?'Haan, chalo!':'Not this time',reply.when,reply.note].filter(Boolean).join('\n')
+     }catch{status.textContent='Could not read the reply. Try again in the browser that created the invite.'}
+     finally{check.disabled=false}
+   }
+   row.append(check,status)
+ }
  async function view(){
    const id=args.get('gift')
    const portable=/^#gift[12]\./.test(location.hash)
    let item=portable?await GiftShare.read(location.hash):await load(id?'gift:'+id:'preview:'+args.get('preview'))
    if(!item){document.body.textContent='Open this gift in the browser where it was created.';return}
    const {cfg,path}=item
+   if(path==='/chalein')return receiveDate(cfg,portable)
    if(typeof path!=='string'||!Object.hasOwn(CATALOG,path))throw Error('Unknown design')
    if(path.startsWith('/petals/'))return display(Petals.render(path,cfg),portable)
    if(path.startsWith('/videos/')){
@@ -184,12 +241,13 @@
    for(const k of keys){
      const item=await load(k),id=k.slice(5)
      const row=document.createElement('article'), title=document.createElement('b')
-     title.textContent=(item.cfg.to||'Gift')+' · '+item.path.slice(7)
+     title.textContent=(item.cfg.to||'Gift')+' · '+(item.path==='/chalein'?'Chalein · '+item.cfg.label:item.path.split('/').pop())
      row.append(title)
      for(const [text,link] of [['Open','view.html?gift='+id],['Edit',(item.path.includes('?')?item.path.replace('?','/?')+'&':item.path+'/?')+'studio=1&edit='+id]]){
        const a=document.createElement('a');a.href=url(link);a.textContent=text;row.append(a)
      }
      row.append(GiftShare.button(()=>item))
+     if(item.path==='/chalein')replyPanel(row,id)
      list.append(row)
    }
  }
