@@ -2,7 +2,7 @@
 (() => {
  const service='https://dilsecraft-gifts.index1276-netizen.workers.dev'
  const network=window.fetch.bind(window)
- const base='https://index1276-netizen.github.io/Heartsyandpetals/view.html?v=6'
+ const base='https://index1276-netizen.github.io/Heartsyandpetals/view.html?v=8'
  const encode=buf=>{
    let text=''
    for(let i=0;i<buf.length;i+=8192)text+=String.fromCharCode(...buf.subarray(i,i+8192))
@@ -113,7 +113,7 @@
    const online=hash.startsWith('#gift2.')
    if(hash.length>50000||!online&&!/^#gift1\.[\w-]+$/.test(hash))throw Error('The gift link is incomplete. Ask for the full link.')
    const {gift,photos}=await unpack(online?await download(hash):decode(hash.slice(7)))
-   if(!gift||!Array.isArray(photos)||photos.length>100)throw Error('Invalid gift.')
+   if(!gift||!Array.isArray(photos)||photos.length>120)throw Error('Invalid gift.')
    return JSON.parse(JSON.stringify(gift),(k,v)=>v&&typeof v==='object'&&Number.isInteger(v.__photoRef)?photos[v.__photoRef]||'':v)
  }
  const btn=(text,action)=>{

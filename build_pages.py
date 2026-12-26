@@ -9,6 +9,9 @@ prefix='/Heartsyandpetals'
 routes=json.loads((root/'routes.json').read_text('utf8'))
 cat={u.replace('/demo/','/').replace('?variety=','/'):p for u,p in routes.items() if '/demo/' in u}
 stories=json.loads((root/'stories.json').read_text('utf8'))
+petals=['/petals/'+slug for slug in re.findall(r"^ '([a-z-]+)':\[",(root/'public/petals.js').read_text('utf8'),re.M)]
+assert len(petals)==12,petals
+cat.update({path:'petals' for path in petals})
 invites={}
 for u,p in routes.items():
  if u.startswith('/invites/') and '?design=' in u:
@@ -42,7 +45,7 @@ demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;f
 .gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
 <a id="demoTag" href="/Heartsyandpetals/studio/">Heartsyandpetals · My gifts</a>"""
 def shell(page='',body=''):
- return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=7"></script><script src="'+prefix+'/story-cards.js?v=7"></script><script src="'+prefix+'/pages-runtime.js?v=7"></script></body></html>'
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=8"></script><script src="'+prefix+'/petals.js?v=8"></script><script src="'+prefix+'/story-cards.js?v=8"></script><script src="'+prefix+'/pages-runtime.js?v=8"></script></body></html>'
 for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
  s=p.read_text('utf8',errors='ignore')
  t=brand(rebase(s))
@@ -63,14 +66,17 @@ for u,p in routes.items():
   s=s.replace('>Sign in<','>My gifts<')
   s=s.replace('>Pay now<','>Save in browser<')
   s=s.replace('>Pay when you are ready.<','>Saved in your browser.<')
+ if u in ('/','/gifts'):
+  promo='<a href="'+prefix+'/petals/" style="display:block;text-align:center;padding:12px 14px;font:600 14px/1.45 system-ui;background:#70243a;color:#fffaf2;text-decoration:none">♡　Paper Hearts　·　12 new designs　→</a>'
+  s=re.sub(r'(<main\b[^>]*>)',lambda m:m[0]+promo,s,count=1)
  save(p,s)
  dest=u.split('?')[0].strip('/')
  save((dest+'/' if dest else '')+'index.html',shell('' if '/demo/' in u else p))
-for route in stories:save(route.strip('/')+'/index.html',shell())
+for route in [*stories, *petals, '/petals']:save(route.strip('/')+'/index.html',shell())
 save('gifts/new-year/index.html','<meta http-equiv="refresh" content="0;url=classic/">')
 save('editor/new/index.html',shell())
 save('view.html',shell())
-save('studio/index.html',shell(body="""<style>body{max-width:800px;margin:6vh auto;padding:24px;font:16px/1.6 system-ui;color:#44232d}a{color:#9f2842;margin-right:14px}h1{font:48px Georgia}article{margin:14px 0;padding:20px;background:#fff;border-radius:16px}b{display:block}</style><main><a href="../">♡ Home</a><a href="../gifts/">Gift shop</a><a href="../invites/">Invites</a><a href="../magazine/">Magazines</a><a href="../videos/all/">Stories</a><h1>My gifts</h1><p>Independent demo. Originals stay on this device. Use Share gift to make a copy anyone with the link can open. Clearing browser storage removes them. No payments or account needed.</p></main>"""))
+save('studio/index.html',shell(body="""<style>body{max-width:800px;margin:6vh auto;padding:24px;font:16px/1.6 system-ui;color:#44232d}a{color:#9f2842;margin-right:14px}h1{font:48px Georgia}article{margin:14px 0;padding:20px;background:#fff;border-radius:16px}b{display:block}</style><main><a href="../">♡ Home</a><a href="../gifts/">Gift shop</a><a href="../petals/">Paper Hearts</a><a href="../invites/">Invites</a><a href="../magazine/">Magazines</a><a href="../videos/all/">Stories</a><h1>My gifts</h1><p>Independent demo. Originals stay on this device. Use Share gift to make a copy anyone with the link can open. Clearing browser storage removes them. No payments or account needed.</p></main>"""))
 js=(root/'public/local.js').read_text('utf8')
 js=js.replace("const tab = crypto.randomUUID()","const tab = window.pageTab || crypto.randomUUID()").replace("if(btn.id==='buyBtn'","if(btn.matches('.gs-go,.gs-dock-go,#lbDone')||btn.id==='buyBtn'")
 js=js.replace("api('/local-save?page=","api('/local-save?page=").replace('href="/studio"','href="'+prefix+'/studio/"')

@@ -453,6 +453,15 @@
 
         return {
             getPayload: clean,
+            getPhotoUrls: function () {
+                var result = {};
+                clean().chapters.forEach(function (g) {
+                    g.photos.forEach(function (row) {
+                        if (urls[row.s]) result[row.s] = urls[row.s];
+                    });
+                });
+                return result;
+            },
             getNames: function () { return { to: names.to, from: names.from }; },
             setNames: function (n) { names = n; changed(); },
             photoCount: done,

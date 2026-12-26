@@ -136,6 +136,7 @@
    if(!item){document.body.textContent='Open this gift in the browser where it was created.';return}
    const {cfg,path}=item
    if(typeof path!=='string'||!Object.hasOwn(CATALOG,path))throw Error('Unknown design')
+   if(path.startsWith('/petals/'))return display(Petals.render(path,cfg),portable)
    if(path.startsWith('/videos/')){
      display(StoryCards.render(path,cfg),portable)
      return
@@ -227,6 +228,7 @@
        window.localEdit.studioPhotos=(item.cfg.photos||[]).map(path=>({path,url:path}))
      }
    }
+   if(route==='/petals'||route.startsWith('/petals/'))return Petals.start(route,window.localEdit)
    if(Object.hasOwn(STORIES,route)){StoryCards.edit(route,window.localEdit);return}
    if(PAGE)inject(await (await originalFetch(url(PAGE))).text())
  }

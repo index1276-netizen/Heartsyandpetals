@@ -3049,7 +3049,7 @@ window.__GIFT_MADE_SONG__ = {"addon":99,"label":"₹99","saved":null,"sections":
     </div>
 </div>
 
-<script src="/assets/js/museum/museum-editor.js?v=1797687624"></script>
+<script src="/assets/js/museum/museum-editor.js?v=8"></script>
 <script>
 (function () {
     'use strict';
@@ -3104,6 +3104,7 @@ window.__GIFT_MADE_SONG__ = {"addon":99,"label":"₹99","saved":null,"sections":
             to: (names.to || '').slice(0, 24),
             from: (names.from || '').slice(0, 24),
             museum_payload: JSON.stringify(payload),
+            museum_photos: JSON.stringify(editor?.getPhotoUrls() || {}),
             gift_product: '3d-museum'
         };
     }
@@ -3113,9 +3114,9 @@ window.__GIFT_MADE_SONG__ = {"addon":99,"label":"₹99","saved":null,"sections":
         return post(previewUrl, configFor(payload, names));
     }
 
-    var serverPayload = null;
+    var serverPayload = window.localEdit?.museum_payload || null;
     var startPayload = serverPayload;
-    var startNames = { to: "", from: "" };
+    var startNames = { to: window.localEdit?.to || "", from: window.localEdit?.from || "" };
     if (!startPayload) {
         // The server session is gone but this phone kept the words.
         try {
@@ -3131,7 +3132,7 @@ window.__GIFT_MADE_SONG__ = {"addon":99,"label":"₹99","saved":null,"sections":
         mode: 'builder',
         payload: startPayload,
         names: startNames,
-        photoUrls: {"0":"/m/1830124800/0000000000000000000000000000000000000000000000000000000000000000/Z2lmdHMvc2FtcGxlcy9iaXJ0aGRheS1wYXJ0eS9waG90by0xLndlYnA","1":"/m/1830124800/0000000000000000000000000000000000000000000000000000000000000000/Z2lmdHMvc2FtcGxlcy9iaXJ0aGRheS1wYXJ0eS9waG90by0yLndlYnA","2":"/m/1830124800/0000000000000000000000000000000000000000000000000000000000000000/Z2lmdHMvc2FtcGxlcy9iaXJ0aGRheS1wYXJ0eS9waG90by0zLndlYnA","3":"/m/1830124800/0000000000000000000000000000000000000000000000000000000000000000/Z2lmdHMvc2FtcGxlcy9iaXJ0aGRheS1wYXJ0eS9waG90by00LndlYnA"},
+        photoUrls: window.localEdit?.museum_photos || {},
         songs: [{"key":"rf-slow-bloom","title":"Slow Bloom","url":"/assets/gifts/audio/rf-slow-bloom.mp3?v=1788970866"},{"key":"rf-candlelight","title":"Candlelight","url":"/assets/gifts/audio/rf-candlelight.mp3?v=1789137977"},{"key":"rf-paper-boats","title":"Paper Boats","url":"/assets/gifts/audio/rf-paper-boats.mp3?v=1788970866"},{"key":"rf-little-sunshine","title":"Little Sunshine","url":"/assets/gifts/audio/rf-little-sunshine.mp3?v=1788970866"},{"key":"rf-thread-of-us","title":"Thread of Us","url":"/assets/gifts/audio/rf-thread-of-us.mp3?v=1788970866"},{"key":"rf-quiet-sorry","title":"Quiet Sorry","url":"/assets/gifts/audio/rf-quiet-sorry.mp3?v=1788970866"}],
         maxPhotos: 100,
         maxHalls: 6,
