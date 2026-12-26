@@ -193,6 +193,7 @@
    const {cfg,path}=item
    if(path==='/chalein')return receiveDate(cfg,portable)
    if(typeof path!=='string'||!Object.hasOwn(CATALOG,path))throw Error('Unknown design')
+   if(CATALOG[path]==='new-year')return display(NewYear.render(path,cfg),portable)
    if(path.startsWith('/petals/'))return display(Petals.render(path,cfg),portable)
    if(path.startsWith('/videos/')){
      display(StoryCards.render(path,cfg),portable)
@@ -286,6 +287,7 @@
        window.localEdit.studioPhotos=(item.cfg.photos||[]).map(path=>({path,url:path}))
      }
    }
+   if(CATALOG[route]==='new-year')return NewYear.edit(route,window.localEdit)
    if(route==='/petals'||route.startsWith('/petals/'))return Petals.start(route,window.localEdit)
    if(Object.hasOwn(STORIES,route)){StoryCards.edit(route,window.localEdit);return}
    if(PAGE)inject(await (await originalFetch(url(PAGE))).text())

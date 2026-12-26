@@ -2,6 +2,7 @@
 from pathlib import Path
 import os,json,re,shutil
 from branding import brand,mobile
+import new_year
 root=Path(__file__).resolve().parent
 out=Path(os.environ.get('SITE_DIR',root/'_site'))
 out.mkdir(parents=True,exist_ok=True)
@@ -12,6 +13,8 @@ stories=json.loads((root/'stories.json').read_text('utf8'))
 petals=['/petals/'+slug for slug in re.findall(r"^ '([a-z-]+)':\[",(root/'public/petals.js').read_text('utf8'),re.M)]
 assert len(petals)==12,petals
 cat.update({path:'petals' for path in petals})
+winter=[new_year.route(k) for k in new_year.designs]
+cat.update({path:'new-year' for path in winter})
 invites={}
 for u,p in routes.items():
  if u.startswith('/invites/') and '?design=' in u:
@@ -45,14 +48,14 @@ demo="""<style>#demoTag{position:fixed;bottom:3px;right:7px;z-index:2147483646;f
 .gs-go-p,.gs-dock-p,.gs-co-body,.gs-co-head,#buyBox,.gs-pb-using,.gs-pb-amt,#gsPbGoTxt,.gs-co-foot,.gs-paybar,.gs-co,#swFab,#dsb,.dsb,#buyerName,#buyerEmail,#buyerPhone{display:none!important}</style>
 <a id="demoTag" href="/Heartsyandpetals/studio/">Heartsyandpetals · My gifts</a>"""
 def shell(page='',body=''):
- return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=10"></script><script src="'+prefix+'/petals.js?v=10"></script><script src="'+prefix+'/story-cards.js?v=10"></script><script src="'+prefix+'/pages-runtime.js?v=10"></script></body></html>'
+ return '<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">'+shield+'<title>Heartsyandpetals · A gift for you</title></head><body style="background:#fff9ef">'+body+'<script>const PAGE='+json.dumps(page)+'</script><script src="'+prefix+'/gift-share.js?v=11"></script><script src="'+prefix+'/newyear/midnight.js?v=11"></script><script src="'+prefix+'/petals.js?v=11"></script><script src="'+prefix+'/story-cards.js?v=11"></script><script src="'+prefix+'/pages-runtime.js?v=11"></script></body></html>'
 for p in [*out.rglob('*.css'),*out.rglob('*.js')]:
  s=p.read_text('utf8',errors='ignore')
  t=brand(rebase(s))
  if p.name=='gift-studio.js':t=t.replace('Saved to account','Browser storage').replace('Create this gift','Save gift')
  if t!=s:p.write_text(t,'utf8')
 for u,p in routes.items():
- s=brand(links(rebase((root/p).read_text('utf8')))).replace("</head>",mobile+"</head>",1)
+ s=brand(links(rebase(new_year.transform(u,(root/p).read_text('utf8'))))).replace("</head>",mobile+"</head>",1)
  s=re.sub('<head[^>]*>',lambda m:m[0]+shield,s,count=1,flags=re.I)
  demoPage='/demo/' in u or '/preview/' in u or u.endswith(('/sample','/studio'))
  if u.startswith('/invites/') and not demoPage:
@@ -72,11 +75,11 @@ for u,p in routes.items():
  save(p,s)
  dest=u.split('?')[0].strip('/')
  save((dest+'/' if dest else '')+'index.html',shell('' if '/demo/' in u else p))
-for route in [*stories, *petals, '/petals']:save(route.strip('/')+'/index.html',shell())
-save('gifts/new-year/index.html','<meta http-equiv="refresh" content="0;url=classic/">')
+for route in [*stories, *petals, *winter, '/petals']:save(route.strip('/')+'/index.html',shell())
+save('gifts/new-year/index.html','<meta http-equiv="refresh" content="0;url=../../#new-year">')
 save('editor/new/index.html',shell())
 save('view.html',shell())
-save('studio/index.html',shell(body="""<style>body{max-width:800px;margin:6vh auto;padding:24px;font:16px/1.6 system-ui;color:#44232d}a{color:#9f2842;margin-right:14px}h1{font:48px Georgia}article{margin:14px 0;padding:20px;background:#fff;border-radius:16px}b{display:block}</style><main><a href="../">♡ Home</a><a href="../gifts/">Gift shop</a><a href="../chalein/">Date invites</a><a href="../petals/">Paper Hearts</a><a href="../invites/">Invites</a><a href="../magazine/">Magazines</a><a href="../videos/all/">Stories</a><h1>My gifts</h1><p>Independent demo. Originals stay on this device. Use Share gift to make a copy anyone with the link can open. Clearing browser storage removes them. No payments or account needed.</p></main>"""))
+save('studio/index.html',shell(body="""<style>body{max-width:800px;margin:6vh auto;padding:24px;font:16px/1.6 system-ui;color:#44232d}a{color:#9f2842;margin-right:14px}h1{font:48px Georgia}article{margin:14px 0;padding:20px;background:#fff;border-radius:16px}b{display:block}</style><main><a href="../">♡ Home</a><a href="../gifts/">Gift shop</a><a href="../#new-year">New Year</a><a href="../chalein/">Date invites</a><a href="../petals/">Paper Hearts</a><a href="../invites/">Invites</a><a href="../magazine/">Magazines</a><a href="../videos/all/">Stories</a><h1>My gifts</h1><p>Independent demo. Originals stay on this device. Use Share gift to make a copy anyone with the link can open. Clearing browser storage removes them. No payments or account needed.</p></main>"""))
 js=(root/'public/local.js').read_text('utf8')
 js=js.replace("const tab = crypto.randomUUID()","const tab = window.pageTab || crypto.randomUUID()").replace("if(btn.id==='buyBtn'","if(btn.matches('.gs-go,.gs-dock-go,#lbDone')||btn.id==='buyBtn'")
 js=js.replace("api('/local-save?page=","api('/local-save?page=").replace('href="/studio"','href="'+prefix+'/studio/"')
