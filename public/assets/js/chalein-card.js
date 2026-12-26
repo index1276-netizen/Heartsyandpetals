@@ -491,7 +491,9 @@
   })();
 
   // ---- screens ----------------------------------------------------------------------
+  var transition;
   function show(name) {
+    clearTimeout(transition);
     current = name;
     screens.forEach(function (s) { s.hidden = s.getAttribute('data-screen') !== name; });
     if (name !== 'ask') parkNo();
@@ -627,6 +629,7 @@
   yesBtn.addEventListener('click', function () { goYes(yesBtn); });
 
   function goYes(from) {
+    clearTimeout(transition);
     var sc = scene();
     parkNo();
     var wait = 700;
@@ -637,7 +640,7 @@
     if (sc.flash) flash();
     if (sc.shooting) fx.shoot(6);
     burst(from, 34);
-    setTimeout(function () { show('yes'); }, wait);
+    transition=setTimeout(function () { show('yes'); }, reduced?0:wait);
   }
 
   $('chRealNo').addEventListener('click', function () { show('no'); });
@@ -701,7 +704,10 @@
         if(ok){boot.answered=kind;finish(kind)}
         else btn.textContent='Could not send. Tap to retry.'
       }
-      channel.port1.onmessage=e=>feedback(e.data===true)
+      channel.port1.onmessage=e=>{
+        feedback(e.data===true)
+        if(e.data==='limited')btn.textContent='Please wait a minute, then tap to retry.'
+      }
       parent.postMessage({type:'heartsy:reply',kind,when:kind==='yes'?when:'',note},'*',[channel.port2])
     })
   })
@@ -713,7 +719,7 @@
     var sc = scene();
     var wait = { curtain: 1300, call: 700, arcade: 900, polaroid: 1500, star: 1000 }[sc.intro] || 1100;
     if (sc.intro === 'star') fx.shoot(4);
-    setTimeout(function () {
+    transition=setTimeout(function () {
       if (sc.flash) flash();
       show('ask');
     }, reduced ? 200 : wait);

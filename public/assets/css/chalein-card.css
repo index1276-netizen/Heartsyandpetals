@@ -24,6 +24,9 @@ body.ch {
   padding: max(26px, env(safe-area-inset-top)) 18px max(60px, env(safe-area-inset-bottom));
 }
 .ch-screen { width: 100%; max-width: 420px; text-align: center; animation: chIn .6s cubic-bezier(.2, .9, .3, 1.15) both; }
+.ch-screen { overflow-wrap:anywhere }
+.ch-screen[data-screen="ask"], .ch-screen[data-screen="yes"], .ch-screen[data-screen="no"] { animation:chFade .3s ease both }
+.ch-screen .ch-real-no { min-height:44px; opacity:.85 }
 .ch-screen[hidden] { display: none; }
 @keyframes chIn { from { opacity: 0; transform: translateY(22px) scale(.96); } }
 /* No transform on the opening: the curtain is position:fixed inside it. */

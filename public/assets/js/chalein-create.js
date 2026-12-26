@@ -90,7 +90,7 @@
   }
 
   function field(title, hint) {
-    var box = el('label', 'chm-field');
+    var box = el('div', 'chm-field');
     box.appendChild(el('span', '', esc(title) + (hint ? '<small>' + esc(hint) + '</small>' : '')));
     return box;
   }
@@ -115,11 +115,6 @@
         if (prev !== key && !lineTouched) {
           state.line = '';
           line.value = plan().line;
-        }
-        if (prev !== key) {
-          state.ask = '';
-          state.emoji = '';
-          askIn.value = '';
         }
         custom.classList.toggle('is-off', key !== 'custom');
         push();
@@ -173,8 +168,20 @@
     fromBox.appendChild(fromIn);
     form.appendChild(fromBox);
 
+    toIn.setAttribute('aria-label','Unka naam')
+    fromIn.setAttribute('aria-label','Tumhara naam')
+    askIn.setAttribute('aria-label','Apna sawaal')
+    var jump=el('button','chm-ghost-jump','Sawaal dekho ↑')
+    jump.type='button'
+    jump.onclick=function(){
+      root.querySelector('[data-screen="ask"]').click()
+      d.getElementById('chmPhoneWrap').scrollIntoView({block:'center'})
+    }
+    fromBox.appendChild(jump)
     var whenBox = field('Kab?', '2–3 options. Woh ek chun lenge. Khali chhodo toh woh khud batayenge.');
     var chips = el('div', 'chm-chips');
+    var limitHint=el('small','chm-hint')
+    limitHint.setAttribute('role','status')
     var opts = C.when.slice();
     state.when.forEach(function (x) { if (opts.indexOf(x) < 0) opts.push(x); });
     function paintWhen() {
@@ -182,10 +189,13 @@
       opts.forEach(function (x) {
         var b = el('button', 'chm-chip' + (state.when.indexOf(x) >= 0 ? ' is-on' : ''), esc(x));
         b.type = 'button';
+        b.setAttribute('aria-pressed',String(state.when.includes(x)))
         b.addEventListener('click', function () {
+          limitHint.textContent=''
           var i = state.when.indexOf(x);
           if (i >= 0) state.when.splice(i, 1);
           else if (state.when.length < 3) state.when.push(x);
+          else {limitHint.textContent='3 options selected. Remove one to add another.';return}
           paintWhen();
           push();
         });
@@ -202,6 +212,8 @@
     function addWhen() {
       var v = whenOwn.value.trim();
       if (!v) return;
+      limitHint.textContent=''
+      if(!state.when.includes(v)&&state.when.length>=3){limitHint.textContent='3 options selected. Remove one to add another.';return}
       if (opts.indexOf(v) < 0) opts.push(v);
       if (state.when.indexOf(v) < 0 && state.when.length < 3) state.when.push(v);
       whenOwn.value = '';
@@ -213,7 +225,7 @@
     whenRow.appendChild(whenOwn);
     whenRow.appendChild(whenAdd);
     whenBox.appendChild(chips);
-    whenBox.appendChild(whenRow);
+    whenBox.append(whenRow,limitHint);
     form.appendChild(whenBox);
 
     var placeBox = field('Kahan?', 'Optional — jaise Blue Tokai ya Marine Drive.');
@@ -251,6 +263,8 @@
     lineBox.appendChild(sugs);
     form.appendChild(lineBox);
 
+    line.setAttribute('aria-label','Dil ki baat')
+    placeIn.setAttribute('aria-label','Kahan?')
     var photoBox = field('Photo', 'Optional. Sirf woh dekhenge.');
     var photoRow = el('div', 'chm-photo');
     var photoImg = el('img');
@@ -268,12 +282,10 @@
     var clear = el('button', 'chm-skip', 'Hatao');
     clear.type = 'button';
     clear.hidden = !state.photo;
-    file.addEventListener('change', function () { if (!file.files[0])return;
+    file.addEventListener('change', function () {
       if (!file.files || !file.files[0]) return;
-      var fd = new FormData();
-      fd.append('photo', file.files[0]);
       photoMsg.textContent = 'Upload ho rahi hai…';
-      submit.disabled=true;readPhoto(file.files[0]).then(function (j) {submit.disabled=false;
+      file.disabled=clear.disabled=submit.disabled=true;readPhoto(file.files[0]).then(function (j) {file.disabled=clear.disabled=submit.disabled=false;
         if (j && j.ok) {
           state.photo = { path: j.path, url: j.url };
           photoImg.src = j.url;
@@ -311,6 +323,8 @@
     form.appendChild(box)
     form.onsubmit=async function(e){
       e.preventDefault()
+      if(submit.disabled)return
+      if(whenOwn.value.trim()){addWhen();if(whenOwn.value.trim()){whenOwn.focus();return}}
       if(!state.to||!state.from){
         err.textContent='Pehle dono naam likho.'
         ;(state.to?fromIn:toIn).focus();return
@@ -337,10 +351,10 @@
   loadDraft()
   var saved=w.localEdit
   if(saved){
-    state={plan:saved.plan,to:saved.to,from:saved.from,ask:saved.ask,emoji:saved.emoji,when:saved.when||[],place:saved.place,line:saved.line,photo:saved.photo?{url:saved.photo}:null}
+    state={plan:saved.plan,to:saved.to,from:saved.from,ask:saved.plan==='custom'?saved.ask:'',emoji:saved.plan==='custom'?saved.emoji:'',when:saved.when||[],place:saved.place,line:saved.line,photo:saved.photo?{url:saved.photo}:null}
     lineTouched=saved.line!==plan().line
   }
   var qp=new URLSearchParams(w.location.search).get('plan')
-  if(qp&&Object.hasOwn(C.plans,qp))state.plan=qp
+  if(qp&&Object.hasOwn(C.plans,qp)&&qp!==state.plan){state.plan=qp;if(!lineTouched)state.line=''}
   build();push()
 })(window,document);

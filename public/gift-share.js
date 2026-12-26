@@ -2,7 +2,7 @@
 (() => {
  const service='https://dilsecraft-gifts.index1276-netizen.workers.dev'
  const network=window.fetch.bind(window)
- const base='https://index1276-netizen.github.io/Heartsyandpetals/view.html?v=11'
+ const base='https://index1276-netizen.github.io/Heartsyandpetals/view.html?v=12'
  const encode=buf=>{
    let text=''
    for(let i=0;i<buf.length;i+=8192)text+=String.fromCharCode(...buf.subarray(i,i+8192))
@@ -138,7 +138,6 @@
      const manual=()=>{const field=document.createElement('textarea');field.readOnly=true;field.value=link;field.style.width='100%';d.append(field);field.select()}
      const copy=async()=>{try{await navigator.clipboard.writeText(link);return true}catch{return false}}
      const whatsapp=btn('WhatsApp',async()=>{
-       if(link.length<1800){window.open('https://wa.me/?text='+encodeURIComponent(link),'_blank','noopener');return}
        if(navigator.share){try{await navigator.share({text:link});return}catch(e){if(e.name==='AbortError')return}}
        if(!await copy()){manual();return}
        status.textContent='Copied. Paste the entire link into your WhatsApp chat. Longer links can take a moment to appear.'
@@ -146,7 +145,14 @@
      })
      whatsapp.style.background='#117c50'
      const copyBtn=btn('Copy link',async()=>{if(await copy())copyBtn.textContent='Copied ✓';else manual()})
-     actions.append(whatsapp,copyBtn,btn('Preview',()=>window.open(link,'_blank','noopener,noreferrer')))
+     let share=whatsapp
+     if(link.length<1800){
+       share=document.createElement('a')
+       share.style.cssText=whatsapp.style.cssText+';text-decoration:none;display:inline-block'
+       share.href='https://wa.me/?text='+encodeURIComponent(link)
+       share.target='_blank';share.rel='noopener noreferrer';share.textContent='WhatsApp'
+     }
+     actions.append(share,copyBtn,btn('Preview',()=>window.open(link,'_blank','noopener,noreferrer')))
     }catch(err){status.textContent=err.name==='TypeError'?'Could not connect. Try again or use a long link.':err.message;choices()}
    }
    function choices(){

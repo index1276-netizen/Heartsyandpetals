@@ -160,14 +160,14 @@
        const data=new TextEncoder().encode(JSON.stringify({answer:msg.kind,when:String(msg.when).slice(0,100),note:String(msg.note).slice(0,600)}))
        const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,data)
        const response=await originalFetch(mailbox+cfg.inbox,{method:'POST',credentials:'omit',body:new Blob([wrapped,iv,enc],{type:'application/octet-stream'})})
-       port.postMessage(response.ok)
+       port.postMessage(response.status===429?'limited':response.ok)
      }catch{port.postMessage(false)}
    })
  }
  function replyPanel(row,id){
    const status=document.createElement('p'),check=document.createElement('button')
    check.type='button';check.textContent='Check reply';check.style.cssText='margin:8px;border:1px solid #a82138;border-radius:22px;padding:11px 16px;background:white;color:#92213b;cursor:pointer'
-   status.style.whiteSpace='pre-wrap';status.textContent='Check here for the latest reply to this invite.'
+   status.setAttribute('role','status');status.style.overflowWrap='anywhere';status.style.whiteSpace='pre-wrap';status.textContent='Check here for the latest reply to this invite.'
    check.onclick=async()=>{
      check.disabled=true;status.textContent='Checking…'
      try{
@@ -239,8 +239,10 @@
    const list=document.querySelector('main')
    const keys=(await store('getAllKeys')).filter(k=>k.startsWith('gift:'))
    if(!keys.length)list.append('No gifts saved in this browser yet.')
+   const rows=[]
    for(const k of keys){
      const item=await load(k),id=k.slice(5)
+     if(!item)continue
      const row=document.createElement('article'), title=document.createElement('b')
      title.textContent=(item.cfg.to||'Gift')+' · '+(item.path==='/chalein'?'Chalein · '+item.cfg.label:item.path.split('/').pop())
      row.append(title)
@@ -249,8 +251,10 @@
      }
      row.append(GiftShare.button(()=>item))
      if(item.path==='/chalein')replyPanel(row,id)
-     list.append(row)
+     rows.push({when:Number(item.when)||0,row})
    }
+   rows.sort((a,b)=>b.when-a.when)
+   list.append(...rows.map(entry=>entry.row))
  }
  async function boot(){
    window.shareSavedGift=href=>GiftShare.showFromURL(href,load)
